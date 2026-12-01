@@ -81,7 +81,7 @@ Every task also adds its part to the test board, so there is **always a playable
 | B | Profile balance and planning robots, both games (test-only lab first, then the rules; saves v13) | **high** | — | 5 | ✅ done (owner, 2026-10-11): final freeze of the 30- and 50-turn games |
 | 19 | The car in Mexico (both games): rent 1 (Nomad, Business, Luxury), Backpacker hitchhikes (secret: even arrival round), USA +5 at once; turn buttons without "walk, fly and sail"; saves v14 | **high** | 1 | — | ✅ done (owner, 2026-10-11): the last change, then the final freeze |
 | L1 | 100-turn map: plan (`docs/map100.md`, made by `node scripts/map100-review.ts`) | **high** | 1 | 4 | ✅ proposal done; moved to the future standalone app (owner, 2026-10-11) |
-| W | Windows app for the Microsoft Store (WebView2 app packaged as MSIX): see section W | medium | 2–3 | — | session 1 code written (2026-10-18), not yet built: needs the owner's Visual Studio build and PC test |
+| W | Windows app for the Microsoft Store (WebView2 app packaged as MSIX): see section W | medium | 2–3 | — | ✅ 1.0.2.0 published (built by GitHub, `windows.yml`); 2.0.0.0 for the 2.0 game (owner-approved, 2026-12-01) |
 | L2 | 100-turn map: engine (map100, points for 4–5 parts, cards every 10, timing, stuck-state checker, 1,000 robot games, save stays 12) | **high** | 2 | standalone app | |
 | L3 | 100-turn map: shapes (new splits; 30- and 50-turn shape files unchanged) | medium | 1 | standalone app | |
 | L4 | 100-turn map: facts (sort the 50-turn facts, about 580 new ones; owner checks about 5 days) | medium | 2 | standalone app | |
@@ -488,6 +488,14 @@ least +2), the bus gives +5/+3 at once and the other parts still +1 each, saves 
   "Associate App with the Store" (fills the package identity); Windows App Certification Kit;
   privacy page: a Windows section and the OneDrive backup choice (ask the owner); listing
   images and screenshots; upload `.msixupload`.
+- **Published (owner, reported 2026-12-01):** 1.0.2.0 is in the Microsoft Store: the GitHub-built bundle
+  (x86, x64, Arm64; Windows Desktop only, min 10.0.17763.0). Partner Center notes, for every next submission:
+  **runFullTrust** is a restricted capability that every packaged desktop app needs (WinUI 3 adds it): give the
+  reason again in Submission options (the 1.0.2.0 text still holds: one window showing the game's own HTML file
+  in WebView2, no files outside the package, no network, no personal data); the **AArch32** notice is general
+  (the bundle has no 32-bit Arm package, Arm64 is in): nothing to do.
+- **2.0 update (owner-approved, 2026-12-01):** `Package.appxmanifest` Version **2.0.0.0** (the Store needs a higher
+  version than 1.0.2.0). Release notes must say that a game in progress from 1.0.2 can't be continued (saves v22).
 - **Not verified yet:** that saves survive app updates (normal for MSIX, page not read); whether
   music can start before the first click in WebView2 (now it starts at the first click, as in a
   browser); the units of `PreferredMinimumWidth` (taken as screen pixels).

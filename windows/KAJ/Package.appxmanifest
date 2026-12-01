@@ -7,11 +7,12 @@
   IgnorableNamespaces="uap rescap">
 
   <!-- Name, Publisher and PublisherDisplayName: Partner Center > Product management > Product
-       identity (owner, 2026-10-18). The last number of Version stays 0 (the Store uses it). -->
+       identity (owner, 2026-10-18). The last number of Version stays 0 (the Store uses it).
+       1.0.2.0 was published; 2.0.0.0 is the 2.0 game (owner-approved, 2026-12-01). -->
   <Identity
     Name="ConnectAL.608768CE7E0E2"
     Publisher="CN=AE297A84-18EC-4CF1-AB1B-504A7558154F"
-    Version="1.0.2.0" />
+    Version="2.0.0.0" />
 
   <Properties>
     <DisplayName>Kris Ann's Journey</DisplayName>
