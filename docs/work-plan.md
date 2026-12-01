@@ -991,6 +991,10 @@ engine (high, 2), J3 shapes, J4 facts (2), J5 screens (2), J6 test games (2), me
   5. **Build → Generate Signed App Bundle or APK…** with the existing upload key (passwords never in chat);
      an AAB for Play, then upload it in Play Console with the release notes. R8 is on: upload the mapping file
      `android\app\build\outputs\mapping\release\mapping.txt` when Play asks.
+- **2.0.0 (owner-approved, 2026-12-01):** `versionCode = 5`, `versionName = "2.0.0"`; target SDK 36 meets Google
+  Play's rule for updates since 2026-08-31 (API 36). No file in `android/` changed since 1.0.2 (checked), so only
+  `index.html` and `build.gradle.kts` go to the owner's PC. Project folder now:
+  `C:\Users\grise\Desktop\Work\KAJ\kaj-game-main\android`; the web game is at https://kaj.kritere.com.
 - Before releasing, check with the owner which files besides `index.html` and `build.gradle.kts` changed in
   `android/` since 1.0.2 (`git diff` from the 1.0.2 commit); each changed file must be copied too.
 - Saves: 2.1 raised the save version to 15, so a game in progress from 1.0.2 cannot be continued after the
