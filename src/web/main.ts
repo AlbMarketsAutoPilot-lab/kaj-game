@@ -53,6 +53,9 @@ const WALK_MS = 1500;
 const POPUP_PAUSE_MS = 2000;
 const LEVEL_LABEL: Record<RobotLevel, string> = { easy: 'Easy', normal: 'Normal', hard: 'Hard' };
 const SAVE_KEY = 'kaj-save';
+// Inside the Android app (its WebView adds "; wv)" to the browser ID) or the Windows app (WebView2's chrome.webview).
+// Owner (step 2.13): the areas still to visit show on the web only, not in the apps.
+const IN_APP = /; wv\)/.test(navigator.userAgent) || !!(window as unknown as { chrome?: { webview?: unknown } }).chrome?.webview;
 // Step 2.1 (owner's choice A): one memory of seen questions for all human players on this device.
 const SEEN_KEY = 'kaj-seen';
 const QUIZ_SECONDS = 15;
@@ -189,6 +192,8 @@ const NOTE_MS = 5000;
 let confirmWalk: string | null = null;
 // The world map shown full screen (owner, M5).
 let worldFull = false;
+// The continent chip tapped in "It's your turn": up to 5 of its areas not visited yet (owner, step 2.13).
+let peekContinent: string | null = null;
 let shownPlayer: number | null = null;
 // The open popup menu of a drawn prop, and the zoomed view of the area map (kept while the
 // player's area stays the same).
@@ -552,6 +557,7 @@ function resetScreen(): void {
   mapNote = null;
   confirmWalk = null;
   worldFull = false;
+  peekContinent = null;
   popup = null;
   camera = null;
   examReady = null;
@@ -2048,9 +2054,15 @@ function renderModal(s: GameState, actions: Action[], isRobot: boolean): Modal |
     const visited = new Set(me.visitedAreas);
     const count = (ids: Area[]) => ids.filter((a) => visited.has(a.id)).length;
     const shortName = (c: string) => c.replace('North ', 'N. ').replace('South ', 'S. ');
+    // Owner (step 2.13): on the web a continent chip can be tapped; it shows up to 5 areas of it not visited yet.
     const continentsList = continents.map((c) => {
       const all = gameMap.areas.filter((a) => a.continent === c);
-      return chip(`c-${c}`, `${shortName(c)} ${count(all)}/${all.length} · all +${continentReward(gameMap, c)}`, count(all), all.length);
+      const node = chip(`c-${c}`, `${shortName(c)} ${count(all)}/${all.length} · all +${continentReward(gameMap, c)}`, count(all), all.length);
+      if (IN_APP) return node; // the apps: as before step 2.13
+      const b = el('button', { className: `${node.className} tap`, textContent: node.textContent ?? '', title: `Areas of ${c} still to visit` });
+      b.style.background = node.style.background;
+      b.addEventListener('click', () => { peekContinent = c; render(); });
+      return b;
     });
     const ORDER = ['United States', 'Canada', 'Russia', 'China', 'Brazil', 'Australia'];
     const bigNames = [...new Set(gameMap.areas.flatMap((a) => (a.bigCountry ? [a.bigCountry] : [])))]
@@ -2071,14 +2083,36 @@ function renderModal(s: GameState, actions: Action[], isRobot: boolean): Modal |
       last.push(chip('cz', `🛂 Citizenship ${n}/2`, n, 2));
     }
     const row = (title: string, items: HTMLElement[]) => el('div', { className: 'turn-goals' }, el('div', { className: 'turn-goals-title', textContent: title }), el('div', { className: 'turn-grid' }, ...items));
-    return { turn: false, node: wrap(el('div', { className: 'handover' },
+    // The small popup of a tapped continent chip, over "It's your turn".
+    let peek: HTMLElement | null = null;
+    if (peekContinent) {
+      const c = peekContinent;
+      const todo = notVisited(me, c);
+      const close = () => { peekContinent = null; render(); }; // no popup pause: "It's your turn" stays
+      const shut = button('✕ Close', close);
+      shut.className = 'primary';
+      const back = el('div', { className: 'modal-back peek' },
+        el('div', { className: 'modal card peek-card' },
+          el('h2', { textContent: `🌍 ${c}` }),
+          todo.left === 0
+            ? el('p', { textContent: 'All areas visited ✔' })
+            : el('div', {},
+              el('p', { textContent: todo.left > 5 ? `${todo.left} areas still to visit. Start with these 5:` : 'Still to visit:' }),
+              el('ul', {}, ...todo.names.map((n) => el('li', { textContent: n })))),
+          el('div', { className: 'row' }, shut)));
+      back.addEventListener('click', (e) => { if (e.target === back) close(); });
+      peek = back;
+    }
+    const turnNode = wrap(el('div', { className: 'handover' },
       el('div', { className: 'handover-icon' }, me.profile ? iconEl(me.profile) : dot(me.seat)),
       el('h2', { className: 'big-title', textContent: `${nameOf(me.seat)}, it's your turn!` }),
       el('p', { textContent: `Round ${s.round} of ${s.totalRounds}${where ? ` · 📍 ${where}` : ''} · ${plural(me.points, 'point')}` }),
-      row('🌍 Whole continents', continentsList),
+      row(IN_APP ? '🌍 Whole continents' : '🌍 Whole continents · tap one to see areas to visit', continentsList),
       row('🧩 Big countries', bigList),
       el('div', { className: 'turn-last' }, ...last),
-      ok(() => { seenCards.add(turnKey); lastChips.set(me.seat, now); render(); }, "▶ Let's go"))), sound: 'tap', soundKey: turnKey };
+      ok(() => { seenCards.add(turnKey); lastChips.set(me.seat, now); peekContinent = null; render(); }, "▶ Let's go")));
+    if (peek) turnNode.append(peek);
+    return { turn: false, node: turnNode, sound: 'tap', soundKey: turnKey };
   }
   // A person's first turn on a continent (owner, M5): the whole-continent reward to aim for.
   const here2 = me.area ? areaById.get(me.area)! : null;
@@ -2885,6 +2919,21 @@ function countryRows(a: Area): HTMLElement[] {
   });
 }
 
+// A continent's areas the player hasn't visited yet: how many, and the names of at most 5, the closest to the player
+// first (owner, step 2.13: never the whole list, the 5 to start with).
+function notVisited(p: Player, c: string): { left: number; names: string[] } {
+  const left = gameMap.areas.filter((a) => a.continent === c && !p.visitedAreas.includes(a.id));
+  const at = p.area ?? p.travel?.to ?? p.home;
+  const [px, py] = at ? geo.get(at)!.centre : [0, 0];
+  const far = (id: string) => {
+    const [x, y] = geo.get(id)!.centre;
+    const dx = Math.abs(x - px);
+    return Math.hypot(Math.min(dx, 360 - dx), y - py); // across the date line too
+  };
+  const names = left.sort((a, b) => far(a.id) - far(b.id)).slice(0, 5).map((a) => a.name);
+  return { left: left.length, names };
+}
+
 function renderAreaDetails(s: GameState, id: string): HTMLElement {
   const a = areaById.get(id)!;
   const me = currentPlayer(s);
@@ -2892,8 +2941,11 @@ function renderAreaDetails(s: GameState, id: string): HTMLElement {
   const countries = countryRows(a);
   const parts = a.bigCountry ? gameMap.areas.filter((x) => x.bigCountry === a.bigCountry) : [];
   const total = gameMap.areas.filter((x) => x.continent === a.continent).length;
+  const todo = notVisited(me, a.continent);
   const lines = [
     `${a.continent} · 🌍 visit all ${total} areas of ${a.continent}: +${continentReward(gameMap, a.continent)}`,
+    // Owner (step 2.13): only when 5 or fewer areas are left.
+    !IN_APP && me.profile && todo.left > 0 && todo.left <= 5 ? `Still to visit in ${a.continent}: ${todo.names.join(', ')}` : '',
     a.wonder ? `🏛️ ${capital(WONDER_NAME[id] ?? 'a wonder')}: the first visit gives +1 point more` : '',
     a.bigCountry ? `🧩 Part of ${a.bigCountry}: ${me.profile ? `you have visited ${parts.filter((x) => me.visitedAreas.includes(x.id)).length}/${parts.length} parts` : `${parts.length} parts`}` : '',
     routes('airport').length ? `✈️ Airport: flights to ${routes('airport').join(', ')}` : '',
