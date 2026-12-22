@@ -151,7 +151,9 @@ test next turn (read 6 facts, 3 questions, 2 right to pass), Luxury granted at o
 - **Visa test, on every entry:**
   - read 6 notes about the area, then answer 3 a/b questions in the same turn; **[2.12c]** the notes come from the area's
     facts, its test-only geography facts and the capital, neighbour and money challenges about its countries (each as
-    a sentence with its answer), shown as a notebook page;
+    a sentence with its answer), shown as a notebook page; **[2.13]** in a part of a big country (USA, Canada, Russia,
+    China, Brazil, Australia) the notes and questions come from all its parts ("Study notes for your visa: Australia"),
+    and the notes rotate like the questions: the lines least recently read come first, kept on the device;
   - 15 seconds each, started with "Start";
   - **2 of 3 right:** pay the visa and enter;
   - **fewer:** nothing paid, no entry, the turn is used.

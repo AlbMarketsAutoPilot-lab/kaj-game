@@ -153,3 +153,40 @@ test('save version 22 (step 2.12): the seen questions are saved; a version-21 sa
   assert.deepEqual(back.state.players[0].seen, ['flag-esp']);
   for (const version of [20, 21]) assert.ok('error' in loadGame(JSON.stringify({ version, state: s })), String(version));
 });
+
+// Owner (step 2.13): the notebook lines rotate too, and a big country's test asks about the whole country.
+test('visa notebook: the lines not asked are lines the player has not read in the test before', () => {
+  const me = { seen: [] as string[] } as Player;
+  const japan = map30.areas.find((a) => a.id === 'japan')!;
+  const lines = [...map30.facts!.japan, ...map30.examFacts!.japan].map((f) => ({ q: f.question, text: f.text }));
+  lines.push(...areaChallenges(japan).filter((c) => VISA_CHALLENGE_TYPES.includes(c.type)).map((c) => ({ q: c.question, text: challengeStudyLine(c) })));
+  let seed = 11;
+  let before = new Set<string>();
+  for (let k = 0; k < 2; k++) {
+    const [exam, next] = makeExam(map30, 'japan', 3, 6, seed, me);
+    seed = next;
+    const asked = new Set(exam.questions.map((q) => lines.find((l) => l.q === q.text)!.text));
+    const others = exam.study.filter((t) => !asked.has(t));
+    assert.equal(others.length, 3);
+    for (const t of others) assert.ok(!before.has(t), `read again at once: ${t}`);
+    before = new Set(exam.study);
+  }
+  assert.ok(me.seen.filter((id) => id.startsWith('read:')).length >= 9); // 6 read, then 3 new + 3 asked (maybe read before)
+});
+
+test('visa test in a big-country part: the notes and questions come from all its parts', () => {
+  const east = map30.facts!['australia-east'].map((f) => f.text);
+  const west = map30.facts!['australia-west'].map((f) => f.text);
+  const read = new Set<string>();
+  let seed = 3;
+  for (let k = 0; k < 40; k++) {
+    const [exam, next] = makeExam(map30, 'australia-east', 3, 6, seed);
+    seed = next;
+    exam.study.forEach((t) => read.add(t));
+  }
+  assert.ok(east.every((t) => read.has(t)));
+  assert.ok(west.every((t) => read.has(t)));
+  // A country that is not a big country keeps its own lines only.
+  const [{ study }] = makeExam(map30, 'japan', 3, 6, 5);
+  assert.ok(study.every((t) => !east.includes(t) && !west.includes(t)));
+});

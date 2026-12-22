@@ -139,10 +139,14 @@ export function challengeStudyLine(c: Challenge): string {
 interface ExamItem { id: string; text: string; ask: (seed: number) => [QuizQuestion, number] }
 
 function examItems(map: GameMap, areaId: string): ExamItem[] {
-  // The area's facts plus its test-only geography facts (step 2.3), then the challenges (step 2.12c).
-  const facts = [...(map.facts?.[areaId] ?? []), ...(map.examFacts?.[areaId] ?? [])];
+  // The area's facts plus its test-only geography facts (step 2.3), then the challenges (step 2.12c). Owner (step
+  // 2.13): a part of a big country asks about the whole country (the visa is for all its parts), this part first.
   const area = map.areas.find((a) => a.id === areaId);
-  const challenges = area ? areaChallenges(area).filter((c) => VISA_CHALLENGE_TYPES.includes(c.type)) : [];
+  const parts = area?.bigCountry ? [area, ...map.areas.filter((a) => a.bigCountry === area.bigCountry && a.id !== areaId)] : [];
+  const ids = parts.length ? parts.map((a) => a.id) : [areaId];
+  const facts = ids.flatMap((id) => [...(map.facts?.[id] ?? []), ...(map.examFacts?.[id] ?? [])]);
+  const challenges = (parts.length ? parts : area ? [area] : []).flatMap((a) => areaChallenges(a))
+    .filter((c, i, list) => VISA_CHALLENGE_TYPES.includes(c.type) && list.findIndex((x) => x.id === c.id) === i);
   return [
     ...facts.map((fact) => ({ id: factId(fact), text: fact.text, ask: (seed: number) => factQuestion(fact, seed) })),
     ...challenges.map((c) => ({
@@ -150,26 +154,33 @@ function examItems(map: GameMap, areaId: string): ExamItem[] {
       text: challengeStudyLine(c),
       ask: (seed: number): [QuizQuestion, number] => [{ text: c.question, options: [...c.options], correct: c.correct, id: c.id }, seed],
     })),
-  ];
+  ].filter((x, i, list) => list.findIndex((y) => y.id === x.id) === i);
 }
 
+// A study line the player has read in a visa notebook, kept in the same memory as the questions (owner, step 2.13).
+const READ = 'read:';
+
 // The visa test (citizenship test before step 2.6): `studied` lines of the area to read, then `count` questions
-// about `count` of them. The questions come from the player's rotation (step 2.1, `me.seen` is updated); the other
-// study lines are drawn at random from the rest. The study lines keep the area's own order (facts, then challenges),
-// so they don't show which ones are asked. An area with nothing to ask (the test maps) gets placeholder questions,
-// each with its answer as the study line.
+// about `count` of them. The questions come from the player's rotation (step 2.1, `me.seen` is updated). Owner (step
+// 2.13): the other study lines rotate too, the lines least recently read first (marked `read:` in `me.seen`, so they
+// are kept on the device across games), and every line shown counts as read. The study lines keep the area's own
+// order (facts, then challenges), so they don't show which ones are asked. An area with nothing to ask (the test maps)
+// gets placeholder questions, each with its answer as the study line.
 export function makeExam(map: GameMap, areaId: string, count: number, studied: number, seed: number, me?: Player): [{ questions: QuizQuestion[]; study: string[] }, number] {
   const all = examItems(map, areaId);
   const ids = all.map((x) => x.id);
   let [asked, seen, rng] = drawFresh(ids, me?.seen ?? [], Math.min(count, studied), seed);
-  if (me) me.seen = seen;
   const picked = asked.map((id) => ids.indexOf(id));
-  const left = all.map((_, i) => i).filter((i) => !picked.includes(i));
-  for (let k = picked.length; k < Math.min(studied, all.length); k++) {
-    let i: number;
-    [i, rng] = randomInt(rng, left.length);
-    picked.push(left.splice(i, 1)[0]);
+  const need = Math.min(studied, all.length) - picked.length;
+  if (need > 0) {
+    let extra: string[];
+    [extra, seen, rng] = drawFresh(ids.filter((id) => !asked.includes(id)).map((id) => READ + id), seen, need, rng);
+    picked.push(...extra.map((r) => ids.indexOf(r.slice(READ.length))));
   }
+  // The asked lines are read too: they go to the end of the reading memory.
+  const readAsked = asked.map((id) => READ + id);
+  seen = [...seen.filter((id) => !readAsked.includes(id)), ...readAsked];
+  if (me) me.seen = seen;
   const questions: QuizQuestion[] = [];
   const study: string[] = [];
   for (let k = 0; k < count; k++) {

@@ -1294,6 +1294,21 @@ turns) and 18 of 20 (100 turns); A 32 of 40 and 15 of 20 (more points outside th
 Both were worse on the fair lines, so both were taken back (owner's rule); the profile order and Kris Ann's cards are
 as before J6. Tests: 262 pass; a full 100-turn game by script finished with no page error.
 
+## The visa test repeats less (step 2.13, owner-approved 2026-12-22)
+
+From the test players: the same Australia notes (the reef, koalas, wombat poo) came "all the time". The questions were
+already random and rotated (measured: each of Australia East's 16 lines asked in 18–21% of first tests), but the pool
+was small (16–20 lines per area) and each notebook shows 6 lines, picked at random, so a line was read in 37% of tests.
+- **Big countries** (USA, Canada, Russia, China, Brazil, Australia): the test in any part asks from all its parts, this
+  part first (`examItems`): 30–45 lines instead of about 16; the notebook says "Study notes for your visa: Australia".
+- **The notebook lines rotate**: the 3 lines not asked are the ones least recently read (`read:<id>` in `seen`, kept on
+  the device with the questions); every line shown counts as read. Same save version (22).
+- Measured, 20 tests in a row on one device: Australia East's koala line in 20% of notebooks (was 37%), lines read again
+  in the next test 0.51 (was 1.86), a question from the 4 tests before 12% (was 49%); Japan (not a big country): lines
+  read again 1.14 (was 1.86), questions as before.
+- Lab (`lab2.ts R13 3200`, `lab2.ts R13-100 3200 --lines=100`, the same seeds): **34 of 40** and **18 of 20**, as
+  2.12c; failed visa tests 14.9–16.2%. Tests: 264 pass (2 new in `tests/rotation.test.ts`).
+
 ## Project setup
 
 - TypeScript, run directly by Node 22.18 or newer (no build step for tests).
