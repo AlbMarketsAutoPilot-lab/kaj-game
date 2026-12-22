@@ -1506,7 +1506,8 @@ function renderVisaTest(box: HTMLElement, s: GameState, who: HTMLElement): void 
     const owner = visaOwner(s, me, me.area, test.to);
     box.append(el('h2', {}, who, `: visa test for ${where}`),
       el('p', { className: 'small', textContent: `🛂 ${where} is ${owner ? `${nameOf(owner.seat)}'s` : 'another player\'s'} citizenship. Read your notes: the questions are about them. Take your time.` }),
-      studyNotebook(key, where, test.study, test.questions.length),
+      // Owner (step 2.13): a big country's notes are about the whole country.
+      studyNotebook(key, areaById.get(test.to)!.bigCountry ?? where, test.study, test.questions.length),
       el('div', { className: 'row stick ready' }, button('📖 I\'m ready', ready)));
   } else {
     box.append(el('h2', {}, who, `: question ${n + 1} of ${test.questions.length}`),
