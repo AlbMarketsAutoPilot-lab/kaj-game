@@ -272,6 +272,8 @@ function renderStart(): void {
   const play = button('▶ Play', () => (guideSeen() ? renderSetup() : guide(renderSetup)));
   play.className = 'primary big';
   const howTo = button('📖 How to play', () => guide(renderStart, '✔ Back to the start'));
+  // Owner (step 2.13): the records can be seen from the home page too (the 30-turn tab first, no new win marked).
+  const records = button('🏆 Records', () => openOverlay(recordsBox(loadRecords(), 30, { turns: 0, places: [] }, closeOverlay)));
   // A saved game continues on its own map (task M4).
   const savedMap = saved && 'state' in saved ? mapById(saved.state.mapId) : undefined;
   // Audit 2.13: before the game starts (profiles and home countries) there is no round yet.
@@ -290,7 +292,7 @@ function renderStart(): void {
   app.replaceChildren(
     el('section', { className: 'poster' },
       POSTER ? el('img', { src: POSTER, alt: "Kris Ann's Journey" }) : title(),
-      el('div', { className: 'poster-buttons' }, play, resume ?? '', howTo, soundButton()),
+      el('div', { className: 'poster-buttons' }, play, resume ?? '', howTo, records, soundButton()),
       el('footer', { className: 'poster-legal' },
         el('p', {}, legalLink('privacy'), legalLink('copyright')),
         el('p', { textContent: '© 2026 Connect AL. All rights reserved.' }))),
