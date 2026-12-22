@@ -8,6 +8,7 @@ import {
   GO_HOME_POINTS,
   GO_HOME_TURNS,
   MOST_BUSINESSES_BONUS,
+  MOST_WONDERS_BONUS,
   MAX_ROBOTS,
   MAX_SEATS,
   MIN_SEATS,
@@ -591,12 +592,12 @@ export function businessValue(state: GameState, seat: number): number {
 // Final score: points plus the price of every business owned (owner's rule, task 9), never below 0.
 // (The Nomad's −5 for fewer than 3 continents was replaced by +5 for 3 continents, owner 2026-10-11.)
 export function finalScore(state: GameState, p: Player): number {
-  return scoreWith(state.businesses, p);
+  return scoreWith(state.players, state.businesses, p);
 }
 
-function scoreWith(businesses: Business[], p: Player): number {
+function scoreWith(players: Player[], businesses: Business[], p: Player): number {
   const value = businesses.filter((b) => b.owner === p.seat).reduce((sum, b) => sum + BUSINESS_PRICE[b.kind], 0);
-  return addPoints(p.points + value + mostBusinessesBonus(businesses, p.seat), 0);
+  return addPoints(p.points + value + mostBusinessesBonus(businesses, p.seat) + mostWondersBonus(players, businesses, p.seat), 0);
 }
 
 // How many businesses a player owns.
@@ -604,13 +605,28 @@ export function businessCount(businesses: Business[], seat: number): number {
   return businesses.filter((b) => b.owner === seat).length;
 }
 
-// Step 2.7 (owner): every player owning the most businesses (at least 1) gets +1 at the end. It is
+// How many wonder areas a player has visited (every wonder area has guided tours, so the businesses name them).
+export function wonderCount(businesses: Business[], p: Player): number {
+  return businesses.filter((b) => b.kind === 'tours' && p.visitedAreas.includes(b.area)).length;
+}
+
+// The bonus of a "most …" at the end: only for a single clear winner (owner, 2026-12-22); a tie gives nothing.
+function soleMost(counts: number[], mine: number, bonus: number): number {
+  const most = Math.max(0, ...counts);
+  return most > 0 && mine === most && counts.filter((n) => n === most).length === 1 ? bonus : 0;
+}
+
+// Step 2.7 (owner): the player owning the most businesses gets +1 at the end (owner, 2026-12-22: not on a tie). It is
 // counted in the final score shown during the game too ("if the game ended now").
 export function mostBusinessesBonus(businesses: Business[], seat: number): number {
-  const counts = new Map<number, number>();
-  for (const b of businesses) if (b.owner !== null) counts.set(b.owner, (counts.get(b.owner) ?? 0) + 1);
-  const most = Math.max(0, ...counts.values());
-  return most > 0 && counts.get(seat) === most ? MOST_BUSINESSES_BONUS : 0;
+  const owners = [...new Set(businesses.flatMap((b) => (b.owner === null ? [] : [b.owner])))];
+  return soleMost(owners.map((o) => businessCount(businesses, o)), businessCount(businesses, seat), MOST_BUSINESSES_BONUS);
+}
+
+// Owner (2026-12-22): the player who visited the most wonders gets +1 at the end (not on a tie).
+export function mostWondersBonus(players: Player[], businesses: Business[], seat: number): number {
+  const me = players.find((p) => p.seat === seat)!;
+  return soleMost(players.map((p) => wonderCount(businesses, p)), wonderCount(businesses, me), MOST_WONDERS_BONUS);
 }
 
 // The player standing in an area may buy its business if nobody owns it and they can pay.
@@ -1021,7 +1037,7 @@ function endTurn(state: GameState, map: GameMap): void {
 // The best final score (see finalScore) wins; ties go to more businesses (step 2.7, owner), then more
 // continents, then more areas.
 export function rank(players: Player[], businesses: Business[] = []): GameResult {
-  const key = (p: Player) => [scoreWith(businesses, p), businessCount(businesses, p.seat), p.visitedContinents.length, p.visitedAreas.length];
+  const key = (p: Player) => [scoreWith(players, businesses, p), businessCount(businesses, p.seat), p.visitedContinents.length, p.visitedAreas.length];
   const compare = (a: Player, b: Player) => {
     const ka = key(a);
     const kb = key(b);

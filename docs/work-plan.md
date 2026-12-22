@@ -1000,6 +1000,15 @@ engine (high, 2), J3 shapes, J4 facts (2), J5 screens (2), J6 test games (2), me
 - Saves: 2.1 raised the save version to 15, so a game in progress from 1.0.2 cannot be continued after the
   update (say so in the release notes).
 
+**After 2.0.0: Teacher Approved changes (owner-approved, 2026-12-22).** Google Play's teachers approved 1.0.2 but not
+2.0.0 (reviewed 2026-12-07; feedback on texts, buttons, engagement and creativity, no exact fault named). Everything of
+2.0 stays; done: kind words and bigger buttons on the end screen, a shorter guide (the same 16 slides), one visa notice
+instead of two, shorter texts before the first move, a 🏛️ Wonders button with the wonders still to visit. **Rules:** +1 at
+the end for the most wonders visited, and +1 for the most businesses, each only for a single clear winner. No lab run
+(owner's decision): fairness not measured. Saves stay v22. Not approved, left as they are: the "It's your turn" boxes, the
+news cards, the country list, the player chips. Details: `docs/engine.md`, "End bonuses, wonders button and simpler texts".
+Next (owner): deploy to the web, Windows and Android, each in its own session; then ask for a new Teacher Approved review.
+
 ## Browser version or Android only?
 
 **Short answer: do both, because they are the same work.**

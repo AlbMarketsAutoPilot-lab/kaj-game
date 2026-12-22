@@ -168,8 +168,11 @@ export const BUSINESS_PRICE: Readonly<Record<BusinessKind, number>> = {
   bus: 1,
   car: 1,
 };
-// Step 2.7 (owner): at the end, every player owning the most businesses (at least 1) gets +1.
+// Step 2.7 (owner): at the end, the player owning the most businesses gets +1. Owner (2026-12-22): only a single
+// clear winner; if two or more players tie for the most, nobody gets it.
 export const MOST_BUSINESSES_BONUS = 1;
+// Owner (2026-12-22): the same for the most wonders visited: +1 for a single clear winner, nothing on a tie.
+export const MOST_WONDERS_BONUS = 1;
 
 // The business that sells the tickets at each kind of departure point.
 export const TICKET_BUSINESS: Readonly<Record<RouteKind, BusinessKind>> = {

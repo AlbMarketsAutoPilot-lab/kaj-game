@@ -17,16 +17,16 @@ own-area cards (a1–a12) are general cards now (c34–c45, same points).
 
 | Map | Profile | 2 players | 3 or 4 players |
 |---|---|---|---|
-| 30 turns | Backpacker | good 1×, bad 0.91× | good 0.93×, bad 1.81× |
-| 30 turns | Business | good 1.1×, bad 0.79× | good 1.2×, bad 1.44× |
-| 30 turns | Luxury | good 1×, bad 1.12× | good 1.3×, bad 1.23× |
-| 30 turns | Nomad | good 1.1×, bad 0.66× | good 1.1×, bad 0.81× |
-| 30 turns | Krisann | good 1×, bad 1.48× | good 1×, bad 1.03× |
-| 50 turns | Backpacker | good 1×, bad 1.29× | good 0.93×, bad 2.25× |
-| 50 turns | Business | good 1.1×, bad 1.13× | good 1.2×, bad 1.19× |
-| 50 turns | Luxury | good 1×, bad 1.24× | good 1.3×, bad 1.21× |
-| 50 turns | Nomad | good 1×, bad 0.72× | good 1.1×, bad 0.81× |
-| 50 turns | Krisann | good 1×, bad 1.25× | good 1×, bad 0.97× |
+| 30 turns | Backpacker | good 1×, bad 0.8433406592546896× | good 0.93×, bad 1.9536534101807108× |
+| 30 turns | Business | good 1.1×, bad 1.058216939059088× | good 1.2×, bad 1.8028893787315767× |
+| 30 turns | Luxury | good 1×, bad 1.2211522139647586× | good 1.3×, bad 1.2454133333893371× |
+| 30 turns | Nomad | good 1.1×, bad 0.5446647360749842× | good 1.1×, bad 0.8214035396682249× |
+| 30 turns | Krisann | good 1×, bad 1.4434586698019325× | good 1×, bad 0.8061856743891243× |
+| 50 turns | Backpacker | good 1×, bad 1.4423859614550982× | good 0.93×, bad 2.2977081548575096× |
+| 50 turns | Business | good 1.1×, bad 1.503980212143605× | good 1.2×, bad 1.3581292336214332× |
+| 50 turns | Luxury | good 1×, bad 1.4704043702713927× | good 1.3×, bad 1.2675839411802088× |
+| 50 turns | Nomad | good 1×, bad 0.8029537058840832× | good 1.1×, bad 0.9118315784773889× |
+| 50 turns | Krisann | good 1×, bad 1.0565602150742184× | good 1×, bad 0.7635060674354874× |
 
 To report a problem, give the id (for example "c7: …").
 
@@ -85,10 +85,10 @@ To report a problem, give the id (for example "c7: …").
 | Id | Headline | Card | Effect |
 |---|---|---|---|
 | k1 | 🧠 Good at quizzes | “Travelling for free with a quiz?” asks Dad. “Then answer correctly, or you lose the turn! After 3 wrong answers in the same place, you must pay anyway, or go home.” Kris Ann is good at quizzes! | +2 |
-| k2 | 📸 A wonder! | “Our first visit to a wonder gives 1 point more,” says Dad. “But if someone owns its guided tours, we pay them 1 point to go in. Lucky us, nobody does!” Kris Ann takes plenty of pictures of the wonder. | +1 |
+| k2 | 📸 A wonder! | “Our first visit to a wonder gives 1 point more,” says Dad. “But if someone owns its guided tours, we pay them 1 point to go in. Lucky us, nobody does! Visit more wonders than anyone else and you get +1 at the end.” Kris Ann takes plenty of pictures of the wonder. | +1 |
 | k3 | 🌍 One more area to go | Dad counts on his fingers: “Visit every area of a continent and it gives you a bonus, once.” Kris Ann marks the missing areas on her map. | +1 |
 | k4 | 🌠 Exploring is good | “Why explore?” asks Kris Ann. “Because every new area gives 1 point,” says Dad, “and the first step on a new continent gives 2 more. Places we have already visited give 0.” Exploring is not bad after all! | 0 (+1) |
 | k5 | 🛂 Visa required | “Stop!” says Dad. “This country needs a visa! Answer correctly 2 of 3 questions about the country, pay the 2-point visa, and you can enter.” Kris Ann thinks a bit, then changes direction! | 0 |
-| k6 | 🏢 Not for sale | Dad explains to Kris Ann: “A business 🏢 earns points when others use it. At the end, it still counts what you paid for it: 2 points + 0 business or 0 points + 2 business = 2 points. Whoever owns the most businesses gets +1 more.” Kris Ann can’t own one, and she sulks. | -1 |
+| k6 | 🏢 Not for sale | Dad explains to Kris Ann: “A business 🏢 earns points when others use it. At the end, it still counts what you paid for it: 2 points + 0 business or 0 points + 2 business = 2 points. Own more businesses than anyone else and you get +1 more.” Kris Ann can’t own one, and she sulks. | -1 |
 | k7 | 🎲 Too fast! | On a long trip Kris Ann accepts a challenge! Dad explains: “A right answer gives 1 point, a wrong one takes 1 away.” Kris Ann answers before he finishes, and gets it wrong. | -1 |
 | k8 | ⏰ The missed plane | Dad explains to Kris Ann: “The free quiz trip is slower. Paying costs more, but we get there faster.” Kris Ann can’t decide, and the plane leaves without them. | -2 (-1) |

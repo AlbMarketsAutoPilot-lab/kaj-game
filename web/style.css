@@ -494,6 +494,8 @@ button.turn-chip:hover:not(:disabled) { filter: brightness(1.2); }
 .peek-card { width: min(360px, 100%); text-align: center; }
 .peek-card ul { list-style: none; padding: 0; font-size: 1rem; }
 .peek-card li { margin: 3px 0; }
+.peek-card ul.wonders-left { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; font-size: 0.92rem; margin: 6px 0; }
+.peek-card:has(.wonders-left) { width: min(560px, 100%); }
 .turn-chip.glow { box-shadow: inset 0 0 6px 2px rgba(255, 213, 74, 0.9), 0 0 0 1px #ffd54a; border-color: #fff3b0; }
 /* The profile's advantages before a person confirms it. */
 .profile-good { text-align: left; margin: 6px 0 10px; padding-left: 1.2em; }
@@ -509,15 +511,17 @@ button.turn-chip:hover:not(:disabled) { filter: brightness(1.2); }
 .modal.fin-modal { width: min(760px, 100%); padding: 8px 12px; }
 .fin2 { display: grid; grid-template-columns: 38% 1fr; gap: 10px; align-items: center; }
 .fin2 .trophy { font-size: 2.4rem; }
-.fin2 .big-title { font-size: 1.15rem; margin: 2px 0; }
-.fin2 .cheer { font-size: 0.78rem; margin: 3px 0; }
-.fin2 .rec-line { font-size: 0.78rem; margin: 3px 0; color: var(--gold-bright); }
-.fin2 .ranking { display: block; margin: 0; padding: 0; list-style: none; font-size: 0.8rem; text-align: left; }
+.fin2 .big-title { font-size: 1.25rem; margin: 2px 0; }
+.fin2 .cheer { font-size: 1rem; line-height: 1.3; margin: 4px 0; }
+.fin2 .rec-line { font-size: 0.95rem; margin: 3px 0; color: var(--gold-bright); }
+.fin2 .ranking { display: block; margin: 0; padding: 0; list-style: none; font-size: 0.95rem; text-align: left; }
 .fin2 .ranking li { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 2px 10px 2px 6px; margin: 3px 0; }
 .fin2 .ranking b { white-space: nowrap; }
-.fin2 .ranking small { color: var(--muted); font-size: 0.7rem; display: block; padding-left: 2.2em; }
-.fin2 button { font-size: 0.8rem; padding: 5px 10px; }
-.fin2 .ppb { font-size: 0.7rem; padding: 3px 8px; white-space: nowrap; }
+.fin2 .ranking small { color: var(--muted); font-size: 0.85rem; display: block; padding-left: 2.2em; }
+/* Owner (2026-12-22): bigger texts and buttons on the end screen, for young players. */
+.fin2 button { font-size: 1rem; padding: 8px 14px; }
+.fin2 button.big { font-size: 1.2rem; padding: 10px 24px; }
+.fin2 .ppb { font-size: 0.9rem; padding: 7px 10px; white-space: nowrap; }
 .fin2 .row { margin-top: 4px; justify-content: center; }
 .pp-back { z-index: 20; background: rgba(2, 20, 24, 0.78); padding: 8px; }
 /* Step 2.12 J6 (owner): the passport when a person chooses the home country: a greeting above, one button below. */
