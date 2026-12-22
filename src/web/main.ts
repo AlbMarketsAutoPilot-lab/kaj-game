@@ -2,9 +2,9 @@
 // landscape board (left: the current area drawn; right: the world map and the turn panel).
 // Robots play with simple rules, at the level chosen for each seat (task 13).
 
-import { BUSINESS_PRICE, cardEvery, CHALLENGE_POINTS, SETUP_LENGTHS, CONTINENT_BONUS, VISA_TEST_FACTS, VISA_TEST_PASS, POINTS_NOMAD_BONUS, POINTS_NOMAD_TRIP, POINTS_NEW_AREA, POINTS_NEW_CONTINENT, POINTS_WONDER, WELCOME_BONUS, GO_HOME_POINTS, GO_HOME_TURNS, MOST_BUSINESSES_BONUS, QUIZ_TRIES, ROUTE_KINDS, bigCountryReward, ownsNoBusiness, KRISANN_BIG_COUNTRY_EXTRA, KRISANN_PLANE_PRICE, canRide, TICKET_BUSINESS, TICKET_PRICE, ticketPrice, TOUR_FEE, travelTurns, VISA_PRICE } from '../engine/constants.ts';
+import { BUSINESS_PRICE, cardEvery, CHALLENGE_POINTS, SETUP_LENGTHS, CONTINENT_BONUS, VISA_TEST_FACTS, VISA_TEST_PASS, POINTS_NOMAD_BONUS, POINTS_NOMAD_TRIP, POINTS_NEW_AREA, POINTS_NEW_CONTINENT, POINTS_WONDER, WELCOME_BONUS, GO_HOME_POINTS, GO_HOME_TURNS, MOST_BUSINESSES_BONUS, MOST_WONDERS_BONUS, QUIZ_TRIES, ROUTE_KINDS, bigCountryReward, ownsNoBusiness, KRISANN_BIG_COUNTRY_EXTRA, KRISANN_PLANE_PRICE, canRide, TICKET_BUSINESS, TICKET_PRICE, ticketPrice, TOUR_FEE, travelTurns, VISA_PRICE } from '../engine/constants.ts';
 import {
-  apply, blockedByMoney, continentReward, citizenAreas, citizenshipOf, needsVisaTest, visaOwner, bookedBy, businessAt, canPayAfterQuiz, destinations, businessValue, businessCount, mostBusinessesBonus, createGame, currentPlayer, entryFees, feeTotal, finalScore, homeFor, landTurnsToCard, legalActions, nomadAlert,
+  apply, blockedByMoney, continentReward, citizenAreas, citizenshipOf, needsVisaTest, visaOwner, bookedBy, businessAt, canPayAfterQuiz, destinations, businessValue, businessCount, mostBusinessesBonus, mostWondersBonus, wonderCount, createGame, currentPlayer, entryFees, feeTotal, finalScore, homeFor, landTurnsToCard, legalActions, nomadAlert,
 } from '../engine/engine.ts';
 import { robotAction } from '../engine/normal-robot.ts';
 import { loadGame, saveGame } from '../engine/save.ts';
@@ -193,7 +193,7 @@ let confirmWalk: string | null = null;
 // The world map shown full screen (owner, M5).
 let worldFull = false;
 // The continent chip tapped in "It's your turn": up to 5 of its areas not visited yet (owner, step 2.13).
-let peekContinent: string | null = null;
+let peekContinent: string | null = null; // a continent's name, or 'wonders'
 let shownPlayer: number | null = null;
 // The open popup menu of a drawn prop, and the zoomed view of the area map (kept while the
 // player's area stays the same).
@@ -432,8 +432,6 @@ const infoOff = (k: InfoKind) => { try { return localStorage.getItem(INFO_KEY(k)
 function setInfoOff(k: InfoKind): void {
   try { localStorage.setItem(INFO_KEY(k), '1'); } catch { /* not kept */ }
 }
-// A move into a visa country waits here until the visa notice is read.
-let visaInfo: Action | null = null;
 // Step 2.12 J6: the seat whose start passport is open (just after choosing the home country).
 let startPassport: number | null = null;
 
@@ -473,22 +471,22 @@ function profileNote(p: Profile, who = ''): HTMLElement {
   const trips = `planes ${plane ? plural(plane, 'travel turn') : 'arrive right away'}, ships ${plural(ship, 'travel turn')}`;
   // Step 2.7 (owner): with the free quiz every profile travels like the Backpacker.
   const quizTrips = `with the free quiz: planes ${plural(travelTurns(p, 'airport', false), 'travel turn')}, ships ${plural(travelTurns(p, 'port', false), 'travel turn')}`;
-  const CITIZEN_LINE = `A citizen of its home country from the start: others pay it a ${VISA_PRICE}-point visa to enter.`;
-  const CAR_LINE = `Can rent a car in Mexico (${plural(ticketPrice(p, 'car') ?? 0, 'point')}): all of the USA or all of Canada (+${bigCountryReward(p, 3)}) at once.`;
+  const CITIZEN_LINE = `Citizen of the home country: others pay a ${VISA_PRICE}-point visa to enter.`;
+  const CAR_LINE = `Car from Mexico (${plural(ticketPrice(p, 'car') ?? 0, 'point')}): all of the USA or Canada (+${bigCountryReward(p, 3)}) at once.`;
   const good: Record<Profile, string[]> = {
-    backpacker: ['Never pays for a ticket: always the free quiz.', 'Can take the bus from Mongolia: all of Russia (+5) or all of China (+3) at once.', 'Can try to hitchhike from Mexico: all of the USA or all of Canada (+5) at once, if a car stops.', `+${CONTINENT_BONUS.backpacker!.points} for visiting ${CONTINENT_BONUS.backpacker!.continents} continents.`, CITIZEN_LINE],
-    business: [CITIZEN_LINE, 'Can take a 2nd citizenship for free, once, in an area it stands in.', 'Never pays a visa (but takes the visa test).', `Fast when it pays: ${trips}.`, CAR_LINE],
-    luxury: ['Can fly or sail to any airport or port.', CITIZEN_LINE, 'Never takes a visa test (it pays the visa).', `Fast when it pays: ${trips}.`, CAR_LINE],
+    backpacker: ['Free tickets: just pass the quiz.', `Visit ${CONTINENT_BONUS.backpacker!.continents} continents: +${CONTINENT_BONUS.backpacker!.points}.`, 'Bus from Mongolia: all of Russia (+5) or China (+3) at once.', 'Hitchhike in Mexico: all of the USA or Canada (+5) at once, if a car stops.', CITIZEN_LINE],
+    business: ['Never pays a visa, but takes the visa test.', CITIZEN_LINE, 'One free 2nd citizenship, in an area it stands in.', `Fast with a ticket: ${trips}.`, CAR_LINE],
+    luxury: ['Flies or sails to any airport or port.', 'No visa tests: it just pays the visa.', CITIZEN_LINE, `Fast with a ticket: ${trips}.`, CAR_LINE],
     // Step 2.8 (owner): the boss alerts stay a surprise; the trip point in one short line.
-    nomad: [`The cheapest tickets: ${plural(price ?? 0, 'point')} for planes, ships and trains; fast when it pays: ${trips}.`, `Gets paid +${POINTS_NOMAD_TRIP} during trips to new areas.`, 'Can take the bus from Mongolia: all of Russia (+5) or all of China (+3) at once.', CAR_LINE],
+    nomad: [`The cheapest tickets: ${plural(price ?? 0, 'point')}.`, `+${POINTS_NOMAD_TRIP} during trips to new areas.`, `Fast with a ticket: ${trips}.`, 'Bus from Mongolia: all of Russia (+5) or China (+3) at once.', CAR_LINE],
     // Step 2.11 (owner): Kris Ann, the game's heroine, travels with her Dad.
-    krisann: [`+${KRISANN_BIG_COUNTRY_EXTRA} extra for every big country she finishes: USA, Canada, Russia +${bigCountryReward('krisann', 3)}; China, Brazil, Australia +${bigCountryReward('krisann', 2)}.`, `Can take the bus from Mongolia: all of Russia (+${bigCountryReward('krisann', 3)}) or all of China (+${bigCountryReward('krisann', 2)}) at once.`, `Can rent a car in Mexico (${plural(ticketPrice('krisann', 'car') ?? 0, 'point')}): all of the USA or all of Canada (+${bigCountryReward('krisann', 3)}) at once.`, `A citizen of her home country from the start: others pay her a ${VISA_PRICE}-point visa to enter.`, 'Travels with Dad.'],
+    krisann: [`+${KRISANN_BIG_COUNTRY_EXTRA} extra for every big country she finishes.`, `Bus from Mongolia: all of Russia (+${bigCountryReward('krisann', 3)}) or China (+${bigCountryReward('krisann', 2)}) at once.`, CAR_LINE, CITIZEN_LINE, 'Travels with Dad.'],
   };
   const bad: Record<Profile, string[]> = {
-    backpacker: ['Travels by plane, ship, train or bus only with the quiz (one try per turn), and never rents a car.', `Slow: ${trips}.`],
+    backpacker: ['Must pass the quiz for every ticket, one try per turn. Never rents a car.', `Slow: ${trips}.`],
     business: [`Ticket ${plural(price ?? 0, 'point')}.`, `Slower ${quizTrips}.`, 'Can\'t take the bus.'],
     luxury: [`The highest ticket: ${plural(price ?? 0, 'point')}.`, `Slower ${quizTrips}.`, 'Can\'t take the train or the bus.'],
-    nomad: ['No citizenship: it pays visas but never receives any.', 'Works on trips: no travel challenges.', `No trip point for a paid plane, train or bus (0 travel turns). Slower ${quizTrips}.`],
+    nomad: ['No citizenship: it pays visas, but gets none.', 'Works on trips: no travel challenges.', `No trip point for a paid plane, train or bus (0 travel turns). Slower ${quizTrips}.`],
     krisann: ['Never owns a business.', `Plane ticket ${plural(KRISANN_PLANE_PRICE, 'point')}; ship, train, bus and car ${plural(price ?? 0, 'point')}.`, `Slower ${quizTrips}.`],
   };
   if (who === GOOD_ONLY) return el('ul', { className: 'profile-good' }, ...good[p].map((t) => el('li', { textContent: t })));
@@ -549,7 +547,6 @@ function resetScreen(): void {
   citizenPopup = false;
   pendingFees = null;
   pendingProfile = null;
-  visaInfo = null;
   startPassport = null;
   selling = false;
   zoom = null;
@@ -855,10 +852,12 @@ function incomeLine(s: GameState, p: Payment): { seat: number; text: string } | 
 // more continents, then more areas (the engine's rank).
 function scoreDetail(s: GameState, seat: number): string {
   const p = s.players[seat];
-  const bonus = mostBusinessesBonus(s.businesses, seat);
   const owned = businessCount(s.businesses, seat);
-  return [`${p.points} travel`, `${businessValue(s, seat)} from businesses`, ...(bonus ? [`${bonus} for the most businesses`] : [])].join(' + ')
-    + `; ${owned === 1 ? '1 business' : `${owned} businesses`}`;
+  const most = mostBusinessesBonus(s.businesses, seat);
+  const wonders = mostWondersBonus(s.players, s.businesses, seat);
+  return [`${p.points} travel`, `${businessValue(s, seat)} from businesses`,
+    ...(most ? [`${most} for the most businesses`] : []), ...(wonders ? [`${wonders} for the most wonders`] : [])].join(' + ')
+    + `; ${owned === 1 ? '1 business' : `${owned} businesses`}, ${plural(wonderCount(s.businesses, p), 'wonder')}`;
 }
 function rankKey(s: GameState, p: Player): number[] {
   return [finalScore(s, p), businessCount(s.businesses, p.seat), p.visitedContinents.length, p.visitedAreas.length];
@@ -867,10 +866,11 @@ function placeOf(s: GameState, p: Player): number {
   const better = (a: number[], b: number[]) => { for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] > b[i]; return false; };
   return 1 + s.players.filter((o) => better(rankKey(s, o), rankKey(s, p))).length;
 }
-const TIE_RULE = `Equal points? The player with more businesses wins, then more continents, then more areas. Owning the most businesses also gives +${MOST_BUSINESSES_BONUS} at the end.`;
+const BONUS_RULE = `Most businesses: +${MOST_BUSINESSES_BONUS}. Most wonders visited: +${MOST_WONDERS_BONUS}. If players tie for the most, nobody gets that bonus.`;
+const TIE_RULE = `${BONUS_RULE} Equal points? More businesses wins, then more continents, then more areas.`;
 
 // The end of the game: the winner popup (step 2.10 design, owner). Left: the trophy, the title, a cheer for
-// every winning person (robots never; other places are not mentioned) with their new record, if any. Right:
+// every winning person with their new record, if any, and kind words for every other person (owner, 2026-12-22). Right:
 // the ranking, a passport button on each person's row, then "Play again" and "Records". The passport and
 // the records open over this popup, which stays until "Play again" (or the back button).
 function finishPopup(s: GameState): HTMLElement {
@@ -894,8 +894,16 @@ function finishPopup(s: GameState): HTMLElement {
       : `🏆 Congratulations, ${nameOf(w)}! ${plural(finalScore(s, p), 'point')}, ${plural(p.visitedAreas.length, 'area')}, ${plural(p.visitedContinents.length, 'continent')}!` }),
       ...(place ? [el('p', { className: 'rec-line', textContent: recordLine(place, s.totalRounds, short) })] : [])];
   });
+  // Owner (2026-12-22): a person who didn't win reads what the journey gave: the areas and the passport's stamps.
+  const others = s.players.filter((p) => p.kind === 'human' && !r.winners.includes(p.seat));
+  for (const p of others) {
+    const areas = p.visitedAreas.length;
+    cheers.push(el('p', { className: 'cheer', textContent: others.length + humanWinners.length > 1
+      ? `🌟 Great journey, ${nameOf(p.seat)}! ${plural(areas, 'area')}, ${plural(areas, 'stamp')}!`
+      : `🌟 Great journey, ${nameOf(p.seat)}! You explored ${plural(areas, 'area')} on ${plural(p.visitedContinents.length, 'continent')}. Your passport has ${plural(areas, 'stamp')}: open it and see!` }));
+  }
   const again = button('▶ Play again', () => { closeOverlay(); renderSetup(); });
-  again.className = 'primary';
+  again.className = 'primary big';
   const records = button('🏆 Records', () => openOverlay(recordsBox(loadRecords(), s.totalRounds, { turns: s.totalRounds, places: [...places.values()] }, closeOverlay)));
   return el('div', { className: 'finish fin2' },
     el('div', {},
@@ -989,6 +997,7 @@ function openOverlay(node: HTMLElement): void {
 
 // The wonder poster (task M6): the drawing, the name in the poster's lettering, the wonder point
 // earned on arrival, and the Guided Tours offer when the player may buy them.
+const WONDERS_RULE = `Visit more wonders than anyone else: +${MOST_WONDERS_BONUS} at the end.`;
 function wonderPoster(s: GameState, me: Player, actions: Action[], seen: () => void): HTMLElement {
   const area = me.area!;
   const name = WONDER_NAME[area] ?? areaById.get(area)!.name;
@@ -1017,7 +1026,7 @@ function wonderPoster(s: GameState, me: Player, actions: Action[], seen: () => v
     el('h1', { className: 'title wonder-name', textContent: title }),
     el('p', { className: 'wonder-where', textContent: WONDER_PLACE[area] ?? '' }),
     el('h2', { textContent: `🏛️ ${nameOf(me.seat)}, you reached a wonder!` }),
-    el('p', {}, el('span', { className: 'wonder-points', textContent: `+${plural(POINTS_WONDER, 'point')}` }), ` just for visiting ${name}!`),
+    el('p', {}, el('span', { className: 'wonder-points', textContent: `+${plural(POINTS_WONDER, 'point')}` }), ` just for visiting ${name}! ${WONDERS_RULE}`),
     el('p', { className: 'small', textContent: offer }),
     el('div', { className: 'row' }, ...buttons)));
 }
@@ -1054,21 +1063,13 @@ function paymentNote(p: Payment): string {
 }
 
 // Moves into an area with fees or a visa test ask first: "entering costs a 2-point visa / 1-point tour fee".
-function go(action: Action, visaSeen = false): void {
+function go(action: Action): void {
   const s = state!;
   const me = currentPlayer(s);
   // Owner (step 2.12 J6): a free quiz to a country with a visa test explains the visa after the quiz (a right answer),
-  // so the quiz isn't taken for part of the visa test. A paid trip and a walk still explain it first.
+  // so the quiz isn't taken for part of the visa test. A paid trip and a walk explain it first.
+  // Owner (2026-12-22): one short notice, with "Cancel" (it was two popups, one after the other).
   const quizThenVisa = action.type === 'quiz' && needsVisaTest(s, me, action.to);
-  // Step 2.8 (owner): entering another player's country, the visa rule first (until "Don't show this again").
-  if ((action.type === 'walk' || action.type === 'board' || action.type === 'quiz') && !visaSeen && !infoOff('visa') && !quizThenVisa
-    && (needsVisaTest(s, me, action.to) || entryFees(s, me, me.area, action.to).some((f) => f.reason === 'visa'))) {
-    visaInfo = action;
-    popup = null;
-    render();
-    return;
-  }
-  visaInfo = null;
   if ((action.type === 'walk' || action.type === 'board' || action.type === 'quiz' || action.type === 'hitchhike')
     && (quizThenVisa ? entryFees(s, me, me.area, action.to).some((f) => f.reason !== 'visa')
       : entryFees(s, me, me.area, action.to).length > 0 || needsVisaTest(s, me, action.to))) {
@@ -1280,10 +1281,10 @@ function renderTurn(s: GameState, actions: Action[], isRobot: boolean): HTMLElem
     box.append(el('h2', {}, who, ', choose your home country'),
       el('p', { className: 'small', textContent: zoom
         ? `Tap an area in ${zoom} to choose it as your home country.`
-        : 'Tap a continent on the map. Each player starts on a different continent. Welcome bonus: Europe, Asia, Africa +3 · Americas +4 · Oceania +5.' }),
-      zoom ? el('p', { className: 'small', textContent: `🏛️ Areas with this sign have a wonder: your first visit there gives +${plural(POINTS_WONDER, 'point')} more. Each wonder has Guided Tours that one player can buy for ${plural(BUSINESS_PRICE.tours, 'point')}; after that, every other player who visits pays the owner a ${TOUR_FEE}-point tour fee.` }) : '',
+        : 'Tap a continent on the map. The number is your welcome bonus. Each player starts on a different continent.' }),
+      zoom ? el('p', { className: 'small', textContent: `🏛️ = a wonder. Each new wonder gives +${POINTS_WONDER} extra, and the player with the most wonders gets +${MOST_WONDERS_BONUS} at the end.` }) : '',
       me.profile === 'backpacker'
-        ? el('p', { className: 'small', textContent: `🎒 Tip: from Europe, Asia or Africa you can walk to 3 continents (+${CONTINENT_BONUS.backpacker!.points} Backpacker bonus). Your free quiz works on every plane, ship, train and bus: a right answer is a free trip. In Mongolia, the bus gives you all of Russia's points (+5) or all of China's (+3) at once. In Mexico, try to hitchhike: if a car stops, all of the USA's or Canada's points (+5) at once.` })
+        ? el('p', { className: 'small', textContent: `🎒 Tip: from Europe, Asia or Africa you can walk to 3 continents (+${CONTINENT_BONUS.backpacker!.points} bonus).` })
         : '');
   } else if (s.visa) {
     renderVisaTest(box, s, who);
@@ -1349,15 +1350,16 @@ function renderTurn(s: GameState, actions: Action[], isRobot: boolean): HTMLElem
       const fees = entryFees(s, me, me.area, a.to).filter((f) => !visaLater || f.reason !== 'visa');
       const where = areaById.get(a.to)!.name;
       const test = !visaLater && needsVisaTest(s, me, a.to);
-      box.append(el('h2', {}, who, feeTotal(fees) > 0 ? `: entering ${where} costs ${plural(feeTotal(fees), 'point')}` : `: a visa test for ${where}`),
-        test ? el('p', { className: 'note', textContent: `${visaTestIntro(s, me, { to: a.to, via: a.type === 'walk' ? 'walk' : 'trip' })} (${VISA_TEST_FACTS} facts to read, then 3 questions.)` }) : '',
-        el('ul', {}, ...fees.map((f) => el('li', { textContent: f.reason === 'visa'
+      box.append(el('h2', {}, who, test ? `: you need a visa for ${where}!` : `: entering ${where} costs ${plural(feeTotal(fees), 'point')}`),
+        test ? el('p', { className: 'note', textContent: visaRule(s, me, a.to) }) : '',
+        el('ul', {}, ...fees.filter((f) => !test || f.reason !== 'visa').map((f) => el('li', { textContent: f.reason === 'visa'
           ? `🛂 Visa: ${plural(f.amount, 'point')} to ${nameOf(f.to.seat)} (${where} is ${nameOf(f.to.seat)}'s citizenship)`
           : `🏛️ Tour fee: ${plural(f.amount, 'point')} to ${nameOf(f.to.seat)} (owner of the guided tours in ${where})` }))),
-        feeTotal(fees) === 0 ? '' : el('p', { className: 'small', textContent: a.type === 'walk' ? `You pay when you enter${test ? ', after passing the test' : ''}.`
-          : a.type === 'board' ? `You pay ${test ? 'after passing the test' : 'now'}, with the ticket. Nothing more to pay when you land.`
-          : a.type === 'hitchhike' ? `You pay only if a car stops for you${test ? ' and you pass the test' : ''}.`
-          : `You pay when you board (a right answer, or the ticket after the 3rd wrong one)${test ? ', after passing the test' : ''}.` }),
+        // Walking: the test's note (or the button) already says it all.
+        feeTotal(fees) === 0 || a.type === 'walk' ? '' : el('p', { className: 'small', textContent:
+          a.type === 'board' ? `You pay ${test ? 'after the test' : 'now'}, with the ticket. Nothing more when you land.`
+          : a.type === 'hitchhike' ? `You pay only if a car stops${test ? ' and you pass the test' : ''}.`
+          : 'You pay when you board, not now.' }),
         el('div', { className: 'row' },
           button(test ? '🛂 Take the visa test' : a.type === 'walk' ? `Pay ${feeTotal(fees)} and enter` : 'Go anyway', () => act(a)),
           button('Cancel', () => { pendingFees = null; render(); })));
@@ -1505,15 +1507,14 @@ function renderVisaTest(box: HTMLElement, s: GameState, who: HTMLElement): void 
   const ready = () => { examReady = key; render(); };
   if (n === 0) {
     // Audit 2.13: a short intro (the rule was told just before), and "I'm ready" always on screen at the bottom.
-    const owner = visaOwner(s, me, me.area, test.to);
     box.append(el('h2', {}, who, `: visa test for ${where}`),
-      el('p', { className: 'small', textContent: `🛂 ${where} is ${owner ? `${nameOf(owner.seat)}'s` : 'another player\'s'} citizenship. Read your notes: the questions are about them. Take your time.` }),
+      el('p', { className: 'small', textContent: 'Read your notes. The questions are about them. Take your time!' }),
       // Owner (step 2.13): a big country's notes are about the whole country.
       studyNotebook(key, areaById.get(test.to)!.bigCountry ?? where, test.study, test.questions.length),
       el('div', { className: 'row stick ready' }, button('📖 I\'m ready', ready)));
   } else {
     box.append(el('h2', {}, who, `: question ${n + 1} of ${test.questions.length}`),
-      el('p', { textContent: `Ready for the next question? The ${EXAM_SECONDS}-second clock starts when you tap Start.` }),
+      el('p', { textContent: `Ready? You have ${EXAM_SECONDS} seconds after you tap Start.` }),
       el('div', { className: 'row' }, button('▶ Start', ready)));
   }
 }
@@ -1535,15 +1536,13 @@ function studyNotebook(key: string, where: string, lines: string[], questions: n
     el('div', { className: 'nb-foot', textContent: `${questions} questions · ${EXAM_SECONDS} seconds each · ${VISA_TEST_PASS} right to pass` }));
 }
 
-// What the visa test decides, in one sentence (also used in the warning before the move).
-function visaTestIntro(s: GameState, me: GameState['players'][number], move: { to: string; via?: string }): string {
-  const owner = visaOwner(s, me, me.area, move.to);
-  const country = owner ? citizenshipName(citizenshipOf(owner, move.to)!) : areaById.get(move.to)!.name;
-  const enter = move.via === undefined || move.via === 'walk' ? 'enter' : 'travel';
-  const pay = me.profile === 'business'
-    ? 'you enter with no visa to pay (💼 Business Traveler)'
-    : `you pay the ${VISA_PRICE}-point visa to ${owner ? nameOf(owner.seat) : 'the citizen'} and ${enter}`;
-  return `🛂 ${country} is ${owner ? nameOf(owner.seat) : 'another player'}'s citizenship: a visa test first. ${VISA_TEST_PASS} right answers or more: ${pay}. Fewer: nothing is paid, you don't ${enter}, and your turn ends.`;
+// The visa test's rule in short sentences (owner, 2026-12-22: one notice before the test).
+function visaRule(s: GameState, me: GameState['players'][number], to: string): string {
+  const owner = visaOwner(s, me, me.area, to);
+  const country = owner ? citizenshipName(citizenshipOf(owner, to)!) : areaById.get(to)!.name;
+  const who = owner ? nameOf(owner.seat) : 'another player';
+  const yes = me.profile === 'business' ? 'you go in, with nothing to pay' : `you pay ${who} ${plural(VISA_PRICE, 'point')} and go in`;
+  return `🛂 ${who} is a citizen of ${country}. Read ${VISA_TEST_FACTS} notes and answer 3 questions. ${VISA_TEST_PASS} or 3 right: ${yes}. Fewer: you pay nothing, but your turn ends.`;
 }
 
 // One visa test question, 15 seconds. Time out = wrong answer.
@@ -2075,7 +2074,12 @@ function renderModal(s: GameState, actions: Action[], isRobot: boolean): Modal |
       return chip(`b-${b}`, `${b === 'United States' ? 'USA' : b} ${count(all)}/${all.length} · all +${bigCountryReward(me.profile, all.length)}`, count(all), all.length);
     });
     const wonders = gameMap.areas.filter((a) => a.wonder);
-    const last: HTMLElement[] = [chip('w', `🏛️ Wonders ${count(wonders)}/${wonders.length} · each +${POINTS_WONDER} more`, count(wonders), wonders.length)];
+    // Owner (2026-12-22): the wonders chip is a button too (web and apps): the wonders still to visit, each with its country.
+    const wonderChip = chip('w', `🏛️ Wonders ${count(wonders)}/${wonders.length} · each +${POINTS_WONDER} more`, count(wonders), wonders.length);
+    const wonderButton = el('button', { className: `${wonderChip.className} tap`, textContent: `${wonderChip.textContent} 👆`, title: 'Wonders still to visit' });
+    wonderButton.style.background = wonderChip.style.background;
+    wonderButton.addEventListener('click', () => { peekContinent = 'wonders'; render(); });
+    const last: HTMLElement[] = [wonderButton];
     const bp = CONTINENT_BONUS.backpacker!;
     if (me.profile === 'backpacker') {
       const n = new Set(me.visitedAreas.map((id) => areaById.get(id)!.continent)).size;
@@ -2090,18 +2094,23 @@ function renderModal(s: GameState, actions: Action[], isRobot: boolean): Modal |
     let peek: HTMLElement | null = null;
     if (peekContinent) {
       const c = peekContinent;
-      const todo = notVisited(me, c);
+      const isWonders = c === 'wonders';
+      const wondersLeft = wonders.filter((a) => !visited.has(a.id));
+      const todo = isWonders
+        ? { left: wondersLeft.length, names: wondersLeft.map((a) => `${capital((WONDER_NAME[a.id] ?? a.name).replace(/^the /, ''))} - ${(WONDER_PLACE[a.id] ?? a.name).split(' · ').pop()}`) }
+        : notVisited(me, c);
       const close = () => { peekContinent = null; render(); }; // no popup pause: "It's your turn" stays
       const shut = button('✕ Close', close);
       shut.className = 'primary';
       const back = el('div', { className: 'modal-back peek' },
         el('div', { className: 'modal card peek-card' },
-          el('h2', { textContent: `🌍 ${c}` }),
+          el('h2', { textContent: isWonders ? '🏛️ Wonders' : `🌍 ${c}` }),
           todo.left === 0
-            ? el('p', { textContent: 'All areas visited ✔' })
+            ? el('p', { textContent: isWonders ? 'You visited every wonder ✔' : 'All areas visited ✔' })
             : el('div', {},
-              el('p', { textContent: todo.left > 5 ? `${todo.left} areas still to visit. Start with these 5:` : 'Still to visit:' }),
-              el('ul', {}, ...todo.names.map((n) => el('li', { textContent: n })))),
+              el('p', { textContent: todo.left > 5 && !isWonders ? `${todo.left} areas still to visit. Start with these 5:` : 'Still to visit:' }),
+              el('ul', { className: isWonders ? 'wonders-left' : '' }, ...todo.names.map((n) => el('li', { textContent: n })))),
+          isWonders ? el('p', { className: 'small', textContent: `Each new wonder: +${POINTS_WONDER} more. Most wonders at the end: +${MOST_WONDERS_BONUS}. A tie gives no bonus.` }) : '',
           el('div', { className: 'row' }, shut)));
       back.addEventListener('click', (e) => { if (e.target === back) close(); });
       peek = back;
@@ -2138,35 +2147,20 @@ function renderModal(s: GameState, actions: Action[], isRobot: boolean): Modal |
       el('label', { className: 'small' }, hide, ' Don\'t show this again'),
       ok(() => { if (hide.checked) setInfoOff(kind); done(); }, 'OK, I understand'))) };
   };
-  if (visaInfo && me.kind === 'human' && !isRobot && (visaInfo.type === 'walk' || visaInfo.type === 'board' || visaInfo.type === 'quiz')) {
-    const a = visaInfo;
-    const visa = entryFees(s, me, me.area, a.to).find((f) => f.reason === 'visa');
-    const to = visa ? ` to ${nameOf(visa.to.seat)}` : '';
-    const lines = me.profile === 'luxury'
-      ? [`You will pay ${plural(VISA_PRICE, 'point')}${to}.`, 'Luxury travellers take no visa test.']
-      : me.profile === 'business'
-        ? ['Business travellers pay nothing, but take the visa test.', `Answer ${VISA_TEST_PASS} of 3 questions right and you get the visa; otherwise no entry, and this turn is used.`]
-        : [`You will pay ${plural(VISA_PRICE, 'point')}${to}, and take a visa test.`, `Answer ${VISA_TEST_PASS} of 3 questions right and you get the visa; otherwise no entry, and this turn is used (nothing paid).`];
-    return info('visa', '🛂 You need a visa!', lines, () => { visaInfo = null; go(a, true); });
-  }
   // Owner (step 2.12 J6): after a free quiz (or the ticket forced after the 3rd wrong answer), the visa rule comes now,
   // before the notebook (until "Don't show this again").
   const visaKey = s.visa ? `visanote-${s.round}-${me.seat}-${s.visa.to}` : '';
   if (s.phase === 'play' && s.visa && (s.visa.via === 'quiz' || s.visa.via === 'forced') && s.visa.answers.length === 0
     && me.kind === 'human' && !isRobot && !infoOff('visa') && !seenCards.has(visaKey)) {
-    const lines = me.profile === 'business'
-      ? ['Business travellers pay nothing, but take the visa test.', `Answer ${VISA_TEST_PASS} of 3 questions right and you get the visa; otherwise no entry, and this turn is used.`]
-      : [`You will pay ${plural(VISA_PRICE, 'point')}${(() => { const o = visaOwner(s, me, me.area, s.visa!.to); return o ? ` to ${nameOf(o.seat)}` : ''; })()}, and take a visa test.`, `Answer ${VISA_TEST_PASS} of 3 questions right and you get the visa; otherwise no entry, and this turn is used (nothing paid).`];
+    const lines = [visaRule(s, me, s.visa.to), 'The questions are about the notes you read.'];
     return info('visa', '🛂 You need a visa!', lines, () => { seenCards.add(visaKey); render(); });
   }
   const bizKey = `bizinfo-${me.seat}`;
   if (s.phase === 'play' && me.kind === 'human' && !isRobot && !seenCards.has(bizKey) && !infoOff('business') && actions.some((a) => a.type === 'buy')) {
     return info('business', '🏢 You can buy a business!', [
-      'Bus, car, train, ship, plane or wonder: others pay to use your business.',
-      'Buying loses no points: each business counts its price.',
-      // Audit 2.13: the guide's example (the old "2 + 2 = 4" didn't say where the 4 came from).
-      `Example: you have 10 points and buy an airline for ${BUSINESS_PRICE.airline}. You keep ${10 - BUSINESS_PRICE.airline} points + a ${BUSINESS_PRICE.airline}-point airline = still 10.`,
-      'Owning the most businesses at the end gives you an extra point.',
+      'When other players use your business, they pay you.',
+      'You lose no points: each business counts its price at the end.',
+      `Own more businesses than anyone else: +${MOST_BUSINESSES_BONUS} at the end. A tie gives no bonus.`,
     ], () => { seenCards.add(bizKey); render(); });
   }
   const homeKey = `homeinfo-${s.round}-${me.seat}`;
@@ -2232,8 +2226,8 @@ function renderModal(s: GameState, actions: Action[], isRobot: boolean): Modal |
     return { turn: false, node: wrap(el('div', {},
       el('h2', { textContent: `🏠 ${name} will be your home country for the whole game.` }),
       el('p', { textContent: me.profile === 'nomad'
-        ? 'The Digital Nomad has no citizenship: you pay visas, but never receive any. If you are ever sent home (for example when your money runs out), you come back here.'
-        : `From the first turn you are a citizen of ${citizenshipName(citizenshipAreasOf(pickedStart))}: every other player takes a visa test and pays you a ${VISA_PRICE}-point visa each time they enter it (Luxury pays without a test${me.profile === 'business' ? '' : ', and the Business Traveler takes the test but never pays'}). If you are ever sent home, you come back here.` }),
+        ? 'The Digital Nomad has no citizenship: you pay visas, but get none. If you are ever sent home, you come back here.'
+        : `You will be a citizen of ${citizenshipName(citizenshipAreasOf(pickedStart))}: other players need a visa to come in. If you are ever sent home, you come back here.` }),
       el('div', { className: 'row' }, start, button('Choose again', () => { pickedStart = null; detailArea = null; render(); })))) };
   }
   // The Business's 2nd citizenship (step 2.6), in a popup (owner's request).
@@ -2755,7 +2749,7 @@ function renderPopup(s: GameState, p: { kind: PopupKind; area: string }, myTurn:
 
   if (p.kind === 'wonder') {
     box.append(el('div', { className: 'row spread' }, el('h3', { textContent: `🏛️ ${capital(WONDER_NAME[p.area] ?? 'the wonder')}` }), close),
-      el('p', { className: 'small', textContent: `A wonder of ${area.name}: the first visit gives +1 point more.` }),
+      el('p', { className: 'small', textContent: `A wonder of ${area.name}: the first visit gives +1 point more. ${WONDERS_RULE}` }),
       businessLine('tours'),
       el('div', { className: 'row' }, buyButton('tours')));
     return box;

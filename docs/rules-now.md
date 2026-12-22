@@ -53,7 +53,10 @@ an older one, the old one is shown ~~struck out~~.
 - **Madagascar** (50 turns; **[2.12]** and 100 turns): a secret SURPRISE +3 on the first arrival. It is never announced.
 - Points never go below 0.
 - **End of the game:** points plus the price of every business owned.
-  - **[2.7]** Every player owning the most businesses (at least 1) gets **+1**.
+  - ~~**[2.7]** Every player owning the most businesses (at least 1) gets **+1**.~~ **[Owner, 2026-12-22]** The player owning
+    the **most businesses** gets **+1**, only if there is a single clear winner; on a tie nobody gets it.
+  - **[Owner, 2026-12-22]** The player who visited the **most wonders** gets **+1**, only if there is a single clear winner;
+    on a tie nobody gets it. A wonder in the start area counts as visited.
   - ~~Ties are broken by more continents, then more areas.~~ **[2.7]** Ties are broken by **more businesses**,
     then more continents, then more areas; a full tie is a draw.
 
@@ -188,7 +191,7 @@ test next turn (read 6 facts, 3 questions, 2 right to pass), Luxury granted at o
 - **Selling:** on their own turn, before moving, a player may offer one business to another player
   who can pay its price; the buyer answers yes or no. One offer per turn, never to a player who is
   travelling.
-- **At the end:** each business counts its price; **[2.7]** owning the most businesses gives +1, and more
+- **At the end:** each business counts its price; **[2.7]** owning the most businesses gives +1 (not on a tie), and more
   businesses break a tie (section 3).
 - **[2.7]** A player with 0 points who owns a business sees a reminder that selling one brings points back.
 - **Strict fees:** no money, no entry. A visa and a tour fee must be in hand to enter (with the ticket
@@ -262,8 +265,8 @@ test next turn (read 6 facts, 3 questions, 2 right to pass), Luxury granted at o
 
 ## 11. Passport and records [2.10]
 
-- **End of the game:** the popup shows the ranking, a "Congratulations" for every winning person (robots and the
-  other places are not cheered), a "🛂 Passport" button for each person, "▶ Play again" and "🏆 Records". It stays
+- **End of the game:** the popup shows the ranking, a "Congratulations" for every winning person (robots are not cheered), kind words for
+  every other person (areas and passport stamps; owner, 2026-12-22), a "🛂 Passport" button for each person, "▶ Play again" and "🏆 Records". It stays
   until "Play again" (the phone's back button still asks "Leave the game?").
 - **Passport:** a blue cover with the country of citizenship and its flag (the Digital Nomad: its start country, nationality
   "none"); a data page with the profile icon and name, the journey and the final numbers; then a stamp for every area

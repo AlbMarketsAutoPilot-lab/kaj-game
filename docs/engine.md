@@ -1315,3 +1315,16 @@ was small (16–20 lines per area) and each notebook shows 6 lines, picked at ra
 - Only development tools: `typescript` and `@types/node`. No game dependencies.
 - GitHub Actions (`.github/workflows/ci.yml`) runs the type check and tests on every pull request.
 - Art from the owner: `assets/art/` (poster and background, landscape and portrait).
+
+## End bonuses, wonders button and simpler texts (owner-approved 2026-12-22)
+
+After Google Play's Teacher Approved feedback on 2.0.0. The lab was not run (owner's decision); saves stay version 22.
+- **Rules:** `MOST_BUSINESSES_BONUS` only for a single clear winner (before: everyone tied); new `MOST_WONDERS_BONUS` (+1),
+  the same way, for the most wonders visited (`mostWondersBonus`, `wonderCount`: wonder areas are those with guided
+  tours, so nothing new is saved). Both are in `finalScore`, so the catch-up at a card draw counts them too.
+- **Wonders button:** the 🏛️ chip in "It's your turn" opens the wonders still to visit, each with its country (web and apps;
+  the continent chips stay web only).
+- **End screen:** kind words for every person who didn't win, bigger texts and buttons, the number of wonders.
+- **Visa:** one short notice (with Cancel) before the test, instead of two popups; after a free quiz it comes after the
+  right answer, as before.
+- **Guide:** the same 16 slides and tries, shorter texts. Profile, home country and business texts are shorter too.
