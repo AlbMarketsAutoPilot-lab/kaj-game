@@ -2691,7 +2691,7 @@ function renderAreaView(s: GameState, isRobot: boolean): HTMLElement {
   const caption = me.travel
     ? `${VEHICLE[me.travel.kind]} ${nameOf(me.seat)} is on the way to ${here.name}`
     : `${WALK_LEGEND} · pinch to zoom`;
-  const reset = button('⤢', () => { camera = null; render(); });
+  const reset = button('⌖', () => { camera = null; render(); });
   reset.title = 'Back to the area';
   return el('div', { className: 'areaview' },
     el('div', { className: 'where' }, dot(me.seat), ` ${here.name} · ${here.continent} `, reset),
