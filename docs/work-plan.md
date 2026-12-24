@@ -1000,7 +1000,8 @@ engine (high, 2), J3 shapes, J4 facts (2), J5 screens (2), J6 test games (2), me
   `C:\Users\grise\Desktop\Work\KAJ\kaj-game-main\android`; the web game is at https://kaj.kritere.com.
 - **2.1.0 (owner-approved, 2026-12-22):** `versionCode = 6`, `versionName = "2.1.0"`, with the Teacher Approved changes
   (see "After 2.0.0"); target SDK 36 still meets Google Play's rule (checked 2026-12-22). No other file in `android/`
-  changed since 2.0.0 (checked), so only `index.html` and `build.gradle.kts` go to the owner's PC. Not built yet.
+  changed since 2.0.0 (checked), so only `index.html` and `build.gradle.kts` go to the owner's PC. Sent to Production on
+  2026-12-22, published by 2026-12-24.
 - Before releasing, check with the owner which files besides `index.html` and `build.gradle.kts` changed in
   `android/` since 1.0.2 (`git diff` from the 1.0.2 commit); each changed file must be copied too.
 - Saves: 2.1 raised the save version to 15, so a game in progress from 1.0.2 cannot be continued after the
@@ -1013,8 +1014,11 @@ instead of two, shorter texts before the first move, a 🏛️ Wonders button wi
 the end for the most wonders visited, and +1 for the most businesses, each only for a single clear winner. No lab run
 (owner's decision): fairness not measured. Saves stay v22. Not approved, left as they are: the "It's your turn" boxes, the
 news cards, the country list, the player chips. Details: `docs/engine.md`, "End bonuses, wonders button and simpler texts".
-Next (owner): deploy to the web, Windows and Android, each in its own session; then ask for a new Teacher Approved review.
-**Windows:** 2.1.0.0 submitted to the Microsoft Store (2026-12-22). **Android:** still to do.
+Next: wait for the Teacher Approved result.
+**Windows:** 2.1.0.0 submitted to the Microsoft Store (2026-12-22). **Android:** 2.1.0 (code 6) published on
+Google Play by 2026-12-24. **Teacher Approved:** new review requested by the owner on 2026-12-24 with "Submit for
+review" on the Teacher Approved program page in Play Console; status "Awaiting review", Google's page says reviews
+typically take 4 to 6 weeks.
 
 ## Browser version or Android only?
 
