@@ -15,7 +15,7 @@ export const CARDS: readonly EventCard[] = [
   // ---------- country cards: anywhere ----------
   { id: 'c1', title: '🏛️ Free museum week', deck: 'country', points: 1, text: '{capital} opens its national museum for free this week. You spend the day learning the history of {country}.', big: 'Museums across {country} open for free this week. You spend the day learning the history of the country.' },
   { id: 'c2', title: '💵 Good exchange rate', deck: 'country', points: 1, text: 'The {currency} falls against other currencies. Visitors to {country} get more for their money today.' },
-  { id: 'c3', title: '🎶 Free concerts', deck: 'country', points: 1, text: '{capital} holds a free open-air music festival this weekend. You dance with the locals until late.', big: 'Towns across {country} hold free open-air concerts this weekend. You dance with the locals until late.' },
+  { id: 'c3', title: '🎶 Free concerts', deck: 'country', points: 1, text: '{capital} holds a free open-air music festival this weekend. You dance with the locals all afternoon.', big: 'Towns across {country} hold free open-air concerts this weekend. You dance with the locals all afternoon.' },
   { id: 'c4', title: '🌳 Parks open for free', deck: 'country', points: 1, text: 'The national parks of {country} are free for one week. You hike with a ranger as your guide.' },
   { id: 'c5', title: '🌧️ Heavy rain warning', deck: 'country', points: -1, text: 'Weather services in {country} warn of heavy rain all day. You buy a raincoat at the market.' },
   { id: 'c6', title: '🔌 Power cut', deck: 'country', points: -1, text: 'A power cut hits {capital} for several hours. You pay a café to charge your phone.', big: 'A power cut hits parts of {country} for several hours. You pay a café to charge your phone.' },
@@ -24,14 +24,14 @@ export const CARDS: readonly EventCard[] = [
   { id: 'c9', title: '💱 Prices jump', deck: 'country', points: -2, text: 'The {currency} jumps overnight. Prices in {country} go up for visitors.' },
   { id: 'c10', title: '🎉 National holiday', deck: 'country', points: 0, loseTurn: true, text: 'Today is a national holiday in {country}. Shops, offices and ticket desks are closed.' },
   { id: 'c11', title: '🎟️ Guides wanted', deck: 'country', points: 5, text: 'The national museum in {capital} expects record crowds and hires visitors as guides. You are paid well.', big: 'Museums in {country} expect record crowds and hire visitors as guides for a day. You are paid well.' },
-  { id: 'c12', title: '🚨 Pickpocket warning', deck: 'country', points: -5, text: 'Police in {capital} warn of pickpockets on crowded buses. Too late: your wallet is gone.', big: 'Police in {country} warn of pickpockets on crowded buses. Too late: your wallet is gone.' },
+  { id: 'c12', title: '🎒 Backpack left behind', deck: 'country', points: -5, text: 'You leave your backpack on a crowded bus in {capital}. Nobody finds it, so you buy new things.', big: 'You leave your backpack on a crowded bus in {country}. Nobody finds it, so you buy new things.' },
   // Task 12: rewritten from the plane and ship cards (same strengths).
   { id: 'c13', title: '🍲 National food fair', deck: 'country', points: 1, text: 'The yearly food fair opens in {capital}. Farmers from all over {country} give free tastings.', big: 'A national food fair opens. Farmers from all over {country} give free tastings.' },
   { id: 'c14', title: '🗣️ Free language classes', deck: 'country', points: 1, text: 'Libraries in {country} offer visitors free language classes. You learn enough to bargain at the market.' },
   { id: 'c15', title: '🚌 Free buses today', deck: 'country', points: 1, text: 'Buses in {capital} are free today to keep cars out of the centre. You see the whole city for nothing.', big: 'Local buses in {country} are free today to keep cars off the roads. You ride across town for nothing.' },
   { id: 'c16', title: '☀️ A week of clear skies', deck: 'country', points: 1, text: 'Forecasters promise a week of sunshine over {country}. Perfect days for walking and sightseeing.' },
   { id: 'c17', title: '📸 Photo of the month', deck: 'country', points: 1, text: 'The tourist board of {country} picks the best visitor photo of the month. Yours wins a prize.' },
-  { id: 'c18', title: '⚽ The home team wins', deck: 'country', points: 1, text: 'The national football team of {country} wins a big match. Strangers buy you dinner to celebrate.' },
+  { id: 'c18', title: '⚽ The home team wins', deck: 'country', points: 1, text: 'The national football team of {country} wins a big match. The city gives everyone a free dinner to celebrate.' },
   { id: 'c19', title: '🎓 Students give free tours', deck: 'country', points: 1, text: 'History students in {capital} run free walking tours to practise for their guide exams.', big: 'History students in {country} run free walking tours to practise for their guide exams.' },
   { id: 'c20', title: '🏷️ New visitor tax', deck: 'country', points: -1, text: '{capital} starts a new tax for visitors today. You pay it at your hotel.', big: 'Cities in {country} start a new tax for visitors today. You pay it at your hotel.' },
   { id: 'c21', title: '🏧 Cash machines empty', deck: 'country', points: -1, text: 'Cash machines in {country} run out of money for the weekend. You pay a high fee to change money.' },
@@ -46,7 +46,7 @@ export const CARDS: readonly EventCard[] = [
   { id: 'c30', title: '🌫️ Fog closes the roads', deck: 'country', points: 0, loseTurn: true, text: 'Thick fog covers {country}. Police close the roads until it lifts.' },
   { id: 'c31', title: '🚆 Transport strike', deck: 'country', points: 0, loseTurn: true, text: 'Strike in {capital}: buses and trains stop for a day. Nobody leaves the city.', big: 'Strike across {country}: buses and trains stop for a day. Nobody travels.' },
   { id: 'c32', title: '🏃 Marathon day', deck: 'country', points: 0, loseTurn: true, text: 'The {capital} marathon closes the city centre all day. You cannot get through until the runners finish.', big: 'A city marathon in {country} closes the roads all day. You cannot get through until the runners finish.' },
-  { id: 'c33', title: '⛽ Fuel shortage', deck: 'country', points: -5, text: 'A fuel shortage hits {country}. Buses run half their routes, and private drivers charge five times the price.' },
+  { id: 'c33', title: '⛽ Fuel shortage', deck: 'country', points: -5, text: 'A fuel shortage hits {country}. Few buses run, and tickets cost five times the usual price.' },
 
   // Step 2.8 (owner, option 1): the 12 old own-area cards (a1–a12) are general cards now, with the same points.
   { id: 'c34', title: '🏆 Visitor of the year', deck: 'country', points: 5, text: 'The tourist board of {country} names you its visitor of the year. The prize is a free week of travel.' },
