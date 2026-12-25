@@ -1328,3 +1328,16 @@ After Google Play's Teacher Approved feedback on 2.0.0. The lab was not run (own
 - **Visa:** one short notice (with Cancel) before the test, instead of two popups; after a free quiz it comes after the
   right answer, as before.
 - **Guide:** the same 16 slides and tries, shorter texts. Profile, home country and business texts are shorter too.
+
+## Event cards for all ages and wonder stories (owner-approved 2026-12-25)
+
+Screens and texts only: no rule, points, lab or save change (saves stay version 22).
+- **Event cards** (`src/cards/cards.ts`): c12 "Pickpocket warning" is now "Backpack left behind"; c18 (strangers buying dinner), c3
+  (dancing until late) and c33 (paying private drivers) have new words. Same points.
+- **Wonder stories** (`WONDER_STORY` in `src/web/countries.ts`): the wonder screen says what each of the 11 wonders is, when it was
+  built or formed, and its story. The screen shows picture and text side by side on every phone and fits without scrolling at
+  568×320, 640×360, 800×360 and 1280×800. Test: `tests/wonders.test.ts`.
+- **Sources:** checked through web search summaries (only the New Zealand page was opened): history.com (Colosseum, Machu Picchu), whc.unesco.org
+  (Taj Mahal, Mount Fuji), Wikipedia (Fuji's eruptions, Fiordland), nationalgeographic.com (Giza, Petra, Angkor Wat), thecollector.com (Giza), INAH and
+  Exploratorium (Chichén Itzá), worldhistory.org (Machu Picchu, Parthenon), doc.govt.nz (Milford Sound), smarthistory.org (Angkor Wat), geolsoc.org.uk
+  (Kilimanjaro). Not seen in those summaries: the Parthenon's start year, the Taj Mahal's marble, Petra's pink cliffs, Kilimanjaro's ice.

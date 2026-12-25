@@ -19,7 +19,7 @@ import { shapes50 } from '../maps/shapes50.ts';
 import { shapes100 } from '../maps/shapes100.ts';
 import { centres } from '../maps/centres.ts';
 import { colours } from '../maps/colours.ts';
-import { countryCapital, countryFlag, SURPRISE_FACT, WONDER_NAME, WONDER_PLACE } from './countries.ts';
+import { countryCapital, countryFlag, SURPRISE_FACT, WONDER_NAME, WONDER_PLACE, WONDER_STORY } from './countries.ts';
 import { passportBook, recordLine, recordsBox, type PassportData } from './passport.ts';
 import { COUNTRY_CODE3 } from './passport-codes.ts';
 import { addWin, loadRecords, saveRecords, type WinRecord } from './records.ts';
@@ -1019,9 +1019,10 @@ function wonderPoster(s: GameState, me: Player, actions: Action[], seen: () => v
     buttons = [ok];
   }
   const title = name.replace(/^the /, '');
-  return el('div', { className: 'trip-turn' }, wonderScene(area), el('div', { className: 'trip-text' },
+  return el('div', { className: 'trip-turn wonder-turn' }, wonderScene(area), el('div', { className: 'trip-text' },
     el('h1', { className: 'title wonder-name', textContent: title }),
     el('p', { className: 'wonder-where', textContent: WONDER_PLACE[area] ?? '' }),
+    el('p', { className: 'wonder-story', textContent: WONDER_STORY[area] ?? '' }),
     el('h2', { textContent: `🏛️ ${nameOf(me.seat)}, you reached a wonder!` }),
     el('p', {}, el('span', { className: 'wonder-points', textContent: `+${plural(POINTS_WONDER, 'point')}` }), ` just for visiting ${name}! ${WONDERS_RULE}`),
     el('p', { className: 'small', textContent: offer }),
