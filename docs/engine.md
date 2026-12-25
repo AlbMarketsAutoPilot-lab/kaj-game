@@ -1323,7 +1323,7 @@ After Google Play's Teacher Approved feedback on 2.0.0. The lab was not run (own
   the same way, for the most wonders visited (`mostWondersBonus`, `wonderCount`: wonder areas are those with guided
   tours, so nothing new is saved). Both are in `finalScore`, so the catch-up at a card draw counts them too.
 - **Wonders button:** the 🏛️ chip in "It's your turn" opens the wonders still to visit, each with its country (web and apps;
-  the continent chips stay web only).
+  the continent chips were web only until 2026-12-25, when the owner turned them on in the apps too).
 - **End screen:** kind words for every person who didn't win, bigger texts and buttons, the number of wonders.
 - **Visa:** one short notice (with Cancel) before the test, instead of two popups; after a free quiz it comes after the
   right answer, as before.
