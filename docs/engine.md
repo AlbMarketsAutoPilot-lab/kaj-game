@@ -1349,7 +1349,8 @@ Screens and texts only: no rule, points, lab or save change (saves stay version 
 - **Action buttons:** Sell Business, Get 2nd Citizenship (Business only) and Skip Turn keep their own row between the world map
   and the info; only the info scrolls. A dimmed button says why when tapped.
 - **For Sale signs** (cream) stand beside every unowned business where the player is; not on Kris Ann's turn, nor by the hitchhiker.
-- **Business Points** is the name for what a player's businesses cost, in every popup, the guide and card k6.
+- **Business Points** is the name for what a player's businesses cost, in every popup, the guide and card k6: two kinds
+  of points, for travel and for owning businesses (owner's wording, 2026-12-30).
 - **Guide:** 15 slides (bus and car with the hitchhike removed), a flag challenge, sheep instead of a protest. Cards c30 and c31
   have no police and no strike any more.
 - **The +1 at the end** goes to the most Business Points (`mostBusinessPointsBonus`), no longer to the most businesses; a tie gives nothing.
@@ -1371,8 +1372,8 @@ Screens only: no rule, points or save change (saves stay version 22).
   facts. The table `CARDS` gives the number of the fact and the small pictures. If an area's facts change order, check its number there.
 - **Album:** one for everybody on the device (`kaj-postcards`; 1 = new, 0 = seen). Every new area of a person, home included, adds its card;
   robots add none. Clearing the app's data deletes it.
-- **In the game:** a one-line note "Postcard from …" with "See Postcard" in the right panel, on a person's turn, only for a
-  card new to the album and only for the person who brought it, while they are there.
+- **In the game:** a line "New postcard from …" with "See Postcard" in the End turn popup, under "You arrived in …", only for a card new to
+  the album. The home country's card has no line (choosing it has no End turn popup).
 - **Home page:** "Postcards" opens the album, by continent, new cards first with a NEW label. Closing it clears the labels.
 - **End of the game:** "New postcards" (only if there are any) shows the cards this game added (`kaj-postcards-game`, cleared when a new
   game starts).

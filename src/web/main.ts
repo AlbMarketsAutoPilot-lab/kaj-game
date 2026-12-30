@@ -140,7 +140,7 @@ let robotFor: GameState | null = null;
 // The end of a turn (owner's request, task 14i): the map stays on the player who just moved
 // while their piece walks there; a person then sees what the turn gave and taps "End turn"
 // (a robot's ends by itself).
-let hold: { seat: number; from: string | null; to: string | null; lines: string[]; area: string | null; ready: boolean; animated: boolean } | null = null;
+let hold: { seat: number; from: string | null; to: string | null; lines: string[]; area: string | null; card: boolean; ready: boolean; animated: boolean } | null = null;
 let holdTimer = 0;
 let quizTimer = 0;
 // The Nomad pressed "Play the challenge": it works on trips (owner, 2026-10-11), so a joke instead.
@@ -640,7 +640,7 @@ function act(action: Action): void {
   state = apply(state, gameMap, action);
   const after = state.players[mover.seat];
   // Every new area of a person puts its postcard in the album.
-  collectCards(state.players.flatMap((p, i) => (p.kind === 'human' ? p.visitedAreas.filter((a) => !before.players[i].visitedAreas.includes(a)) : [])));
+  const newCards = collectCards(state.players.flatMap((p, i) => (p.kind === 'human' ? p.visitedAreas.filter((a) => !before.players[i].visitedAreas.includes(a)) : [])));
   const lines: string[] = [];
   stopTimer();
   clearClock();
@@ -663,7 +663,8 @@ function act(action: Action): void {
   if (state.phase === 'play' && action.type !== 'chooseStart' && (currentPlayer(state).seat !== mover.seat || state.round !== before.round)) {
     const walked = action.type === 'walk' || action.type === 'goHome';
     const arrival = arrivalLines(mover, after);
-    hold = { seat: mover.seat, from: walked ? mover.area : null, to: walked ? after.area : null, lines: arrival?.lines ?? [], area: arrival?.area ?? null, ready: false, animated: false };
+    hold = { seat: mover.seat, from: walked ? mover.area : null, to: walked ? after.area : null, lines: arrival?.lines ?? [], area: arrival?.area ?? null,
+      card: mover.kind === 'human' && arrival !== null && newCards.includes(arrival.area), ready: false, animated: false };
     const h = hold;
     clearTimeout(holdTimer);
     holdTimer = window.setTimeout(() => {
@@ -1367,7 +1368,7 @@ function render(): void {
   }
 }
 
-// Business Points (owner, 2026-12-30): what a player's businesses cost, shown beside the points: "13 +🏢5=18". They count at the end.
+// Business Points (owner, 2026-12-30): what a player's businesses cost, shown beside the points: "13 +🏢5=18".
 const pointsWithBusiness = (points: number, value: number) => `${points} +🏢${value}=${points + value}`;
 const toBusinessPoints = (n: number, whose = 'Your') => `${whose} ${plural(n, 'point')} ${n === 1 ? 'turns' : 'turn'} into ${plural(n, 'Business Point')} 🏢.`;
 
@@ -1571,10 +1572,6 @@ function renderTurn(s: GameState, actions: Action[], isRobot: boolean): HTMLElem
     }
     // Title, then the action buttons, then the guide (owner's order, task 14 B2).
     box.append(el('h2', {}, who, `, you are in ${here.name}`));
-    const see = button('See Postcard', () => openOverlay(cardPopup(here.id)));
-    // Only for a card new to the album, and only for the person who brought it (nobody else had been here).
-    if (me.kind === 'human' && me.visitedAreas[me.visitedAreas.length - 1] === here.id && gameCards().includes(here.id)
-      && !s.players.some((p) => p !== me && p.kind === 'human' && p.visitedAreas.includes(here.id))) box.append(el('p', { className: 'small postcard-note' }, `📮 Postcard from ${here.name} `, see));
     if (actions.some((a) => a.type === 'blocked' || a.type === 'goHome') && blockedByMoney(s, gameMap, me)) {
       const homeName = areaById.get(homeFor(s, gameMap, me))!.name;
       const left = GO_HOME_TURNS - 1 - me.broke;
@@ -2188,6 +2185,8 @@ function renderModal(s: GameState, actions: Action[], isRobot: boolean): Modal |
     const arrived = h.lines.length > 0 ? h.lines[0].replace('📍 You arrived in ', '').replace(/\.$/, '') : '';
     return { turn: false, node: wrap(el('div', {},
       el('h2', {}, dot(h.seat), arrived ? ` You arrived in ${arrived}!` : ` ${nameOf(h.seat)}, your turn is over`),
+      // Owner (2026-12-30): a postcard new to the album is told here, not in the busy right panel.
+      h.card && h.area ? el('p', { className: 'postcard-note' }, `📮 New postcard from ${areaById.get(h.area)!.name} `, button('See Postcard', () => openOverlay(cardPopup(h.area!)))) : '',
       // Owner (2026-11-25): the countries of the area, with a flag and a capital only when the data has them.
       ...(arrived && h.area ? countryRows(areaById.get(h.area)!) : []),
       ...h.lines.slice(1).map((t) => el('p', { textContent: t })),
@@ -2363,9 +2362,11 @@ function renderModal(s: GameState, actions: Action[], isRobot: boolean): Modal |
   const bizKey = `bizinfo-${me.seat}`;
   if (s.phase === 'play' && me.kind === 'human' && !isRobot && !seenCards.has(bizKey) && !infoOff('business') && actions.some((a) => a.type === 'buy')) {
     return info('business', '🏢 You can buy a business!', [
-      'When other players use your business, they pay you.',
-      `Your points turn into Business Points 🏢, like this: ${pointsWithBusiness(13, 5)}. They count at the end, but you can’t buy tickets with them unless you sell the business.`,
-      `Most Business Points of all players: +${MOST_BUSINESS_POINTS_BONUS} at the end. A tie gives no bonus.`,
+      'Buy a business, and other players pay you to use it. Own an airline? When they buy a plane ticket there, you get their points!',
+      `You have two kinds of points: ${pointsWithBusiness(13, 5)}`,
+      '🚶 Points are for travel and for buying businesses.',
+      `🏢 Business Points are the price of the businesses you own. Have the most, and you get +${MOST_BUSINESS_POINTS_BONUS} at the end (not on a tie).`,
+      'Need points to travel? Sell a business to another player.',
     ], () => { seenCards.add(bizKey); render(); });
   }
   const homeKey = `homeinfo-${s.round}-${me.seat}`;
