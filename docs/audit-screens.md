@@ -1,7 +1,8 @@
 # Screens and app code audit (Part B, number 5)
 
-**Status (2026-12-30):** report only. Nothing in the game is changed; waiting for the owner's choice.
-Line numbers are of `src/web/main.ts` on this date, unless another file is named.
+**Done (owner, 2026-12-30):** S1 to S17, B1, B2 and C are fixed. Each fix that can be seen in a game was checked by making the old problem happen again.
+**Open:** section D (seen in the code, not proved in a game).
+Line numbers are of `src/web/main.ts` before the fixes, unless another file is named.
 
 **Read line by line:** all hand-written code of `src/web/` (in `icons.ts`, `countries.ts` and `scenes.ts` the very long drawing lines only in part; of
 `passport-codes.ts`, made by a script, only a sample), `web/` (style, page, privacy, copyright), the four GitHub workflows, the Android and Windows code

@@ -1458,3 +1458,18 @@ The report: `docs/audit-engine.md`. Saves stay version 22, no new field; points,
   was always about the first country of the area.
 - **Removed, unused:** `src/index.ts`, the Nomad's rush to a 3rd continent (`ROBOT_NOMAD_ROUND`, `robotRound`), `businessValue` (use `businessPoints`).
 - **Not fixed, for the next fairness test:** what robots expect from the car and the bus (`docs/work-plan.md`).
+
+## Screens audit: fixes (owner-approved 2026-12-30)
+
+The report: `docs/audit-screens.md`. Saves stay version 22; the engine is unchanged.
+
+- **Question clock:** when the time is over before the question is drawn (the app was closed during it), the time-out answer comes after the
+  drawing (`startCountdown`). "Ready?" tells the seconds left when the clock already runs (`readyText`).
+- **Records:** a win is written in `act`, as soon as the game ends.
+- **Who is "you":** the area details and the popups of the props speak to the person who reads (`reader`), also on a robot's turn.
+- **Popups:** a popup closes the big world map; a redraw keeps the place in a travel popup's list; Cancel (selling) and "End turn" stay in view
+  (`.row.foot`); after a failed hitchhike the note stands in place of the invitation; "Halfway there!" shows to each person.
+- **Back button (Esc on Windows):** `closeTop` first closes what the player opened; "Leave the game?" only when nothing is open.
+- **Map and touch:** + and − at the lower left; the drag ends when the mouse button is up; bigger touch areas for destination names, ⌖, ⛶ and ✕;
+  "Please turn your phone" is above everything.
+- **Sound:** the 2nd citizenship has its sound; no sound while the page is hidden.

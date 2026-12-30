@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { START_CONTINENTS } from '../src/engine/constants.ts';
-import { apply, continentReward, legalActions } from '../src/engine/engine.ts';
+import { apply, continentReward } from '../src/engine/engine.ts';
 import type { GameState } from '../src/engine/types.ts';
 import { map30 } from '../src/maps/map30.ts';
 import { map50 } from '../src/maps/map50.ts';

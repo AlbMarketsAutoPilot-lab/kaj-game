@@ -64,7 +64,6 @@ button.primary { background: var(--accent); color: #1c2b2b; font-weight: 700; bo
 select option { color: #000; }
 .seats { display: grid; gap: 8px; justify-items: center; }
 .error { color: var(--danger-text); min-height: 1.4em; margin: 0; }
-.players { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; }
 .player { padding: 10px; border-width: 2px; }
 .player.active { box-shadow: 0 0 0 3px var(--accent); }
 .points { font-size: 1.3rem; font-weight: 700; color: var(--accent); }
@@ -72,20 +71,12 @@ select option { color: #000; }
 .small.error { color: var(--danger-text); font-weight: 600; }
 .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: middle; border: 1px solid #fff8; }
 .dot.big { width: 16px; height: 16px; border: 2px solid #fff; }
-.dot.faint { opacity: 0.45; }
 .picon { width: 1.35em; height: 1.35em; vertical-align: -0.32em; overflow: visible; }
 .map { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px; }
 .continent { padding: 10px; }
-.areas { display: grid; grid-template-columns: repeat(auto-fill, minmax(115px, 1fr)); gap: 6px; }
-.area { border: 2px solid var(--line); border-radius: 8px; padding: 6px; font-size: 0.8rem; min-height: 54px; display: grid; align-content: space-between; }
-.area.legal { border-color: var(--legal); background: rgba(63, 210, 154, 0.18); cursor: pointer; }
-.area.legal:hover { background: rgba(63, 210, 154, 0.35); }
-.area.occupied { background: rgba(255, 255, 255, 0.1); }
-.marks { display: flex; gap: 3px; margin-top: 4px; }
 
 /* Task 8: citizenship */
 .note { border: 1px solid var(--accent); color: var(--accent); border-radius: 8px; padding: 6px 10px; margin: 0 0 8px; }
-.ask { display: block; margin: 8px 0; font-size: 0.9rem; }
 .flag { display: block; height: 90px; width: auto; margin: 4px 0 8px; border: 1px solid var(--muted); border-radius: 4px; }
 
 /* Task 14 A2: lettering, poster, landscape board, drawn maps */
@@ -120,7 +111,7 @@ button.chosen { background: var(--accent); color: #1c2b2b; font-weight: 700; }
    Not in the Windows app (task W): a narrow window is not a phone held upright. */
 #turn-phone { display: none; }
 @media (orientation: portrait) and (max-width: 900px) {
-  html:not(.windows-app) #turn-phone { display: flex; position: fixed; inset: 0; z-index: 10; flex-direction: column; gap: 8px;
+  html:not(.windows-app) #turn-phone { display: flex; position: fixed; inset: 0; z-index: 60; flex-direction: column; gap: 8px;
     align-items: center; justify-content: center; text-align: center; background: var(--sea); font-size: 1.2rem; padding: 24px; }
   #turn-phone .title { font-size: 2rem; margin: 0; }
   html:not(.windows-app) #app { display: none; }
@@ -295,11 +286,14 @@ button.link { background: none; border: none; padding: 0; text-align: left; font
 /* (the visa notebook, the guide's visa facts and news card: the popups that can be taller than the screen) */
 .modal .row.stick.ready, .modal.guide.event .row.stick {
   position: sticky; bottom: 0; margin-top: 6px; padding: 6px 0; background: rgba(10, 50, 56, 0.96); z-index: 3; }
+/* Audit S5, S11: the last button of a long popup, always in view; it covers the popup's own 16 px edge, so nothing shows under it. */
+.modal .row.foot { position: sticky; bottom: -16px; margin: 8px -16px -16px; padding: 8px 16px 12px; background: #0a3238; z-index: 3; }
 .modal h2 { font-size: 1.15rem; }
 .modal p { margin: 6px 0; }
 .modal ul { margin: 4px 0 10px; padding-left: 20px; font-size: 0.92rem; }
 .modal .row { margin-top: 8px; }
 .modal .row button { min-width: 120px; }
+.modal .row.spread > button { min-width: 0; }
 .modal.right { border-color: var(--legal); }
 .modal.wrong { border-color: var(--danger); }
 .modal.event { border-color: var(--accent); }
@@ -333,7 +327,6 @@ button.link { background: none; border: none; padding: 0; text-align: left; font
 }
 @keyframes spin { to { transform: rotate(360deg); } }
 .event-card > :not(.event-rays) { position: relative; z-index: 1; }
-.event-deck { font-size: 3rem; line-height: 1; filter: drop-shadow(0 0 10px rgba(255, 230, 150, 0.8)); animation: bob 2.4s ease-in-out infinite; }
 @keyframes bob { 50% { transform: translateY(-5px) scale(1.06); } }
 .event-kind { font-family: "Cinzel", Georgia, serif; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 4px 0; }
 .event-text { font-family: "Cinzel", Georgia, serif; font-size: 1.15rem; line-height: 1.35; margin: 8px 6px; color: var(--cream); }
@@ -352,7 +345,7 @@ button.link { background: none; border: none; padding: 0; text-align: left; font
 .income ul { text-align: left; }
 .modal.gold .row, .modal.event .row { justify-content: center; }
 @media (prefers-reduced-motion: reduce) {
-  .event-rays, .event-deck, .finish .trophy, .income .coins, .modal.event, .modal.gold { animation: none !important; }
+  .event-rays, .finish .trophy, .income .coins, .modal.event, .modal.gold { animation: none !important; }
 }
 
 /* The guide for new players (2026-10-09). */
@@ -361,19 +354,15 @@ button.link { background: none; border: none; padding: 0; text-align: left; font
 .guide-points { font-weight: 700; color: var(--gold-bright); }
 .guide-points.bump { animation: pop-in 0.5s ease-out; }
 .guide-map { width: 100%; max-height: calc(38 * var(--vh)); border: 1px solid var(--line); border-radius: 10px; background: radial-gradient(ellipse at 50% 45%, rgba(63, 210, 154, 0.12), rgba(4, 40, 52, 0.7) 70%); }
-.guide-prop { width: 160px; max-height: calc(26 * var(--vh)); }
 .guide-glow { animation: glow 1.2s ease-in-out infinite; }
 .guide-tag { fill: #fff; stroke: #0b2e33; paint-order: stroke; font-weight: 700; pointer-events: none; }
 .guide.quiz-on .guide-line { display: none; }
 .travel-points { color: var(--accent); }
-.guide-list .guide-line { text-align: left; }
 @keyframes glow { 50% { filter: brightness(1.35) drop-shadow(0 0 6px var(--glow)); } }
 /* On a map the tap glow is a brighter edge, not a drop-shadow, which grew with the zoom (2026-10-10). */
 /* Step 2.2 (owner-approved): a still bright edge, not pulsing. Measured with very little graphics
    memory: the pulse made parts of the guide page vanish (about 100 frames in 5 s); still: none. */
 .map-svg .land.guide-glow { animation: none; stroke: var(--glow); stroke-width: 3px; }
-.guide-badge { font-weight: 700; color: var(--gold-bright); }
-.guide-badge img { height: 1em; vertical-align: -2px; }
 .guide-zero { fill: var(--glow); font-weight: 700; paint-order: stroke; stroke: var(--deep); stroke-width: 0.15px; }
 .guide-quiz { text-align: center; }
 /* Step 2.11: the guide's travel pictures and the visa test's facts. */
@@ -401,7 +390,6 @@ button.link { background: none; border: none; padding: 0; text-align: left; font
 /* Audit U5: the guide fits on every screen without scrolling inside the card: the drawing gets the
    height the text and buttons (about 335 px) leave free. */
 .guide-map { max-height: min(calc(38 * var(--vh)), calc(100 * var(--vh) - 335px)); }
-.guide-prop { max-height: min(calc(26 * var(--vh)), calc(100 * var(--vh) - 335px)); }
 /* A guide page with a map (2026-10-10): text on the left, the map on the right, as tall as the
    screen allows (the owner found the maps too small on a phone). */
 .modal.guide.split { width: min(980px, 100%); max-width: none; }
@@ -411,7 +399,6 @@ button.link { background: none; border: none; padding: 0; text-align: left; font
 .guide-split .guide-pic .small { margin-top: 4px; }
 @media (max-height: 500px) {
   .modal-back { padding-top: calc(6px + var(--safe-t)); padding-bottom: calc(6px + var(--safe-b)); }
-  .event-deck { font-size: 2.2rem; }
   .event-card { padding-top: 4px; }
   .event-text { margin: 4px 6px; }
   .event-badge { margin: 2px 0 4px; }
@@ -708,7 +695,7 @@ button.turn-chip:hover:not(:disabled) { filter: brightness(1.2); }
 .no-visa-boxes span { font-size: 1.7rem; line-height: 1.2; }
 .no-visa-boxes strong { display: inline-block; }
 /* The world map: zoom buttons and the country popup (owner-approved, 2026-12-30). */
-.world-zoom { position: absolute; right: calc(18px + var(--safe-r)); bottom: calc(18px + var(--safe-b)); display: flex; flex-direction: column; gap: 8px; z-index: 2; }
+.world-zoom { position: absolute; left: calc(18px + var(--safe-l)); bottom: calc(18px + var(--safe-b)); display: flex; flex-direction: column; gap: 8px; z-index: 2; }
 .world-zoom button { width: 44px; height: 44px; padding: 0; font-size: 1.4rem; background: rgba(6, 42, 48, 0.92); border: 2px solid var(--accent); }
 .atlas-back { z-index: 4; }
 .atlas-back.full { z-index: 45; }
@@ -722,3 +709,7 @@ button.turn-chip:hover:not(:disabled) { filter: brightness(1.2); }
 .atlas-ways { display: grid; grid-template-columns: auto 1fr auto; gap: 3px 10px; }
 .world-full-btn.whole { right: auto; left: 6px; }
 .atlas-countries .country { font-size: 0.78rem; line-height: 1.15; margin: 1px 0; }
+/* Audit S8: a bigger touch area for the names of destinations, the small map's buttons and the ✕ of popups; the look stays. */
+button.link, .popup .row.spread > button, .details .row.spread > button, .atlas-top > button { position: relative; }
+button.link::after, .world-full-btn::after, .popup .row.spread > button::after, .details .row.spread > button::after, .atlas-top > button::after { content: ""; position: absolute; inset: -8px; }
+.dest button.link::after { inset: -4px 0 -26px; }
