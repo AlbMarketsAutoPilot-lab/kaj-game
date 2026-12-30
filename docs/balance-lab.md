@@ -1117,18 +1117,42 @@ Together: 2 players −0.2 ± 0.1, 4 players +0.2 ± 0.2 (19,200 games each). ±
 | 100 turns, 4 players, Normal | 3 → 3/5 | 25.1 → 25.8 | 19.7 → 19.5 | 31.1 → 30.6 | 23.4 → 23.6 | 25.6 → 25.3 | 25.4 → 25.4 | 11.69 → 11.70 | 47.7 → 48.4 |
 | 100 turns, 4 players, Hard | 0 → 0/5 | 38.5 → 37.9 | 17.0 → 16.8 | 39.6 → 39.6 | 12.3 → 12.8 | 19.6 → 19.8 | 23.7 → 23.8 | 12.47 → 12.48 | 47.4 → 47.8 |
 
-**One robot uses Skip Turn cleverly, the others never skip** (still running: more lines, and all robots skipping):
+**One robot uses Skip Turn cleverly, the others never skip** (paired, points of win share):
 
-| Map | games | wins today | change in wins (points of win share) | change in points | change in Kris Ann's wins | skips a game |
-|---|---|---|---|---|---|---|
-| 30 turns, 2 players, Normal | 1600 | 65.6% | +2.6±1.2 | +0.01±0.12 | -2.5±1.2 | 0.26 |
-| 30 turns, 2 players, Hard | 1600 | 46.9% | +5.0±1.4 | +0.16±0.13 | -4.6±1.5 | 0.32 |
-| 30 turns, 4 players, Normal | 1600 | 27.6% | +3.6±1.3 | +0.37±0.16 | -1.1±1.1 | 0.32 |
-| 30 turns, 4 players, Hard | 1600 | 21.0% | +3.3±1.2 | +0.40±0.16 | -0.8±1.3 | 0.32 |
-| 50 turns, 2 players, Normal | 1600 | 53.4% | +2.7±1.4 | +0.22±0.14 | -3.3±1.4 | 0.37 |
-| 50 turns, 2 players, Hard | 1600 | 50.7% | +3.0±1.6 | +0.04±0.21 | -1.3±1.6 | 0.44 |
+| Map | games | change in wins | change in points | change in Kris Ann's wins | skips a game |
+|---|---|---|---|---|---|
+| 30 turns, 2 players, Normal | 1600 | +2.6±1.2 | +0.01±0.12 | -2.5±1.2 | 0.26 |
+| 30 turns, 2 players, Hard | 1600 | +5.0±1.4 | +0.16±0.13 | -4.6±1.5 | 0.32 |
+| 30 turns, 4 players, Normal | 1600 | +3.6±1.3 | +0.37±0.16 | -1.1±1.1 | 0.32 |
+| 30 turns, 4 players, Hard | 1600 | +3.3±1.2 | +0.40±0.16 | -0.8±1.3 | 0.32 |
+| 50 turns, 2 players, Normal | 1600 | +2.7±1.4 | +0.22±0.14 | -3.3±1.4 | 0.37 |
+| 50 turns, 2 players, Hard | 1600 | +3.0±1.6 | +0.04±0.21 | -1.3±1.6 | 0.44 |
+| 50 turns, 4 players, Normal | 400 | +2.3±2.7 | +0.88±0.40 | +2.8±2.1 | 0.49 |
+| 100 turns, 2 players, Normal | 800 | +7.5±3.1 | -0.05±0.37 | -6.8±3.1 | 1.11 |
 
-Together: 2 players +3.3 ± 0.7 (5,600 games), 4 players +3.4 ± 0.9 (3,200 games). In 127 skips looked at one by one (120 games on each
-of 30/2 Hard, 30/4 Hard, 50/2 Normal), 97 replaced a walk that brought 0 points, 2 a walk that cost points, and 28 closed an area to a rival.
+Together: 2 players +3.8±0.7 (7200 games); 4 players +3.3±0.9 (3600 games). In 127 skips looked at one by one (120 games on each of 30/2 Hard,
+30/4 Hard, 50/2 Normal), 97 replaced a walk that brought 0 points, 2 a walk that cost points, and 28 closed an area to a rival.
 
-**Not tested yet:** all robots skipping; Skip Turn with 4 players on 50 turns, and on 100 turns; 3 players; people.
+**Control ("+m"): the same thinking at the same moments, but it chooses another move instead of a skip.** The same games:
+
+| Map | games | skip | another move | skip minus another move |
+|---|---|---|---|---|
+| 30 turns, 2 players, Normal | 800 | 2.8±1.7 | 11.0±2.7 | -8.3±2.8 |
+| 30 turns, 2 players, Hard | 800 | 5.5±2.1 | 14.8±3.0 | -9.3±2.9 |
+
+So the gain comes from thinking far ahead; Skip Turn is the weaker use of it. (The control chooses the best of several moves, the skip is one.)
+
+**All robots use Skip Turn cleverly** (wins in %; today → all skip, the same games): fair 11 → 13 of 30.
+
+| Map | games | fair | Backpacker | Business | Luxury | Nomad | Kris Ann | Kris Ann's change (95%) | turns without points % | lead changes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 30 turns, 2 players, Normal | 1600 | 1 → 1/5 | 49.9 → 52.3 | 77.2 → 78.0 | 72.3 → 72.3 | 86.7 → 86.2 | 28.6 → 27.9 | -0.7±1.4 | 27.0 → 27.4 | 4.38 → 4.38 |
+| 30 turns, 2 players, Hard | 1600 | 1 → 1/5 | 26.9 → 33.7 | 68.9 → 60.1 | 26.3 → 24.0 | 68.1 → 70.9 | 52.7 → 52.9 | 0.3±2.0 | 34.9 → 36.4 | 5.06 → 4.91 |
+| 30 turns, 4 players, Normal | 1600 | 1 → 2/5 | 19.3 → 17.9 | 27.0 → 23.6 | 30.0 → 29.2 | 35.7 → 38.4 | 15.9 → 18.0 | 2.1±1.8 | 26.8 → 27.3 | 5.03 → 5.06 |
+| 30 turns, 4 players, Hard | 800 | 3 → 3/5 | 15.4 → 15.3 | 23.6 → 22.4 | 26.0 → 24.1 | 22.6 → 25.1 | 34.3 → 34.9 | 0.6±3.4 | 31.3 → 31.9 | 6.13 → 6.22 |
+| 50 turns, 2 players, Normal | 1600 | 2 → 3/5 | 56.0 → 57.7 | 38.6 → 39.6 | 60.3 → 54.8 | 64.2 → 67.7 | 45.1 → 44.9 | -0.2±1.8 | 21.7 → 22.3 | 6.00 → 5.85 |
+| 100 turns, 2 players, Normal | 800 | 3 → 3/5 | 50.3 → 49.7 | 35.4 → 32.8 | 66.5 → 61.4 | 58.7 → 44.7 | 47.3 → 52.9 | 5.6±3.8 | 24.7 → 25.5 | 9.30 → 8.94 |
+
+**Verdict:** no unfair advantage in the rule itself: everyone can use it, and when all use it, fairness doesn't get worse. Largest effect: 100
+turns with 2 players, with few games there. **Not tested:** Skip Turn on 50 turns with 4 players (400 games only) or with all Hard, on 100 turns with
+Hard robots or 4 players; 3 players; people; teaming up by blocking.

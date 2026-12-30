@@ -4,7 +4,8 @@
 // points, the rounds in the lead and the +1s at the end are kept.
 // Drivers: N2, P4 … = the lab's planner (it doesn't see the car: docs/balance-lab.md); Re, Rn, Rh = the game's own Easy,
 // Normal and Hard robots. "+w", "+b", "+k" (smart-robots.mjs only): play for the most wonders, the most Business Points, Skip Turn;
-// "+r": Skip Turn only when playing the rest of the game out 48 times both ways, with its own dice, says so (slow).
+// "+r": Skip Turn only when playing the rest of the game out 48 times both ways, with its own dice, says so (slow);
+// "+m": the control, the same thinking but another move instead of a skip.
 import * as E from '../../src/engine/engine.ts';
 import { robotAction } from '../../src/engine/normal-robot.ts';
 import { mapFor } from '../../src/maps/index.ts';
@@ -46,6 +47,18 @@ function betterToSkip(s: any, a: any, seat: number, key: number, lvl: any): bool
     const m = sum / n, e = Math.sqrt(Math.max(1e-9, sq / n - m * m) / n); if (m <= (stage === 12 ? 0 : 1.3 * e)) return false; }
   return true;
 }
+// "m" (control): at the same moments, with the same thinking, choose another move instead of a skip.
+function betterMove(s: any, a: any, seat: number, key: number, lvl: any): any {
+  if (!MOVES.includes(a.type) || (E as any).skipBlock(s, map) !== null) return null;
+  const me = s.players[seat]; SM.w = SM.b = SM.k = false; const bv = (PL as any).blockValue(s, map, me);
+  if (a.type !== 'walk') { if (bv < 0.3) return null; } else { const after = apply(s, map, a); if (bv < 0.3 && after.players[seat].points > me.points) return null; }
+  const alts = legalActions(s, map).filter((x: any) => MOVES.includes(x.type) && JSON.stringify(x) !== JSON.stringify(a)); if (!alts.length) return null;
+  const sd = (i: number) => Math.imul(key + 7919 * (i + 1), 2654435761) | 0; const A: number[] = []; const ra = (i: number) => A[i] ??= rollout(s, a, seat, sd(i), lvl);
+  let top: any = null, tm = 0;
+  for (const x of alts) { let m = 0; for (let i = 0; i < 12; i++) m += rollout(s, x, seat, sd(i), lvl) - ra(i); if (m / 12 > tm) { tm = m / 12; top = x; } }
+  if (!top) return null; let n = 0, sum = 0, sq = 0; for (let i = 12; i < 60; i++) { const d = rollout(s, top, seat, sd(i), lvl) - ra(i); n++; sum += d; sq += d * d; }
+  const m = sum / n, e = Math.sqrt(Math.max(1e-9, sq / n - m * m) / n); return m > 1.3 * e ? top : null;
+}
 function sole(sc: number[]): number | null { const b = Math.max(...sc); return sc.filter((x) => x === b).length === 1 ? sc.indexOf(b) : null; }
 
 function play(seed: number) {
@@ -85,7 +98,7 @@ function play(seed: number) {
     let a: any;
     if (s.phase === 'chooseProfile' && actor.seat === 0) {
       const o = legalActions(s, map); a = o[Math.floor((((seed * 2654435761) >>> 0) / 2 ** 32) * o.length)];
-    } else if (REAL[d.split('+')[0]]) { const f = d.split('+')[1] ?? ''; if (SM) { SM.w = f.includes('w'); SM.b = f.includes('b'); SM.k = f.includes('k'); } else if (f) throw new Error('no smart robots here'); [a, rs] = robotAction(s, map, rs, REAL[d.split('+')[0]]); if (f.includes('r') && s.phase === 'play' && !s.offer) { if (betterToSkip(s, a, actor.seat, seed * 131 + steps, (p: any) => real(drv(p)))) a = { type: 'skip' }; } }
+    } else if (REAL[d.split('+')[0]]) { const f = d.split('+')[1] ?? ''; if (SM) { SM.w = f.includes('w'); SM.b = f.includes('b'); SM.k = f.includes('k'); } else if (f) throw new Error('no smart robots here'); [a, rs] = robotAction(s, map, rs, REAL[d.split('+')[0]]); if (f.includes('r') && s.phase === 'play' && !s.offer) { if (betterToSkip(s, a, actor.seat, seed * 131 + steps, (p: any) => real(drv(p)))) a = { type: 'skip' }; } if (f.includes('m') && s.phase === 'play' && !s.offer) { const x = betterMove(s, a, actor.seat, seed * 131 + steps, (p: any) => real(drv(p))); if (x) { a = x; R[actor.seat].t.sk++; } } }
     else [a, rs] = s.offer ? robotAction(s, map, rs, LAB[d].accuracy) : planAction(s, map, rs, LAB[d]);
     if (a.type === 'blocked' || a.type === 'lostTurn') tDull = true;
     const me0 = actor.seat, before = s, was = s.players[me0];
