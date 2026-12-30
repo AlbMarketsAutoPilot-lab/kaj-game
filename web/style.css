@@ -702,3 +702,18 @@ button.turn-chip:hover:not(:disabled) { filter: brightness(1.2); }
 .no-visa-boxes > div { flex: 1; min-width: 0; padding: 6px; border: 1px solid var(--danger-text); border-radius: 12px; background: rgba(255, 255, 255, 0.06); }
 .no-visa-boxes span { font-size: 1.7rem; line-height: 1.2; }
 .no-visa-boxes strong { display: inline-block; }
+/* The world map: zoom buttons and the country popup (owner-approved, 2026-12-30). */
+.world-zoom { position: absolute; right: calc(18px + var(--safe-r)); bottom: calc(18px + var(--safe-b)); display: flex; flex-direction: column; gap: 8px; z-index: 2; }
+.world-zoom button { width: 44px; height: 44px; padding: 0; font-size: 1.4rem; background: rgba(6, 42, 48, 0.92); border: 2px solid var(--accent); }
+.atlas-back { z-index: 4; }
+.atlas-back.full { z-index: 45; }
+.modal.atlas { width: min(500px, 100%); }
+.atlas p { margin: 6px 0; }
+.atlas-top { display: flex; align-items: center; gap: 12px; }
+.atlas-top > div { flex: 1; min-width: 0; }
+.atlas-top h2 { margin: 0; }
+.atlas-top img { width: 54px; border-radius: 4px; }
+.atlas-countries { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; margin-top: 4px; }
+.atlas-ways { display: grid; grid-template-columns: auto 1fr auto; gap: 3px 10px; }
+.world-full-btn.whole { right: auto; left: 6px; }
+.atlas-countries .country { font-size: 0.78rem; line-height: 1.15; margin: 1px 0; }
