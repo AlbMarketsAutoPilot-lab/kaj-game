@@ -57,13 +57,15 @@ export function addCards(album: Album, areas: readonly string[]): string[] {
   for (const a of fresh) album[a] = 1;
   return fresh;
 }
-export function collectCards(areas: readonly string[]): void {
-  if (areas.length === 0) return;
+// Gives the cards that were new.
+export function collectCards(areas: readonly string[]): string[] {
+  if (areas.length === 0) return [];
   const album = loadAlbum();
   const fresh = addCards(album, areas);
-  if (fresh.length === 0) return;
+  if (fresh.length === 0) return [];
   write(ALBUM_KEY, album);
   write(GAME_KEY, [...gameCards(), ...fresh]);
+  return fresh;
 }
 export const loadAlbum = (): Album => read<Album>(ALBUM_KEY, {});
 export const gameCards = (): string[] => read<string[]>(GAME_KEY, []);

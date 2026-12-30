@@ -151,7 +151,6 @@ main:has(.game) { max-width: none; padding: calc(6px + var(--safe-t)) calc(6px +
 /* Audit 2.13: 3 or 4 players: smaller chips, so they keep to one row where they can. */
 .chips.many { gap: 3px; }
 .chips.many .chip { padding: 1px 4px; font-size: 0.74rem; }
-.chips.many .chip .bot { font-size: 0.75em; }
 .chips.many .chip .picon { width: 1.1em; height: 1.1em; }
 /* Audit 2.13: trip buttons keep their words on one line (they go under each other if they don't fit side by side). */
 .trip-text .row button { white-space: nowrap; }
@@ -695,3 +694,11 @@ button.turn-chip:hover:not(:disabled) { filter: brightness(1.2); }
 .pcard-new { position: absolute; top: -2px; left: -2px; padding: 1px 6px; border-radius: 6px; background: #f3c623; color: #3a2a00; font-size: 0.68rem; font-weight: 800; }
 .pcard.none { flex-direction: column; align-items: center; justify-content: center; gap: 0; background: rgba(255, 255, 255, 0.08); color: #a9c4bd; text-align: center; font-size: 0.7rem; }
 .pcard.none span { font-size: 1.8rem; line-height: 1.2; }
+/* The lost visa test (owner, 2026-12-30): short and clear. */
+.no-visa { text-align: center; }
+.no-visa h2 { font-size: 1.7rem; color: var(--danger-text); margin: 2px 0; }
+.no-visa p { margin: 4px 0; }
+.no-visa-boxes { display: flex; gap: 8px; margin: 8px 0; }
+.no-visa-boxes > div { flex: 1; min-width: 0; padding: 6px; border: 1px solid var(--danger-text); border-radius: 12px; background: rgba(255, 255, 255, 0.06); }
+.no-visa-boxes span { font-size: 1.7rem; line-height: 1.2; }
+.no-visa-boxes strong { display: inline-block; }

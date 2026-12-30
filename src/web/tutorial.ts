@@ -342,11 +342,10 @@ export function runGuide(kit: GuideKit, onDone: () => void, doneLabel = '▶ Sta
       after: { title: '🎉 You own the airline!', picture: () => airportView(true),
         lines: ['Your flag is on the airport. When others buy a plane ticket here, the points go to you.'] } },
     // Owner (2026-12-30): what a business costs becomes Business Points.
-    { title: '🏢 Business Points', picture: () => el('div', { className: 'chips guide-chip' }, kit.businessChip()),
-      lines: ['When you buy a business, your points turn into **Business Points** 🏢.',
-        '**13 points + 5 Business Points = 18.** They all count at the end.',
-        `**Most Business Points** of all players: **+${MOST_BUSINESS_POINTS_BONUS} at the end** (a tie gives nothing).`,
-        'You can\'t buy tickets with Business Points, unless you **sell** the business to another player.',
+    { title: '🏢 Two kinds of points', picture: () => el('div', { className: 'chips guide-chip' }, kit.businessChip()),
+      lines: ['Own a business, and **other players pay you Travel Points** when they buy a ticket or a tour there.',
+        '🚶 **Travel Points:** earn them by visiting new countries and from your businesses. Use them to travel faster and to buy businesses.',
+        `🏢 **Business Points:** the businesses you own. **The most gives +${MOST_BUSINESS_POINTS_BONUS}** at the end (not on a tie).`,
         'Kris Ann never owns a business.'] },
     // Step 2.11 (owner): clearer texts, and a real visa test instead of raising a flag.
     { title: '🛂 Citizenship and visas', task: true, picture: visaTest,

@@ -140,7 +140,7 @@ let robotFor: GameState | null = null;
 // The end of a turn (owner's request, task 14i): the map stays on the player who just moved
 // while their piece walks there; a person then sees what the turn gave and taps "End turn"
 // (a robot's ends by itself).
-let hold: { seat: number; from: string | null; to: string | null; lines: string[]; area: string | null; ready: boolean; animated: boolean } | null = null;
+let hold: { seat: number; from: string | null; to: string | null; lines: string[]; area: string | null; card: boolean; ready: boolean; walkAt: number } | null = null;
 let holdTimer = 0;
 let quizTimer = 0;
 // The Nomad pressed "Play the challenge": it works on trips (owner, 2026-10-11), so a joke instead.
@@ -157,7 +157,10 @@ let income: { seat: number; text: string }[] = [];
 let celebrations: Reward[] = [];
 // The popup after a person answers a quiz, test or challenge question: right or wrong, the
 // right answer and the fact behind it (owner's request).
-let answered: { ok: boolean; title: string; lines: string[] } | null = null;
+// `noVisa`: the test is lost; its own popup comes after the last answer (owner, 2026-12-30), then `lines` is empty.
+let answered: { ok: boolean; title: string; lines: string[]; noVisa?: { right: number; of: number; to: string } } | null = null;
+// A person bought a business and can't pay a plane ticket any more (owner, 2026-12-30).
+let lowPoints: { points: number; ticket: number } | null = null;
 // A person's hitchhike (task 19): the thumb by the road, and whether a car stopped.
 let hitched: { stopped: boolean; to: string } | null = null;
 // Event cards already shown in a popup (round, seat, card).
@@ -267,7 +270,7 @@ function renderStart(): void {
   const saved = readSave();
   // The guide starts by itself on the very first ▶ Play (owner's request).
   const guide = (after: () => void, doneLabel?: string) => runGuide({
-    app, geo, areaColour, el, button, businessChip: () => { const c = el('span', { className: 'chip' }, iconEl('luxury'), ' Luxury ', el('b', { textContent: '13' }), pointsWithBusiness(13, 5).slice(2)); c.style.borderColor = 'var(--gold-bright)'; return c; },
+    app, geo, areaColour, el, button, businessChip: () => { const c = el('span', { className: 'chip' }, iconEl('luxury'), ' Luxury 🚶', el('b', { textContent: '13' }), pointsWithBusiness(13, 5).slice(2)); c.style.borderColor = 'var(--gold-bright)'; return c; },
     flag: (country) => { const code = countryFlag(country); return code && FLAGS[code] ? el('img', { className: 'mini-flag', src: FLAGS[code], alt: '' }) : ''; },
     question: (title, text, options, correct, onAnswer, key, note, flags) => {
       const nodes = timedQuestion([title], text, options, correct, onAnswer, QUIZ_SECONDS, key, note);
@@ -556,6 +559,7 @@ function resetScreen(): void {
   income = [];
   celebrations = [];
   answered = null;
+  lowPoints = null;
   hitched = null;
   nomadAtWork = false;
   citizenPopup = false;
@@ -640,7 +644,10 @@ function act(action: Action): void {
   state = apply(state, gameMap, action);
   const after = state.players[mover.seat];
   // Every new area of a person puts its postcard in the album.
-  collectCards(state.players.flatMap((p, i) => (p.kind === 'human' ? p.visitedAreas.filter((a) => !before.players[i].visitedAreas.includes(a)) : [])));
+  const newCards = collectCards(state.players.flatMap((p, i) => (p.kind === 'human' ? p.visitedAreas.filter((a) => !before.players[i].visitedAreas.includes(a)) : [])));
+  // Owner (2026-12-30): not for the Backpacker (never pays a ticket) nor Kris Ann (never owns a business).
+  const fare = mover.profile ? ticketPrice(mover.profile, 'airport') : null;
+  if (action.type === 'buy' && mover.kind === 'human' && fare !== null && mover.points >= fare && after.points < fare) lowPoints = { points: after.points, ticket: fare };
   const lines: string[] = [];
   stopTimer();
   clearClock();
@@ -652,7 +659,7 @@ function act(action: Action): void {
       const asked = quiz ? { to: quiz.to, text: factFor(quiz.to, quiz.question.text) }
         : before.visa ? { to: before.visa.to, text: factFor(before.visa.to, before.visa.questions[before.visa.answers.length].text) } : null;
       const c = before.challenge;
-      noteLearned({ seat: mover.seat, ok: answered.ok, text: asked ? asked.text : c ? challengeFact(c) : '', country: asked ? factCountry(asked.to, asked.text) : c ? c.flag ?? c.options[c.correct] : '' });
+      noteLearned({ seat: mover.seat, ok: answered.ok, text: asked ? asked.text : c ? challengeFact(c) : '', area: asked?.to, country: asked ? factCountry(asked.to, asked.text) : c ? c.flag ?? c.options[c.correct] : '' });
     }
     if (action.type === 'hitchhike' && state.hitchhiked) hitched = { stopped: state.hitchhiked.stopped, to: action.to };
   } else if (action.type === 'walk') {
@@ -663,7 +670,8 @@ function act(action: Action): void {
   if (state.phase === 'play' && action.type !== 'chooseStart' && (currentPlayer(state).seat !== mover.seat || state.round !== before.round)) {
     const walked = action.type === 'walk' || action.type === 'goHome';
     const arrival = arrivalLines(mover, after);
-    hold = { seat: mover.seat, from: walked ? mover.area : null, to: walked ? after.area : null, lines: arrival?.lines ?? [], area: arrival?.area ?? null, ready: false, animated: false };
+    hold = { seat: mover.seat, from: walked ? mover.area : null, to: walked ? after.area : null, lines: arrival?.lines ?? [], area: arrival?.area ?? null,
+      card: mover.kind === 'human' && arrival !== null && newCards.includes(arrival.area), ready: false, walkAt: 0 };
     const h = hold;
     clearTimeout(holdTimer);
     holdTimer = window.setTimeout(() => {
@@ -1029,7 +1037,7 @@ function wonderPoster(s: GameState, me: Player, actions: Action[], seen: () => v
   const name = WONDER_NAME[area] ?? areaById.get(area)!.name;
   const tours = s.businesses.find((b) => b.area === area && b.kind === 'tours');
   const buy = actions.find((a) => a.type === 'buy' && a.business === 'tours');
-  const price = plural(BUSINESS_PRICE.tours, 'point');
+  const price = plural(BUSINESS_PRICE.tours, 'Travel Point');
   const close = () => { seen(); pauseNext(); render(); };
   let offer: string;
   let buttons: HTMLElement[];
@@ -1042,7 +1050,7 @@ function wonderPoster(s: GameState, me: Player, actions: Action[], seen: () => v
     offer = tours && tours.owner !== null
       ? `Its Guided Tours belong to ${nameOf(tours.owner)}.`
       : ownsNoBusiness(me.profile) ? 'Nobody runs its Guided Tours yet. Kris Ann never owns a business.'
-      : `Nobody runs its Guided Tours yet. They cost ${price}, and you have ${plural(me.points, 'point')}.`;
+      : `Nobody runs its Guided Tours yet. They cost ${price}, and you have ${plural(me.points, 'Travel Point')}.`;
     const ok = button('OK', close);
     ok.className = 'primary';
     buttons = [ok];
@@ -1081,13 +1089,14 @@ function postcard(id: string, small = false, isNew = false): HTMLElement {
   const { core, path } = shapes.get(id)!;
   const k = squeeze(core);
   const m = 0.06 * Math.max(core.w * k, core.h);
-  const picture = area.wonder ? wonderScene(id)
+  const drawing = area.wonder || area.bigCountry; // no map for the parts of a big country (owner, 2026-12-30): they are the game's own
+  const picture = drawing ? wonderScene(id)
     : svg('svg', { viewBox: `${core.x * k - m} ${core.y - m} ${core.w * k + 2 * m} ${core.h + 2 * m}`, class: 'pcard-shape' },
       svg('path', { transform: `scale(${k} 1)`, d: path, fill: colour.get(id)!, stroke: '#fff', 'stroke-width': 1.5, 'vector-effect': 'non-scaling-stroke' }));
   const names = area.countries ?? [];
   const code = countryFlag(names.find((c) => fact.includes(c)) ?? names[0] ?? '');
   const front = el('div', { className: `pcard-front c-${area.continent.replace(' ', '-')}` }, picture,
-    area.wonder ? '' : el('span', { className: 'pcard-icons', textContent: pictures }),
+    drawing ? '' : el('span', { className: 'pcard-icons', textContent: pictures }),
     el('div', { className: 'pcard-hello' }, small ? '' : el('small', { textContent: 'Greetings from' }), el('b', { textContent: area.name })));
   return el('div', { className: `pcard${small ? ' small' : ''}${isNew ? ' new' : ''}` }, front,
     small ? '' : el('div', { className: 'pcard-back' },
@@ -1164,7 +1173,7 @@ function lastTip(me: Player, turns: number): string {
 
 // What each person learned (owner, 2026-12-30): the facts behind their own questions, kept on the device for this game.
 const LEARNED_KEY = 'kaj-learned';
-interface Learned { seat: number; ok: boolean; text: string; country: string }
+interface Learned { seat: number; ok: boolean; text: string; country: string; area?: string }
 const readLearned = (): Learned[] => { try { return JSON.parse(localStorage.getItem(LEARNED_KEY) ?? '[]') as Learned[]; } catch { return []; } };
 function noteLearned(entry: Learned): void {
   if (!entry.text) return;
@@ -1176,10 +1185,15 @@ function factCountry(area: string, text: string): string {
   return all.find((c) => text.includes(c)) ?? (all.length === 1 ? all[0] : '');
 }
 // Three facts: first the wrong answers, then the right ones (the newest first), then facts of countries visited.
+const onePerCountry = (facts: Learned[]) => facts.filter((x, i) => {
+  const same = (y: Learned) => y.text === x.text || (x.country !== '' && y.country === x.country) || (x.area !== undefined && y.area === x.area);
+  return !facts.slice(0, i).some(same);
+});
 function learnedFacts(p: Player): Learned[] {
   const own = readLearned().filter((x) => x.seat === p.seat).reverse();
-  const extra = p.visitedAreas.flatMap((a) => { const f = gameMap.facts?.[a]?.[0]; return f ? [{ seat: p.seat, ok: true, text: f.text, country: factCountry(a, f.text) }] : []; });
-  return [...own.filter((x) => !x.ok), ...own.filter((x) => x.ok), ...extra].filter((x, i, all) => all.findIndex((y) => y.text === x.text) === i).slice(0, 3);
+  const extra = p.visitedAreas.flatMap((a) => { const f = gameMap.facts?.[a]?.[0]; return f ? [{ seat: p.seat, ok: true, text: f.text, country: factCountry(a, f.text), area: a }] : []; });
+  // Owner (2026-12-30): never two facts from one country (a visa test asks 3 questions about one); a big country's parts count as one.
+  return onePerCountry([...own.filter((x) => !x.ok), ...own.filter((x) => x.ok), ...extra]).slice(0, 3);
 }
 function learnedBox(p: Player): HTMLElement {
   const shut = button('✕ Close', closeOverlay);
@@ -1254,7 +1268,7 @@ function saleButtons(actions: Action[]): HTMLElement[] {
   return actions.flatMap((a) => (a.type === 'sell'
     ? [button(`Sell ${BUSINESS_ICON[a.business]} ${BUSINESS_NAME[a.business]} in ${areaById.get(a.area)!.name} to ${nameOf(a.to)} for ${BUSINESS_PRICE[a.business]}`, () => act(a))] : []));
 }
-const SALE_RULE = 'Sell at the price it was bought for: your Business Points 🏢 turn back into points. The buyer says yes or no; your turn goes on. One offer per turn.';
+const SALE_RULE = 'Sell at the price it was bought for: your Business Points 🏢 turn back into Travel Points. The buyer says yes or no; your turn goes on. One offer per turn.';
 
 // Moves into an area with fees or a visa test ask first: "entering costs a 2-point visa / 1-point tour fee".
 function go(action: Action): void {
@@ -1367,9 +1381,9 @@ function render(): void {
   }
 }
 
-// Business Points (owner, 2026-12-30): what a player's businesses cost, shown beside the points: "13 +🏢5=18". They count at the end.
-const pointsWithBusiness = (points: number, value: number) => `${points} +🏢${value}=${points + value}`;
-const toBusinessPoints = (n: number, whose = 'Your') => `${whose} ${plural(n, 'point')} ${n === 1 ? 'turns' : 'turn'} into ${plural(n, 'Business Point')} 🏢.`;
+// Business Points (owner, 2026-12-30): what a player's businesses cost, shown beside the Travel Points: "🚶13+🏢5=18".
+const pointsWithBusiness = (points: number, value: number) => `${points}+🏢${value}=${points + value}`;
+const toBusinessPoints = (n: number, whose = 'Your') => `${whose} ${plural(n, 'Travel Point')} ${n === 1 ? 'turns' : 'turn'} into ${plural(n, 'Business Point')} 🏢.`;
 
 // One small chip per player in the top bar; tapping it opens the full player card.
 function renderChips(s: GameState): HTMLElement {
@@ -1379,7 +1393,7 @@ function renderChips(s: GameState): HTMLElement {
     const p = s.players[seat];
     const points = s.phase === 'finished' ? finalScore(s, p) : p.points;
     const chip = el('button', { className: 'chip' + (p === me && s.phase !== 'finished' ? ' active' : '') + (shownPlayer === seat ? ' open' : ''), title: 'Show details' },
-      dot(seat), ` ${shortOf(seat)}`, p.kind === 'robot' ? el('span', { className: 'bot', textContent: ' 🤖' }) : '', ' ', el('b', { textContent: String(points) }),
+      dot(seat), ` ${shortOf(seat)} `, s.phase === 'finished' ? '' : '🚶', el('b', { textContent: String(points) }),
       // Owner (step 2.12 J6): points + businesses = their total; the most-businesses bonus only in the final ranking.
       businessValue(s, seat) && s.phase !== 'finished' ? pointsWithBusiness(p.points, businessValue(s, seat)).slice(String(p.points).length) : '');
     chip.style.borderColor = colourOf(seat);
@@ -1397,7 +1411,7 @@ function playerCard(s: GameState, seat: number): HTMLElement {
       button('✕', () => { shownPlayer = null; render(); })),
     el('div', { className: 'points', textContent: s.phase === 'finished'
       ? plural(finalScore(s, p), 'point')
-      : `${plural(p.points, 'point')}${businessValue(s, seat) ? ` + 🏢 ${plural(businessValue(s, seat), 'Business Point')}` : ''}` }),
+      : `🚶 ${plural(p.points, 'Travel Point')}${businessValue(s, seat) ? ` + 🏢 ${plural(businessValue(s, seat), 'Business Point')}` : ''}` }),
     el('div', { className: 'small', textContent: `📍 ${area}${p.home ? ` · 🏠 Home: ${areaById.get(p.home)!.name}` : ''}` }),
     el('div', { className: 'small', textContent: p.citizenship
       ? `🛂 Citizen of ${citizenshipName(p.citizenship)}${p.bought ? ` and ${citizenshipName(p.bought)}` : ''}`
@@ -1467,7 +1481,7 @@ function renderTurn(s: GameState, actions: Action[], isRobot: boolean): HTMLElem
       return box;
     }
     box.append(el('h2', {}, buyer, `: ${nameOf(o.from)} offers you ${what} for ${plural(o.price, 'point')}`),
-      el('p', { textContent: `If you buy it, ${BUSINESS_EARNS[o.business]}. ${toBusinessPoints(o.price)} You have ${plural(s.players[o.to].points, 'point')}.` }),
+      el('p', { textContent: `If you buy it, ${BUSINESS_EARNS[o.business]}. ${toBusinessPoints(o.price)} You have ${plural(s.players[o.to].points, 'Travel Point')}.` }),
       el('div', { className: 'row' }, ...actions.map((a) => a.type === 'sellAnswer'
         ? button(a.accept ? `Yes, buy it (−${o.price})` : 'No, thanks', () => act(a)) : '')));
     return box;
@@ -1571,10 +1585,6 @@ function renderTurn(s: GameState, actions: Action[], isRobot: boolean): HTMLElem
     }
     // Title, then the action buttons, then the guide (owner's order, task 14 B2).
     box.append(el('h2', {}, who, `, you are in ${here.name}`));
-    const see = button('See Postcard', () => openOverlay(cardPopup(here.id)));
-    // Only for a card new to the album, and only for the person who brought it (nobody else had been here).
-    if (me.kind === 'human' && me.visitedAreas[me.visitedAreas.length - 1] === here.id && gameCards().includes(here.id)
-      && !s.players.some((p) => p !== me && p.kind === 'human' && p.visitedAreas.includes(here.id))) box.append(el('p', { className: 'small postcard-note' }, `📮 Postcard from ${here.name} `, see));
     if (actions.some((a) => a.type === 'blocked' || a.type === 'goHome') && blockedByMoney(s, gameMap, me)) {
       const homeName = areaById.get(homeFor(s, gameMap, me))!.name;
       const left = GO_HOME_TURNS - 1 - me.broke;
@@ -1584,7 +1594,7 @@ function renderTurn(s: GameState, actions: Action[], isRobot: boolean): HTMLElem
     } else if (me.points === 0 && actions.some((a) => a.type === 'sell')) {
       // Step 2.7 (owner): with 0 points and a business to sell, a reminder that selling brings points.
       const owned = s.businesses.filter((b) => b.owner === me.seat).length;
-      box.append(el('p', { className: 'note', textContent: `💰 You have 0 points, but you own ${owned === 1 ? '1 business' : `${owned} businesses`}. You can sell one to another player (💰 Sell Business) to get points back.` }));
+      box.append(el('p', { className: 'note', textContent: `💰 You have 0 Travel Points, but you own ${owned === 1 ? '1 business' : `${owned} businesses`}. You can sell one to another player (💰 Sell Business) to get Travel Points back.` }));
     }
     const waiting = waitingNote(s);
     if (waiting) box.append(el('p', { className: 'small', textContent: waiting }));
@@ -1924,13 +1934,12 @@ function challengeFact(c: Challenge): string {
 }
 
 // Right or wrong, the right answer and its fact, after a person's answer (owner's request).
-// After the last visa test answer: passed (the move went ahead) or not (nothing paid, no entry).
+// After the last visa test answer: passed, and the move went ahead (a lost test has its own popup, noVisaBox).
 function visaVerdict(after: GameState): string {
   const v = after.visaTested;
   if (!v) return '';
   const where = areaById.get(v.to)!.name;
   const n = v.test.questions.length;
-  if (!v.passed) return `😞 ${v.right} of ${n} right (${VISA_TEST_PASS} needed): no visa. Nothing is paid, you don't go to ${where}, and your turn ends.`;
   return v.test.via === 'walk'
     ? `🎉 ${v.right} of ${n} right: visa granted! You enter ${where}.`
     : `🎉 ${v.right} of ${n} right: visa granted! You ${TRAVEL_WORDS[v.test.kind!].verb} to ${where}.`;
@@ -1976,10 +1985,12 @@ function answerResult(before: GameState, after: GameState, action: Action): type
     const n = before.visa.answers.length;
     const q = before.visa.questions[n];
     const ok = action.choice === q.correct;
+    const lost = !after.visa && after.visaTested && !after.visaTested.passed ? after.visaTested : null;
     return {
       ok,
+      ...(lost ? { noVisa: { right: lost.right, of: lost.test.questions.length, to: lost.to } } : {}),
       title: `${ok ? '✅ Right!' : '❌ Wrong answer'} (question ${n + 1} of ${before.visa.questions.length})`,
-      lines: [`${q.text} The answer is: ${q.options[q.correct]}.`, factFor(before.visa.to, q.text), after.visa ? '' : visaVerdict(after)].filter((t) => t !== ''),
+      lines: [`${q.text} The answer is: ${q.options[q.correct]}.`, factFor(before.visa.to, q.text), after.visa || lost ? '' : visaVerdict(after)].filter((t) => t !== ''),
     };
   }
   if (action.type === 'challengeAnswer' && before.challenge) {
@@ -2157,12 +2168,37 @@ function renderModal(s: GameState, actions: Action[], isRobot: boolean): Modal |
         : 'You raise your thumb… the cars rush past, and none stops. If you can, walk on to another area this turn.' }),
       ok(() => { hitched = null; render(); }))), 'trip'), sound: h.stopped ? 'car' : 'wrong', soundKey: h };
   }
+  if (answered?.noVisa && answered.lines.length === 0) {
+    const v = answered.noVisa;
+    const box = (icon: string, ...text: (string | HTMLElement)[]) => el('div', {}, el('span', { textContent: icon }), el('p', {}, ...text));
+    const b = (t: string) => el('strong', { textContent: t });
+    return { turn: false, node: wrap(el('div', { className: 'no-visa' },
+      el('h2', { textContent: '❌ No visa!' }),
+      el('p', {}, 'Visa test: ', b(`${v.right} of ${v.of}`), ' right. You needed ', b(String(VISA_TEST_PASS)), '.'),
+      el('div', { className: 'no-visa-boxes' }, box('🚫', "You can't enter ", b(areaById.get(v.to)!.name)), box('😴', b('Your turn ends')), box('🚶', 'You ', b('keep'), ' your Travel Points')),
+      el('p', { textContent: 'Better luck next time!' }),
+      ok(() => { answered = null; writeAnswered(null, null); render(); })), 'wrong'), sound: 'wrong', soundKey: v };
+  }
+  if (lowPoints) {
+    const l = lowPoints;
+    return { turn: false, node: wrap(el('div', {},
+      el('h2', { textContent: '⚠️ Few Travel Points left!' }),
+      el('p', {}, 'You have ', el('strong', { textContent: String(l.points) }), ', and a plane ticket costs you ', el('strong', { textContent: String(l.ticket) }), '.'),
+      el('p', { textContent: 'You can still walk, win a free ticket with the quiz, or sell a business.' }),
+      ok(() => { lowPoints = null; render(); }))) };
+  }
   if (answered) {
     const r = answered;
     return { turn: false, node: wrap(el('div', {},
       el('h2', { textContent: r.title }),
       ...r.lines.map((t) => el('p', { textContent: t })),
-      ok(() => { answered = null; writeAnswered(null, null); render(); })), r.ok ? 'right' : 'wrong'), sound: r.ok ? 'right' : 'wrong', soundKey: r };
+      ok(() => {
+        // A lost visa test: its popup comes at once, without the pause.
+        answered = r.noVisa ? { ...r, lines: [] } : null;
+        if (answered) pauseUntil = 0;
+        writeAnswered(answered && state, answered);
+        render();
+      })), r.ok ? 'right' : 'wrong'), sound: r.ok ? 'right' : 'wrong', soundKey: r };
   }
   // Owner (step 2.12 J6): the passport of a person who just chose the home country; robots wait while it is open.
   // Audit 2.13: right after "Start in …", before any turn popup (with 2 people it came after the other person's).
@@ -2188,6 +2224,8 @@ function renderModal(s: GameState, actions: Action[], isRobot: boolean): Modal |
     const arrived = h.lines.length > 0 ? h.lines[0].replace('📍 You arrived in ', '').replace(/\.$/, '') : '';
     return { turn: false, node: wrap(el('div', {},
       el('h2', {}, dot(h.seat), arrived ? ` You arrived in ${arrived}!` : ` ${nameOf(h.seat)}, your turn is over`),
+      // Owner (2026-12-30): a postcard new to the album is told here, not in the busy right panel.
+      h.card && h.area ? el('p', { className: 'postcard-note' }, `📮 New postcard from ${areaById.get(h.area)!.name} `, button('See Postcard', () => openOverlay(cardPopup(h.area!)))) : '',
       // Owner (2026-11-25): the countries of the area, with a flag and a capital only when the data has them.
       ...(arrived && h.area ? countryRows(areaById.get(h.area)!) : []),
       ...h.lines.slice(1).map((t) => el('p', { textContent: t })),
@@ -2348,7 +2386,7 @@ function renderModal(s: GameState, actions: Action[], isRobot: boolean): Modal |
     const hide = el('input', { type: 'checkbox' });
     return { turn: false, node: wrap(el('div', {},
       el('h2', { textContent: title }),
-      el('div', { className: 'note' }, ...lines.map((t) => el('div', { textContent: t }))),
+      el('div', { className: 'note' }, ...lines.map((t) => el('div', {}, ...t.split('**').map((x, i) => (i % 2 ? el('strong', { textContent: x }) : x))))),
       el('label', { className: 'small' }, hide, ' Don\'t show this again'),
       ok(() => { if (hide.checked) setInfoOff(kind); done(); }, 'OK, I understand'))) };
   };
@@ -2363,9 +2401,10 @@ function renderModal(s: GameState, actions: Action[], isRobot: boolean): Modal |
   const bizKey = `bizinfo-${me.seat}`;
   if (s.phase === 'play' && me.kind === 'human' && !isRobot && !seenCards.has(bizKey) && !infoOff('business') && actions.some((a) => a.type === 'buy')) {
     return info('business', '🏢 You can buy a business!', [
-      'When other players use your business, they pay you.',
-      `Your points turn into Business Points 🏢, like this: ${pointsWithBusiness(13, 5)}. They count at the end, but you can’t buy tickets with them unless you sell the business.`,
-      `Most Business Points of all players: +${MOST_BUSINESS_POINTS_BONUS} at the end. A tie gives no bonus.`,
+      'Own a business, and other players pay you **Travel Points** when they buy a ticket or a tour there.',
+      '🚶 **Travel Points:** earn them by visiting new countries and from your businesses. Use them to travel faster and to buy businesses.',
+      `🏢 **Business Points:** the businesses you own. The most gives +${MOST_BUSINESS_POINTS_BONUS} at the end (not on a tie).`,
+      'Need Travel Points? Sell a business to another player.',
     ], () => { seenCards.add(bizKey); render(); });
   }
   const homeKey = `homeinfo-${s.round}-${me.seat}`;
@@ -2753,9 +2792,15 @@ function renderAreaView(s: GameState, isRobot: boolean): HTMLElement {
   const me = hold ? s.players[hold.seat] : currentPlayer(s);
   const focus = me.area ?? me.travel?.to ?? me.home ?? gameMap.areas[0].id;
   const here = areaById.get(focus)!;
-  const base = pad(geo.get(focus)!.core, 0.25, 2.5);
+  // Owner (2026-12-30): while a piece walks in, the view also holds the place it starts from (it often lay outside the view,
+  // so the piece seemed to appear from nowhere).
+  const walkFrom = hold && hold.from && hold.to === focus && geo.has(hold.from) ? hold.from : null;
+  const core = geo.get(focus)!.core;
+  const start = walkFrom ? geo.get(walkFrom)!.centre : null;
+  const base = pad(start ? unionBox([core, { x: start[0], y: start[1], w: 0, h: 0 }]) : core, 0.25, 2.5);
+  const view = walkFrom ? `${walkFrom}>${focus}` : focus;
   const k = squeeze(base);
-  if (!camera || camera.focus !== focus) camera = { focus, box: base };
+  if (!camera || camera.focus !== view) camera = { focus: view, box: base };
   const actions = legalActions(s, gameMap);
   const myTurn = !hold && mapTurn(s, isRobot);
   const walks = new Map(myTurn ? plainActions(actions).flatMap((a) => (a.type === 'walk' ? [[a.to, a] as const] : [])) : []);
@@ -2858,9 +2903,8 @@ function renderAreaView(s: GameState, isRobot: boolean): HTMLElement {
   const spot = propSpots(geo, focus, kinds, P, k);
   const put = (kind: PropKind, prop: SVGGElement, size: number, title: string) => {
     const [x, y] = spot.get(kind)!;
-    // Owner (2026-12-30): a "For Sale" sign on every business nobody owns. Not on Kris Ann's turn (she never owns one), nor beside
-    // the Backpacker's hitchhiker. On the right of the prop, or on the left where a walk badge, another prop or the edge is in the way.
-    const sold = kind === 'citizen' || kind === 'car' && me.profile === 'backpacker' || ownsNoBusiness(me.profile)
+    // Owner (2026-12-30): a "For Sale" sign on every business nobody owns. Not on Kris Ann's turn (she never owns one). On the right of the prop, or on the left where a walk badge, another prop or the edge is in the way.
+    const sold = kind === 'citizen' || ownsNoBusiness(me.profile)
       || businessAt(s, focus, PROP_BUSINESS[kind])?.owner !== null;
     if (!sold) {
       const free = (side: 1 | -1) => {
@@ -2868,7 +2912,8 @@ function renderAreaView(s: GameState, isRobot: boolean): HTMLElement {
         return Math.abs(sx - (v.x + v.width / 2)) < v.width / 2 - P * 0.26 && !overlapsPlaced(sx, y, P * 0.5, P * 0.8)
           && [[hx, hy], ...[...spot].filter(([other]) => other !== kind).map(([, at]) => at)].every(([ox, oy]) => Math.abs(ox - sx) > P * 0.6 || Math.abs(oy - y) > P * 0.75);
       };
-      prop.append(forSale(!free(1) && free(-1)));
+      const left = !free(1) && free(-1);
+      prop.append(forSale(left, left && kind === 'car' && me.profile === 'backpacker' ? 7 : 0)); // clear of the hitchhiker
     }
     d.labels.append(place(prop, x, y, size, title, open(kind)));
   };
@@ -2893,12 +2938,13 @@ function renderAreaView(s: GameState, isRobot: boolean): HTMLElement {
     const piece = p.profile ? svg('g', { class: p === me ? 'pawn active' : 'pawn' }, iconUse(p.profile, 0, -2, 34)) : pawn(colourOf(p.seat), p === me);
     const placed = place(piece, x, y, p.area === focus ? fs * 2.8 : fs * 2.2, nameOf(p.seat));
     // The walk that just ended this turn: the piece goes from the old area to the new one, once.
-    if (hold && hold.seat === p.seat && hold.from && hold.to === p.area && !hold.animated && geo.has(hold.from)) {
-      hold.animated = true;
+    if (hold && hold.seat === p.seat && hold.from && hold.to === p.area && geo.has(hold.from)
+      && (!hold.walkAt || performance.now() - hold.walkAt < WALK_MS)) {
+      hold.walkAt ||= performance.now(); // a redraw goes on with the walk where it was
       const [fx0, fy0] = geo.get(hold.from)!.centre;
       const walker = svg('g', {}, placed);
       placed.setAttribute('transform', placed.getAttribute('transform')!.replace(/translate\([^)]*\)/, 'translate(0 0)'));
-      walker.append(svg('animateTransform', { attributeName: 'transform', type: 'translate', from: `${fx0 * k} ${fy0}`, to: `${x} ${y}`, dur: `${WALK_MS}ms`, fill: 'freeze', calcMode: 'spline', keySplines: '0.4 0 0.2 1', keyTimes: '0;1' }));
+      walker.append(svg('animateTransform', { attributeName: 'transform', type: 'translate', from: `${fx0 * k} ${fy0}`, to: `${x} ${y}`, dur: `${WALK_MS}ms`, begin: `${Math.round(hold.walkAt - performance.now())}ms`, fill: 'freeze', calcMode: 'spline', keySplines: '0.4 0 0.2 1', keyTimes: '0;1' }));
       walker.setAttribute('transform', `translate(${fx0 * k} ${fy0})`);
       d.labels.append(walker);
       continue;
@@ -2970,7 +3016,13 @@ function renderPopup(s: GameState, p: { kind: PopupKind; area: string }, myTurn:
   const box = el('div', { className: 'popup card' });
   const buyButton = (kind: BusinessKind) => {
     const buy = actions.find((a) => a.type === 'buy' && a.business === kind);
-    return buy ? button(`${BUSINESS_ICON[kind]} Buy for ${plural(BUSINESS_PRICE[kind], 'point')}`, () => act(buy)) : '';
+    if (buy) return button(`${BUSINESS_ICON[kind]} Buy for ${plural(BUSINESS_PRICE[kind], 'Travel Point')}`, () => act(buy));
+    // Owner (2026-12-30): for sale, but too few points: a dimmed button says so.
+    const poor = myTurn && me.area === p.area && businessAt(s, p.area, kind)?.owner === null && !ownsNoBusiness(me.profile) && me.points < BUSINESS_PRICE[kind];
+    if (!poor) return '';
+    const no = button(`Not enough Travel Points (you need ${BUSINESS_PRICE[kind]})`, () => {});
+    no.disabled = true;
+    return no;
   };
   const businessLine = (kind: BusinessKind) => {
     const b = businessAt(s, p.area, kind);
