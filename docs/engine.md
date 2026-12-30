@@ -1354,3 +1354,11 @@ Screens and texts only: no rule, points, lab or save change (saves stay version 
   have no police and no strike any more.
 - **The +1 at the end** goes to the most Business Points (`mostBusinessPointsBonus`), no longer to the most businesses; a tie gives nothing.
   Equal final scores are still broken by the number of businesses first.
+
+## The last five turns and "What I learned" (owner-approved 2026-12-30)
+
+Screens only: no rule, points or save change (saves stay version 22).
+- **Last five turns:** each person's popup shows the ranking, the gap to the leader and one tip within walking reach (`lastTip`); a gold
+  counter replaces the round ("5 turns left" to "Last turn!"); the music plays 12% faster (`setMusicSpeed`).
+- **What I learned:** a button under "Passport" at the end of the game. It opens 3 facts from the person's own questions, wrong answers
+  first, then facts of areas visited. The answers are kept on the device (`kaj-learned`) and cleared when a new game starts.

@@ -27,7 +27,7 @@ import { airport, busStop, carRental, citizenFlag, forSale, monument, pawn, plac
 import { iconEl, iconUse, installIcons, PROFILE_COLOUR } from './icons.ts';
 import { hitchScene, tripScene, wonderScene } from './scenes.ts';
 import { guideSeen, runGuide } from './tutorial.ts';
-import { play, setMusic, soundOn, startTimer, stopTimer, toggleSound, type SoundName } from './sound.ts';
+import { play, setMusic, setMusicSpeed, soundOn, startTimer, stopTimer, toggleSound, type SoundName } from './sound.ts';
 
 // Players are named by their profile, with its icon and colour (owner's change, after task 14g);
 // before the profiles are chosen they are "Player 1", "Player 2"…
@@ -291,7 +291,7 @@ function renderStart(): void {
       // Audit 2.13: an answer popup that was open when the app closed comes back.
       answered = readAnswered(state);
       // Step 2.12 J6: Halfway and the last five turns are not shown again when their round has passed.
-      for (const m of milestones(state.totalRounds)) if (state.round > m.round) seenCards.add(m.key);
+      for (const m of milestones(state.totalRounds)) if (state.round > m.round) for (const k of [m.key, ...state.players.map((p) => `${m.key}-${p.seat}`)]) seenCards.add(k);
       render();
     })
     : null;
@@ -394,6 +394,7 @@ function renderSetup(): void {
       resetScreen();
       clearClock();
       writeAnswered(null, null);
+      try { localStorage.removeItem(LEARNED_KEY); } catch { /* not kept */ }
       useMap(mapFor(turns));
       state = createGame({ seats, seed }, gameMap);
       render();
@@ -637,7 +638,13 @@ function act(action: Action): void {
   if (mover.kind === 'human') {
     moveSound(action, state.payments.some((p) => p.from === mover.seat && (p.reason === 'buy' || p.reason === 'sale')));
     answered = answerResult(before, state, action);
-    if (answered) writeAnswered(state, answered);
+    if (answered) {
+      writeAnswered(state, answered);
+      const asked = quiz ? { to: quiz.to, text: factFor(quiz.to, quiz.question.text) }
+        : before.visa ? { to: before.visa.to, text: factFor(before.visa.to, before.visa.questions[before.visa.answers.length].text) } : null;
+      const c = before.challenge;
+      noteLearned({ seat: mover.seat, ok: answered.ok, text: asked ? asked.text : c ? challengeFact(c) : '', country: asked ? factCountry(asked.to, asked.text) : c ? c.flag ?? c.options[c.correct] : '' });
+    }
     if (action.type === 'hitchhike' && state.hitchhiked) hitched = { stopped: state.hitchhiked.stopped, to: action.to };
   } else if (action.type === 'walk') {
     play('walk');
@@ -926,13 +933,14 @@ function finishPopup(s: GameState): HTMLElement {
         const passport = p.kind === 'human'
           ? [button('🛂 Passport', () => openOverlay(passportBook(passportData(s, p, date), closeOverlay)))]
           : [];
-        if (passport[0]) passport[0].className = 'ppb';
+        if (p.kind === 'human') passport.push(button('🧠 What I learned', () => openOverlay(learnedBox(p))));
+        for (const b of passport) b.className = 'ppb';
         return el('li', { className: place === 1 ? 'first' : '' },
           el('div', {},
             el('span', { className: 'medal', textContent: ['🥇', '🥈', '🥉'][place - 1] ?? `${place}.` }),
             ' ', dot(seat), ` ${nameOf(seat)}${p.kind === 'robot' ? ' 🤖' : ''}: `, el('b', { textContent: plural(finalScore(s, p), 'point') }),
             el('small', { textContent: scoreDetail(s, seat).replace('; ', ' · ') })),
-          ...passport);
+          el('div', { className: 'ppbs' }, ...passport));
       })),
       el('div', { className: 'row' }, again, records)));
 }
@@ -1045,6 +1053,71 @@ const milestones = (total: number) => [
   { key: 'milestone-half', round: total / 2 + 1, title: '🧭 Halfway there!', text: `Half of your journey is already behind you: ${total / 2} more turns to go. Think about where you still want to go!` },
   { key: 'milestone-last', round: total - 4, title: '⏳ The last five turns!', text: 'These are the last five turns of the journey. Make them count: new areas, wonders and the continents you still need!' },
 ];
+
+// The last five turns (owner, 2026-12-30): the ranking now, and one true tip for this player.
+function lastFiveBox(s: GameState, me: Player): HTMLElement[] {
+  const order = [...s.players].sort((a, b) => placeOf(s, a) - placeOf(s, b));
+  const mine = finalScore(s, me);
+  const best = Math.max(...s.players.filter((p) => p !== me).map((p) => finalScore(s, p)));
+  const gap = mine > best ? `You lead by ${plural(mine - best, 'point')}!` : mine === best ? 'You share the lead!' : `You are ${plural(best - mine, 'point')} behind the leader.`;
+  return [el('ol', { className: 'last-five' }, ...order.map((p) => el('li', { className: p === me ? 'me' : '' },
+    `${['🥇', '🥈', '🥉'][placeOf(s, p) - 1] ?? `${placeOf(s, p)}.`} `, dot(p.seat), ` ${nameOf(p.seat)}${p.kind === 'robot' ? ' 🤖' : ''} `, el('b', { textContent: String(finalScore(s, p)) })))),
+  el('p', {}, el('b', { textContent: gap })),
+  el('p', { textContent: `💡 ${lastTip(me, s.totalRounds - s.round + 1)}` })];
+}
+// The nearest big reward still open: a big country with one part left, a continent with one or two areas left, a wonder next door.
+function lastTip(me: Player, turns: number): string {
+  const left = (all: Area[]) => all.filter((a) => !me.visitedAreas.includes(a.id));
+  // Only places this player can still walk to in the turns left.
+  const near = new Map<string, number>(me.area ? [[me.area, 0]] : []);
+  for (const [id, steps] of near) for (const n of areaById.get(id)!.neighbours) if (!near.has(n)) near.set(n, steps + 1);
+  const inReach = (all: Area[]) => all.reduce((sum, a) => sum + (near.get(a.id) ?? 99), 0) <= turns;
+  for (const country of new Set(gameMap.areas.flatMap((a) => (a.bigCountry ? [a.bigCountry] : [])))) {
+    const all = gameMap.areas.filter((a) => a.bigCountry === country);
+    const todo = left(all);
+    if (todo.length === 1 && inReach(todo) && !me.bigCountries.includes(country)) return `Visit ${todo[0].name} to finish ${country === 'United States' ? 'the USA' : country}: +${bigCountryReward(me.profile, all.length)}!`;
+  }
+  for (const c of new Set(gameMap.areas.map((a) => a.continent))) {
+    const todo = left(gameMap.areas.filter((a) => a.continent === c));
+    if (todo.length > 0 && todo.length <= 2 && inReach(todo) && !me.fullContinents.includes(c)) return `Only ${todo.map((a) => a.name).join(' and ')} left in ${c}: +${continentReward(gameMap, c)} for all of it!`;
+  }
+  const wonder = left(gameMap.areas).filter((a) => a.wonder && inReach([a])).sort((a, b) => near.get(a.id)! - near.get(b.id)!)[0];
+  if (wonder) return `${capital(WONDER_NAME[wonder.id] ?? 'A new wonder')} is ${plural(near.get(wonder.id)!, 'step')} away!`;
+  const fresh = left(gameMap.areas).filter((a) => inReach([a])).sort((a, b) => near.get(a.id)! - near.get(b.id)!)[0];
+  if (fresh) return `The nearest new area is ${fresh.name}, ${plural(near.get(fresh.id)!, 'step')} away. A plane or ship can be faster!`;
+  return 'Choose new areas: an old area gives 0 points.';
+}
+
+// What each person learned (owner, 2026-12-30): the facts behind their own questions, kept on the device for this game.
+const LEARNED_KEY = 'kaj-learned';
+interface Learned { seat: number; ok: boolean; text: string; country: string }
+const readLearned = (): Learned[] => { try { return JSON.parse(localStorage.getItem(LEARNED_KEY) ?? '[]') as Learned[]; } catch { return []; } };
+function noteLearned(entry: Learned): void {
+  if (!entry.text) return;
+  try { localStorage.setItem(LEARNED_KEY, JSON.stringify([...readLearned().filter((x) => x.seat !== entry.seat || x.text !== entry.text), entry])); } catch { /* not kept */ }
+}
+// The country a fact is about, for its flag: the one it names, or the area's only one ('' if neither).
+function factCountry(area: string, text: string): string {
+  const all = areaById.get(area)!.countries ?? [];
+  return all.find((c) => text.includes(c)) ?? (all.length === 1 ? all[0] : '');
+}
+// Three facts: first the wrong answers, then the right ones (the newest first), then facts of countries visited.
+function learnedFacts(p: Player): Learned[] {
+  const own = readLearned().filter((x) => x.seat === p.seat).reverse();
+  const extra = p.visitedAreas.flatMap((a) => { const f = gameMap.facts?.[a]?.[0]; return f ? [{ seat: p.seat, ok: true, text: f.text, country: factCountry(a, f.text) }] : []; });
+  return [...own.filter((x) => !x.ok), ...own.filter((x) => x.ok), ...extra].filter((x, i, all) => all.findIndex((y) => y.text === x.text) === i).slice(0, 3);
+}
+function learnedBox(p: Player): HTMLElement {
+  const shut = button('✕ Close', closeOverlay);
+  shut.className = 'pp-x';
+  return el('div', { className: 'modal-back pp-back' }, el('div', { className: 'modal card gold learned' },
+    el('h2', { className: 'big-title', textContent: '🧠 What I learned' }),
+    el('p', { className: 'small', textContent: `${nameOf(p.seat)}'s journey: ${plural(p.visitedAreas.length, 'area')}` }),
+    ...learnedFacts(p).map((x) => {
+      const code = countryFlag(x.country);
+      return el('div', { className: 'learned-fact' }, code && FLAGS[code] ? el('img', { src: FLAGS[code], alt: '' }) : el('span', { className: 'learned-icon', textContent: '💡' }), el('span', { textContent: x.text }));
+    })), shut);
+}
 
 // "Who was paid", after a move.
 function paymentNote(p: Payment): string {
@@ -1165,10 +1238,13 @@ function render(): void {
   } else {
     const header = el('header', {},
       title('strong'),
-      el('span', { className: 'round', textContent: s.phase === 'play' || s.phase === 'finished' ? `Round ${s.round} / ${s.totalRounds}` : 'Getting ready' }),
+      s.phase === 'play' && s.round > s.totalRounds - 5
+        ? el('span', { className: 'round last', textContent: s.round === s.totalRounds ? '🏁 Last turn!' : `⏳ ${s.totalRounds - s.round + 1} turns left` })
+        : el('span', { className: 'round', textContent: s.phase === 'play' || s.phase === 'finished' ? `Round ${s.round} / ${s.totalRounds}` : 'Getting ready' }),
       renderChips(s),
       soundButton(),
       button('New game', renderSetup));
+    setMusicSpeed(s.phase === 'play' && s.round > s.totalRounds - 5 ? 1.12 : 1);
     const side = el('div', { className: 'side' });
     if (s.phase !== 'chooseStart') side.append(renderWorld(s));
     if (s.phase === 'play') { side.classList.add('fixed'); side.append(actionRow(s, actions, isRobot)); }
@@ -2253,12 +2329,13 @@ function renderModal(s: GameState, actions: Action[], isRobot: boolean): Modal |
   }
   // Halfway and the last five turns, on a person's turn.
   if (s.phase === 'play' && !isRobot && me.kind === 'human') {
-    const due = milestones(s.totalRounds).filter((m) => s.round >= m.round && !seenCards.has(m.key));
+    // The last five turns: one popup for each person, with their own place and tip.
+    const due = milestones(s.totalRounds).map((m) => (m.key === 'milestone-last' ? { ...m, key: `${m.key}-${me.seat}` } : m)).filter((m) => s.round >= m.round && !seenCards.has(m.key));
     if (due.length > 0) {
       const m = due[due.length - 1];
       return { turn: false, node: wrap(el('div', { className: 'milestone' },
         el('h2', { className: 'big-title', textContent: m.title }),
-        el('p', { textContent: m.text }),
+        ...(m.key.startsWith('milestone-last') ? lastFiveBox(s, me) : [el('p', { textContent: m.text })]),
         el('p', { className: 'small', textContent: `Round ${s.round} of ${s.totalRounds}.` }),
         ok(() => { for (const x of due) seenCards.add(x.key); render(); }, "Let's go!")), 'gold'), sound: 'milestone', soundKey: m.key };
     }

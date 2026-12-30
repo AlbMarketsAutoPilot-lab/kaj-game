@@ -647,3 +647,15 @@ button.turn-chip:hover:not(:disabled) { filter: brightness(1.2); }
   .nb-title { font-size: 1.05rem; }
   .nb-notes { font-size: 0.9rem; }
 }
+
+/* Owner (2026-12-30): the last five turns and "What I learned". */
+.round.last { color: #0c2a26; background: var(--gold-bright, #f3d27a); border-radius: 999px; padding: 1px 9px; font-weight: 800; justify-self: start; }
+.last-five { list-style: none; padding: 0; margin: 4px auto; display: inline-block; text-align: left; }
+.last-five li { padding: 2px 12px 2px 8px; margin: 3px 0; border-radius: 999px; background: rgba(255, 255, 255, 0.06); }
+.last-five li.me { background: rgba(243, 210, 122, 0.18); outline: 1px solid rgba(243, 210, 122, 0.55); }
+.fin2 .ppbs { display: flex; flex-direction: column; gap: 3px; }
+.fin2 .ppbs .ppb { padding: 5px 9px; font-size: 0.82rem; }
+.learned { width: min(560px, 100%); text-align: center; }
+.learned-fact { display: flex; align-items: center; gap: 12px; text-align: left; margin: 6px 0; padding: 8px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.06); }
+.learned-fact img { width: 44px; border-radius: 4px; flex: none; }
+.learned-icon { width: 44px; flex: none; text-align: center; font-size: 1.6rem; }

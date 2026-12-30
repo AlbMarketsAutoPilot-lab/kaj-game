@@ -14,6 +14,12 @@ let off = (() => { try { return localStorage.getItem(OFF_KEY) === '1'; } catch {
 let music: HTMLAudioElement | null = null;
 let musicLevel: keyof typeof MUSIC_VOLUME = 'menu';
 let timer: HTMLAudioElement | null = null;
+// The last five turns play the same music a little faster (owner, 2026-12-30).
+let musicSpeed = 1;
+export function setMusicSpeed(speed: number): void {
+  musicSpeed = speed;
+  if (music) music.playbackRate = speed;
+}
 
 function audio(name: string): HTMLAudioElement | null {
   return FILES[name] ? new Audio(FILES[name]) : null;
@@ -25,6 +31,7 @@ function startMusic(): void {
   music ??= audio('music');
   if (!music) return;
   music.loop = true;
+  music.playbackRate = musicSpeed;
   music.volume = MUSIC_VOLUME[musicLevel];
   if (music.paused) music.play().catch(() => { /* waits for the next tap */ });
 }
