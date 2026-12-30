@@ -28,6 +28,7 @@ import { iconEl, iconUse, installIcons, PROFILE_COLOUR } from './icons.ts';
 import { hitchScene, tripScene, wonderScene } from './scenes.ts';
 import { albumSeen, collectCards, gameCards, loadAlbum, postcardOf, startCards } from './postcards.ts';
 import { guideSeen, runGuide } from './tutorial.ts';
+import { fastestWay } from './ways.ts';
 import { play, setMusic, setMusicSpeed, soundOn, startTimer, stopTimer, toggleSound, type SoundName } from './sound.ts';
 
 // Players are named by their profile, with its icon and colour (owner's change, after task 14g);
@@ -198,6 +199,9 @@ const NOTE_MS = 5000;
 let confirmWalk: string | null = null;
 // The world map shown full screen (owner, M5).
 let worldFull = false;
+// The part of the world map in view (null: all of it), and the country popup a tap on it opens (owner-approved, 2026-12-30).
+let worldView: { box: Box } | null = null;
+let atlas: { area: string; more: boolean } | null = null;
 // The continent chip tapped in "It's your turn": up to 5 of its areas not visited yet (owner, step 2.13).
 let peekContinent: string | null = null; // a continent's name, or 'wonders'
 let shownPlayer: number | null = null;
@@ -574,6 +578,8 @@ function resetScreen(): void {
   mapNote = null;
   confirmWalk = null;
   worldFull = false;
+  worldView = null;
+  atlas = null;
   peekContinent = null;
   popup = null;
   camera = null;
@@ -1358,6 +1364,7 @@ function render(): void {
       el('div', { className: 'board' },
         el('div', { className: 'left' }, s.phase === 'chooseStart' ? renderStartMap(s, isRobot) : renderAreaView(s, isRobot)),
         side)),
+      atlas && s.phase !== 'chooseStart' ? atlasPopup(s, atlas.area, atlas.more) : '',
       modal ? modal.node : '');
   }
 
@@ -2715,26 +2722,41 @@ function visitedDots(d: Drawn, s: GameState, id: string, x: number, y: number, r
 
 // Pinch to zoom and drag to move (owner's request, task 14 B1); a mouse wheel zooms too.
 // The view is kept in `camera` until the player's area changes.
-function attachZoom(root: SVGSVGElement, k: number, onZoom?: (unit: number) => void): void {
+// `world`: the world map, which zooms at the pointer, stays inside the whole map and is drawn again after a zoom.
+function attachZoom(root: SVGSVGElement, k: number, cam: { box: Box }, onZoom?: (unit: number) => void, world?: { full: Box; redraw: () => void }): void {
   const pts = new Map<number, { x: number; y: number }>();
   let moved = false;
   let start: { box: Box; dist: number; mid: { x: number; y: number }; x: number; y: number } | null = null;
   const unit = () => {
     const r = root.getBoundingClientRect();
-    return Math.max((camera!.box.w * k) / r.width, camera!.box.h / r.height);
+    return Math.max((cam.box.w * k) / r.width, cam.box.h / r.height);
+  };
+  const wheelDone = () => { clearTimeout(worldTimer); worldTimer = window.setTimeout(() => { if (root.isConnected) world!.redraw(); }, 200); };
+  // The box `b` made `f` times as big, keeping the point under (x, y) where it is.
+  const zoomAt = (b: Box, f: number, x: number, y: number): Box => {
+    const r = root.getBoundingClientRect();
+    const u = Math.max((b.w * k) / r.width, b.h / r.height);
+    const cx = b.x + b.w / 2 + ((x - r.x - r.width / 2) * u * (1 - f)) / k;
+    const cy = b.y + b.h / 2 + (y - r.y - r.height / 2) * u * (1 - f);
+    return { x: cx - (b.w * f) / 2, y: cy - (b.h * f) / 2, w: b.w * f, h: b.h * f };
   };
   const apply = (b: Box) => {
+    if (world) {
+      cam.box = insideWorld(b, world.full);
+      root.setAttribute('viewBox', `${cam.box.x * k} ${cam.box.y} ${cam.box.w * k} ${cam.box.h}`);
+      return;
+    }
     const w = Math.min(Math.max(b.w, 1.5), 200);
     const h = (b.h * w) / b.w;
-    camera!.box = { x: b.x + (b.w - w) / 2, y: b.y + (b.h - h) / 2, w, h };
-    root.setAttribute('viewBox', `${camera!.box.x * k} ${camera!.box.y} ${camera!.box.w * k} ${camera!.box.h}`);
+    cam.box = { x: b.x + (b.w - w) / 2, y: b.y + (b.h - h) / 2, w, h };
+    root.setAttribute('viewBox', `${cam.box.x * k} ${cam.box.y} ${cam.box.w * k} ${cam.box.h}`);
     onZoom?.(unit());
   };
   const begin = () => {
     const p = [...pts.values()];
     const mid = p.length > 1 ? { x: (p[0].x + p[1].x) / 2, y: (p[0].y + p[1].y) / 2 } : p[0];
     const dist = p.length > 1 ? Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y) : 0;
-    start = { box: { ...camera!.box }, dist, mid, x: mid.x, y: mid.y };
+    start = { box: { ...cam.box }, dist, mid, x: mid.x, y: mid.y };
   };
   root.addEventListener('pointerdown', (e) => {
     pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -2750,7 +2772,7 @@ function attachZoom(root: SVGSVGElement, k: number, onZoom?: (unit: number) => v
       const dist = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
       const f = start.dist / Math.max(dist, 1);
       const b = start.box;
-      apply({ x: b.x + (b.w - b.w * f) / 2, y: b.y + (b.h - b.h * f) / 2, w: b.w * f, h: b.h * f });
+      apply(world ? zoomAt(b, f, start.mid.x, start.mid.y) : { x: b.x + (b.w - b.w * f) / 2, y: b.y + (b.h - b.h * f) / 2, w: b.w * f, h: b.h * f });
       moved = true;
     } else {
       const dx = p[0].x - start.x;
@@ -2763,6 +2785,7 @@ function attachZoom(root: SVGSVGElement, k: number, onZoom?: (unit: number) => v
   const end = (e: PointerEvent) => {
     pts.delete(e.pointerId);
     if (pts.size > 0) begin();
+    else if (world && moved && start) wheelDone();
   };
   root.addEventListener('pointerup', end);
   root.addEventListener('pointercancel', end);
@@ -2773,8 +2796,9 @@ function attachZoom(root: SVGSVGElement, k: number, onZoom?: (unit: number) => v
   root.addEventListener('wheel', (e) => {
     e.preventDefault();
     const f = e.deltaY > 0 ? 1.15 : 1 / 1.15;
-    const b = camera!.box;
-    apply({ x: b.x + (b.w - b.w * f) / 2, y: b.y + (b.h - b.h * f) / 2, w: b.w * f, h: b.h * f });
+    const b = cam.box;
+    apply(world ? zoomAt(b, f, e.clientX, e.clientY) : { x: b.x + (b.w - b.w * f) / 2, y: b.y + (b.h - b.h * f) / 2, w: b.w * f, h: b.h * f });
+    if (world) wheelDone();
   }, { passive: false });
 }
 
@@ -2952,7 +2976,7 @@ function renderAreaView(s: GameState, isRobot: boolean): HTMLElement {
     d.labels.append(placed);
   }
   for (const dotEl of [...d.labels.querySelectorAll('.visit')]) d.labels.append(dotEl); // dots on top
-  attachZoom(d.root, k, areaNames(d, [...d.paths.keys()].filter((id) => id !== focus)));
+  attachZoom(d.root, k, camera, areaNames(d, [...d.paths.keys()].filter((id) => id !== focus)));
   const note = mapNote && mapNote.until > Date.now() ? el('div', { className: 'map-note', textContent: mapNote.text }) : '';
   if (note) {
     note.style.animationDelay = `${mapNote!.until - NOTE_MS - Date.now()}ms`; // a redraw doesn't restart it
@@ -3128,14 +3152,16 @@ function carPopup(
 // Right half: the whole world. Players, trips, routes, booked and visited areas; tap for details.
 function renderWorld(s: GameState): HTMLElement {
   const me = currentPlayer(s);
-  const d = drawMap(pad(worldBox, 0.01), 1,
+  const full = pad(worldBox, 0.01);
+  const zoomed = worldView ? worldView.box.w / full.w : 1; // pieces and marks keep their size when the map is zoomed
+  const d = drawMap(full, 1,
     (id) => [
       id === me.area ? 'here' : '',
       bookedBy(s, id) ? 'booked' : '',
-      id === detailArea ? 'picked' : '',
+      id === detailArea || id === atlas?.area ? 'picked' : '',
     ].join(' '),
-    (id) => () => { detailArea = detailArea === id ? null : id; render(); },
-    'world', worldFull ? 5 : 10); // full screen: the map grows, pieces and marks keep their size
+    (id) => () => { atlas = { area: id, more: false }; render(); },
+    'world', (worldFull ? 5 : 10) * zoomed); // full screen: the map grows, pieces and marks keep their size
   for (const [id, path] of d.paths) {
     const b = bookedBy(s, id);
     if (b) path.style.stroke = colourOf(b.seat);
@@ -3174,10 +3200,107 @@ function renderWorld(s: GameState): HTMLElement {
     d.labels.append(piece(p.seat, cx + (p.seat - 1.5) * d.fs * 0.9, cy, d.fs * 1.6));
   }
   // Full screen and back (owner, M5: with 4 players the small map gets busy), like a video player.
-  const toggle = button(worldFull ? '✕' : '⛶', () => { worldFull = !worldFull; render(); });
+  const toggle = button(worldFull ? '✕' : '⛶', () => { worldFull = !worldFull; worldView = null; render(); });
   toggle.className = 'world-full-btn';
   toggle.title = worldFull ? 'Back to the small map' : 'World map full screen';
-  return el('div', { className: worldFull ? 'world full' : 'world' }, d.root, toggle);
+  d.labels.style.pointerEvents = 'none'; // a tap on a dot or a piece is a tap on its country
+  // Zoom (owner-approved, 2026-12-30): wheel, pinch and drag on both sizes; + and − in full screen only.
+  const cam = worldView ?? { box: full };
+  d.root.setAttribute('viewBox', `${cam.box.x} ${cam.box.y} ${cam.box.w} ${cam.box.h}`);
+  const redraw = () => {
+    worldView = cam.box.w < full.w * 0.999 ? cam : null;
+    if (state === s) box.replaceWith(renderWorld(s));
+  };
+  attachZoom(d.root, 1, cam, undefined, { full, redraw });
+  const step = (f: number) => {
+    // The first + goes to the player.
+    const at = worldView ? null : me.area ?? me.travel?.to;
+    const [cx, cy] = at ? centre(at) : [cam.box.x + cam.box.w / 2, cam.box.y + cam.box.h / 2];
+    cam.box = insideWorld({ x: cx - (cam.box.w * f) / 2, y: cy - (cam.box.h * f) / 2, w: cam.box.w * f, h: cam.box.h * f }, full);
+    redraw();
+  };
+  const plus = button('+', () => step(1 / 1.6));
+  const minus = button('−', () => step(1.6));
+  plus.title = 'Zoom in';
+  minus.title = 'Zoom out';
+  minus.disabled = !worldView;
+  // The small map, zoomed in: one tap shows the whole world again.
+  const whole = button('⌖', () => { worldView = null; render(); });
+  whole.className = 'world-full-btn whole';
+  whole.title = 'Show the whole world';
+  const box = el('div', { className: worldFull ? 'world full' : 'world' }, d.root, toggle,
+    worldFull ? el('div', { className: 'world-zoom' }, plus, minus) : worldView ? whole : '');
+  return box;
+}
+
+// The part `b` of the world map, never bigger than the map, never beyond its edges.
+let worldTimer = 0;
+function insideWorld(b: Box, full: Box): Box {
+  const w = Math.min(Math.max(b.w, full.w / 12), full.w);
+  const h = (full.h * w) / full.w;
+  const x = b.x + (b.w - w) / 2;
+  const y = b.y + (b.h - h) / 2;
+  return { x: Math.min(Math.max(x, full.x), full.x + full.w - w), y: Math.min(Math.max(y, full.y), full.y + full.h - h), w, h };
+}
+
+// The person who reads the world map: the one whose turn it is (or just ended), else the next person to play.
+function reader(s: GameState): Player | null {
+  const now = hold ? s.players[hold.seat] : currentPlayer(s);
+  const i = s.turnOrder.indexOf(now.seat);
+  return s.turnOrder.map((_, n) => s.players[s.turnOrder[(i + n) % s.turnOrder.length]]).find((p) => p.kind === 'human') ?? null;
+}
+
+// A tap on the world map (owner-approved, 2026-12-30): flags, capitals and how fast the player can get there.
+function atlasPopup(s: GameState, id: string, more: boolean): HTMLElement {
+  const a = areaById.get(id)!;
+  const close = () => { atlas = null; render(); };
+  const x = button('✕', close);
+  x.title = 'Close';
+  const countries = (a.countries ?? []).filter((c) => c !== 'Greenland');
+  const code = countries.length === 1 ? countryFlag(countries[0]) : undefined;
+  const capitalName = countries.length === 1 ? countryCapital(countries[0]) : undefined;
+  const same = countries[0] === a.name;
+  const one = countries.length === 1;
+  const card = el('div', { className: 'card modal atlas' },
+    el('div', { className: 'atlas-top' },
+      code && FLAGS[code] ? el('img', { src: FLAGS[code], alt: '' }) : '',
+      el('div', {}, el('h2', { textContent: a.name }),
+        one && (capitalName || !same) ? el('div', { textContent: `${same ? '' : `${countries[0]} · `}${capitalName ? `Capital: ${capitalName}` : ''}` }) : ''),
+      x),
+    one ? '' : el('div', { className: 'atlas-countries' }, ...countryRows(a)));
+  if (more) {
+    card.append(...areaLines(s, id).map((t) => el('p', { className: 'small', textContent: t })),
+      el('div', { className: 'row' }, button('← Back', () => { atlas = { area: id, more: false }; render(); })));
+  } else {
+    card.append(...waysTo(s, id), el('div', { className: 'row' }, button(`More about ${a.name}`, () => { atlas = { area: id, more: true }; render(); })));
+  }
+  const back = el('div', { className: `modal-back atlas-back${worldFull ? ' full' : ''}` }, card);
+  back.addEventListener('click', (e) => { if (e.target === back) close(); });
+  return back;
+}
+
+function waysTo(s: GameState, id: string): HTMLElement[] {
+  const me = reader(s);
+  const from = me?.area ?? me?.travel?.to;
+  if (!me?.profile || !from || s.phase !== 'play') return [];
+  const name = s.players.filter((p) => p.kind === 'human').length > 1 ? `${nameOf(me.seat)}: ` : '';
+  if (from === id) return [el('p', {}, el('strong', { textContent: `${name}${me.area ? 'you are here.' : 'you are on the way here.'}` }))];
+  const wait = me.area ? 0 : me.travel!.turnsLeft;
+  const walk = fastestWay(gameMap, me.profile, from, id, 'walk');
+  const quiz = fastestWay(gameMap, me.profile, from, id, 'quiz');
+  const paid = fastestWay(gameMap, me.profile, from, id, 'paid');
+  const row = (icon: string, text: string, turns: string) => [el('span', { textContent: icon }), el('span', { textContent: text }), el('b', { textContent: turns })];
+  const rows = row('🚶', 'Only walking', walk ? plural(walk.turns + wait, 'turn') : 'not possible');
+  let best = walk;
+  // Only the ways that are faster than the ones above.
+  if (quiz && (!best || quiz.turns < best.turns)) { best = quiz; rows.push(...row('❓', 'With free quiz tickets', plural(quiz.turns + wait, 'turn'))); }
+  if (paid && paid.points > 0 && (!best || paid.turns < best.turns)) { best = paid; rows.push(...row('🎫', `With paid tickets (${plural(paid.points, 'point')})`, plural(paid.turns + wait, 'turn'))); }
+  const way = best?.legs.map((l) => `${l.by === 'walk' ? '🚶' : VEHICLE[l.by]} ${areaById.get(l.to)!.name}`).join(' → ');
+  return [
+    el('p', {}, el('strong', { textContent: `${name}how fast can you get there from ${areaById.get(from)!.name}?`.replace(/^h/, 'H') })),
+    el('div', { className: 'atlas-ways' }, ...rows),
+    way ? el('p', { className: 'small', textContent: `Fastest way: ${way}. If nothing blocks your way.` }) : el('span'),
+  ];
 }
 
 // The areas a citizenship of this area covers: the area, or every part of its big country.
@@ -3216,15 +3339,14 @@ function notVisited(p: Player, c: string): { left: number; names: string[] } {
   return { left: left.length, names };
 }
 
-function renderAreaDetails(s: GameState, id: string): HTMLElement {
+function areaLines(s: GameState, id: string): string[] {
   const a = areaById.get(id)!;
   const me = currentPlayer(s);
   const routes = (kind: RouteKind) => routeEnds(id, kind).map((t) => areaById.get(t)!.name);
-  const countries = countryRows(a);
   const parts = a.bigCountry ? gameMap.areas.filter((x) => x.bigCountry === a.bigCountry) : [];
   const total = gameMap.areas.filter((x) => x.continent === a.continent).length;
   const todo = notVisited(me, a.continent);
-  const lines = [
+  return [
     `${a.continent} · 🌍 visit all ${total} areas of ${a.continent}: +${continentReward(gameMap, a.continent)}`,
     // Owner (step 2.13): only when 5 or fewer areas are left.
     me.profile && todo.left > 0 && todo.left <= 5 ? `Still to visit in ${a.continent}: ${todo.names.join(', ')}` : '',
@@ -3245,10 +3367,13 @@ function renderAreaDetails(s: GameState, id: string): HTMLElement {
     bookedBy(s, id) ? `⏳ Booked: ${nameOf(bookedBy(s, id)!.seat)} is on the way here` : '',
     `Visited by: ${s.players.filter((p) => p.visitedAreas.includes(id)).map((p) => nameOf(p.seat)).join(', ') || 'nobody yet'}`,
   ].filter((t) => t !== '');
+}
+function renderAreaDetails(s: GameState, id: string): HTMLElement {
+  const a = areaById.get(id)!;
   return el('div', { className: 'card details' },
     el('div', { className: 'row spread' }, el('h3', { textContent: a.name }), button('✕', () => { detailArea = null; render(); })),
-    ...countries,
-    ...lines.map((t) => el('p', { className: 'small', textContent: t })));
+    ...countryRows(a),
+    ...areaLines(s, id).map((t) => el('p', { className: 'small', textContent: t })));
 }
 
 // Choosing the home country: the 6 continents first, then a zoom into one (area names where

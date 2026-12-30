@@ -1393,3 +1393,15 @@ Screen and texts only (`src/web/main.ts`); no rules, points or saves change.
 - **Postcards of a big country's parts:** their own pictures (`assets/postcards/`), no map.
 - **A walk's view:** while a piece walks, the map holds both the start and the new area, then closes in on the new area. Before, about 49 of the
   164 walks of the 30-turn map began outside the view. A redraw during the walk goes on with it instead of jumping to the end.
+
+## World map: country popup and zoom (owner-approved 2026-12-30)
+
+Screen only; no rules, points or saves change.
+
+- **A tap on a country of the world map** (small or full screen) opens a popup: name, flags, capitals and how many turns the person needs from
+  where they are: only walking, with free quiz tickets, with paid tickets (with their price), and the fastest way. A row shows only if it is faster
+  than the one above. "More about …" shows the area's details. A tap on the left map still opens them in the right panel.
+- **The turns** (`src/web/ways.ts`, `tests/ways.test.ts`) are the best case: quizzes right, nobody in the way, no event cards; hitchhiking, visas and
+  tour fees are not counted. During a robot's turn they are for the next person to play; during a trip they count from its end.
+- **Zoom:** wheel, pinch and drag on both sizes (up to 12 times), + and − in full screen; the first + goes to the player. The small map shows ⌖
+  when zoomed, for the whole world. Changing size also resets it.
