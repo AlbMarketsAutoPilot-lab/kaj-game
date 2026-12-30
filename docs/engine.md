@@ -1352,3 +1352,5 @@ Screens and texts only: no rule, points, lab or save change (saves stay version 
 - **Business Points** is the name for what a player's businesses cost, in every popup, the guide and card k6.
 - **Guide:** 15 slides (bus and car with the hitchhike removed), a flag challenge, sheep instead of a protest. Cards c30 and c31
   have no police and no strike any more.
+- **The +1 at the end** goes to the most Business Points (`mostBusinessPointsBonus`), no longer to the most businesses; a tie gives nothing.
+  Equal final scores are still broken by the number of businesses first.

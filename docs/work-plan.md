@@ -1017,7 +1017,7 @@ news cards, the country list, the player chips. Details: `docs/engine.md`, "End 
 Next: wait for the Teacher Approved result.
 **For the next app version (owner, 2026-12-25):** continent buttons in the apps (in `main`), 4 event cards for all ages and the
 11 wonder stories, and Skip Turn, the action buttons, For Sale signs, Business Points and the shorter guide (2026-12-30) (all done;
-`docs/engine.md`, last two sections). Still to decide: hitchhiking in Mexico; whether the +1 goes to the most businesses or the most Business Points.
+`docs/engine.md`, last two sections). Still to decide: hitchhiking in Mexico; secret missions, a livelier last five turns and "What did you learn?" (proposed, not approved).
 **Windows:** 2.1.0.0 submitted to the Microsoft Store (2026-12-22). **Android:** 2.1.0 (code 6) published on
 Google Play by 2026-12-24. **Teacher Approved:** new review requested by the owner on 2026-12-24 with "Submit for
 review" on the Teacher Approved program page in Play Console; status "Awaiting review", Google's page says reviews

@@ -7,7 +7,7 @@ import {
   continentRewardFor,
   GO_HOME_POINTS,
   GO_HOME_TURNS,
-  MOST_BUSINESSES_BONUS,
+  MOST_BUSINESS_POINTS_BONUS,
   MOST_WONDERS_BONUS,
   MAX_ROBOTS,
   MAX_SEATS,
@@ -603,8 +603,12 @@ export function finalScore(state: GameState, p: Player): number {
 }
 
 function scoreWith(players: Player[], businesses: Business[], p: Player): number {
-  const value = businesses.filter((b) => b.owner === p.seat).reduce((sum, b) => sum + BUSINESS_PRICE[b.kind], 0);
-  return addPoints(p.points + value + mostBusinessesBonus(businesses, p.seat) + mostWondersBonus(players, businesses, p.seat), 0);
+  return addPoints(p.points + businessPoints(businesses, p.seat) + mostBusinessPointsBonus(businesses, p.seat) + mostWondersBonus(players, businesses, p.seat), 0);
+}
+
+// A player's Business Points: the price of each business they own.
+export function businessPoints(businesses: Business[], seat: number): number {
+  return businesses.reduce((sum, b) => sum + (b.owner === seat ? BUSINESS_PRICE[b.kind] : 0), 0);
 }
 
 // How many businesses a player owns.
@@ -623,11 +627,11 @@ function soleMost(counts: number[], mine: number, bonus: number): number {
   return most > 0 && mine === most && counts.filter((n) => n === most).length === 1 ? bonus : 0;
 }
 
-// Step 2.7 (owner): the player owning the most businesses gets +1 at the end (owner, 2026-12-22: not on a tie). It is
+// The player with the most Business Points gets +1 at the end (owner, 2026-12-30; before: the most businesses), not on a tie. It is
 // counted in the final score shown during the game too ("if the game ended now").
-export function mostBusinessesBonus(businesses: Business[], seat: number): number {
+export function mostBusinessPointsBonus(businesses: Business[], seat: number): number {
   const owners = [...new Set(businesses.flatMap((b) => (b.owner === null ? [] : [b.owner])))];
-  return soleMost(owners.map((o) => businessCount(businesses, o)), businessCount(businesses, seat), MOST_BUSINESSES_BONUS);
+  return soleMost(owners.map((o) => businessPoints(businesses, o)), businessPoints(businesses, seat), MOST_BUSINESS_POINTS_BONUS);
 }
 
 // Owner (2026-12-22): the player who visited the most wonders gets +1 at the end (not on a tie).

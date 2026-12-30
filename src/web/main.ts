@@ -2,9 +2,9 @@
 // landscape board (left: the current area drawn; right: the world map and the turn panel).
 // Robots play with simple rules, at the level chosen for each seat (task 13).
 
-import { BUSINESS_PRICE, cardEvery, CHALLENGE_POINTS, SETUP_LENGTHS, CONTINENT_BONUS, VISA_TEST_FACTS, VISA_TEST_PASS, POINTS_NOMAD_BONUS, POINTS_NOMAD_TRIP, POINTS_NEW_AREA, POINTS_NEW_CONTINENT, POINTS_WONDER, WELCOME_BONUS, GO_HOME_POINTS, GO_HOME_TURNS, MOST_BUSINESSES_BONUS, MOST_WONDERS_BONUS, QUIZ_TRIES, ROUTE_KINDS, bigCountryReward, ownsNoBusiness, KRISANN_BIG_COUNTRY_EXTRA, KRISANN_PLANE_PRICE, canRide, TICKET_BUSINESS, TICKET_PRICE, ticketPrice, TOUR_FEE, travelTurns, VISA_PRICE } from '../engine/constants.ts';
+import { BUSINESS_PRICE, cardEvery, CHALLENGE_POINTS, SETUP_LENGTHS, CONTINENT_BONUS, VISA_TEST_FACTS, VISA_TEST_PASS, POINTS_NOMAD_BONUS, POINTS_NOMAD_TRIP, POINTS_NEW_AREA, POINTS_NEW_CONTINENT, POINTS_WONDER, WELCOME_BONUS, GO_HOME_POINTS, GO_HOME_TURNS, MOST_BUSINESS_POINTS_BONUS, MOST_WONDERS_BONUS, QUIZ_TRIES, ROUTE_KINDS, bigCountryReward, ownsNoBusiness, KRISANN_BIG_COUNTRY_EXTRA, KRISANN_PLANE_PRICE, canRide, TICKET_BUSINESS, TICKET_PRICE, ticketPrice, TOUR_FEE, travelTurns, VISA_PRICE } from '../engine/constants.ts';
 import {
-  apply, blockedByMoney, continentReward, citizenAreas, citizenshipOf, needsVisaTest, visaOwner, bookedBy, businessAt, canPayAfterQuiz, destinations, businessValue, businessCount, mostBusinessesBonus, mostWondersBonus, wonderCount, createGame, currentPlayer, entryFees, feeTotal, finalScore, homeFor, landTurnsToCard, legalActions, nomadAlert, skipBlock } from '../engine/engine.ts';
+  apply, blockedByMoney, continentReward, citizenAreas, citizenshipOf, needsVisaTest, visaOwner, bookedBy, businessAt, canPayAfterQuiz, destinations, businessValue, businessCount, mostBusinessPointsBonus, mostWondersBonus, wonderCount, createGame, currentPlayer, entryFees, feeTotal, finalScore, homeFor, landTurnsToCard, legalActions, nomadAlert, skipBlock } from '../engine/engine.ts';
 import { robotAction } from '../engine/normal-robot.ts';
 import { loadGame, saveGame } from '../engine/save.ts';
 import type { Action, Area, BusinessKind, Reward, Challenge, ChallengeResult, ChallengeType, Continent, Deck, DrawnCard, GameState, NomadAlert, Payment, Player, Profile, RobotLevel, RouteKind, SeatKind } from '../engine/types.ts';
@@ -860,10 +860,10 @@ function incomeLine(s: GameState, p: Payment): { seat: number; text: string } | 
 function scoreDetail(s: GameState, seat: number): string {
   const p = s.players[seat];
   const owned = businessCount(s.businesses, seat);
-  const most = mostBusinessesBonus(s.businesses, seat);
+  const most = mostBusinessPointsBonus(s.businesses, seat);
   const wonders = mostWondersBonus(s.players, s.businesses, seat);
   return [`${p.points} travel`, `${businessValue(s, seat)} from businesses`,
-    ...(most ? [`${most} for the most businesses`] : []), ...(wonders ? [`${wonders} for the most wonders`] : [])].join(' + ')
+    ...(most ? [`${most} for the most Business Points`] : []), ...(wonders ? [`${wonders} for the most wonders`] : [])].join(' + ')
     + `; ${owned === 1 ? '1 business' : `${owned} businesses`}, ${plural(wonderCount(s.businesses, p), 'wonder')}`;
 }
 function rankKey(s: GameState, p: Player): number[] {
@@ -873,7 +873,7 @@ function placeOf(s: GameState, p: Player): number {
   const better = (a: number[], b: number[]) => { for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] > b[i]; return false; };
   return 1 + s.players.filter((o) => better(rankKey(s, o), rankKey(s, p))).length;
 }
-const BONUS_RULE = `Most businesses: +${MOST_BUSINESSES_BONUS}. Most wonders visited: +${MOST_WONDERS_BONUS}. If players tie for the most, nobody gets that bonus.`;
+const BONUS_RULE = `Most Business Points: +${MOST_BUSINESS_POINTS_BONUS}. Most wonders visited: +${MOST_WONDERS_BONUS}. If players tie for the most, nobody gets that bonus.`;
 const TIE_RULE = `${BONUS_RULE} Equal points? More businesses wins, then more continents, then more areas.`;
 
 // The end of the game: the winner popup (step 2.10 design, owner). Left: the trophy, the title, a cheer for
@@ -2211,7 +2211,7 @@ function renderModal(s: GameState, actions: Action[], isRobot: boolean): Modal |
     return info('business', '🏢 You can buy a business!', [
       'When other players use your business, they pay you.',
       `Your points turn into Business Points 🏢, like this: ${pointsWithBusiness(13, 5)}. They count at the end, but you can’t buy tickets with them unless you sell the business.`,
-      `Own more businesses than anyone else: +${MOST_BUSINESSES_BONUS} at the end. A tie gives no bonus.`,
+      `Most Business Points of all players: +${MOST_BUSINESS_POINTS_BONUS} at the end. A tie gives no bonus.`,
     ], () => { seenCards.add(bizKey); render(); });
   }
   const homeKey = `homeinfo-${s.round}-${me.seat}`;

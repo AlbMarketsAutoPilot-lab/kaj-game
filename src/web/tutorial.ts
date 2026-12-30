@@ -4,7 +4,7 @@
 // comes back with "📖 How to play". It is a practice board of its own: the saved game is never
 // touched.
 
-import { bigCountryPoints, BUSINESS_PRICE, CHALLENGE_POINTS, FREE_TRAVEL_TURNS, MOST_BUSINESSES_BONUS, MOST_WONDERS_BONUS, PAID_TRAVEL_TURNS, QUIZ_TRIES, VISA_TEST_FACTS, VISA_TEST_PASS, POINTS_BIG_COUNTRY_3_PARTS, POINTS_NEW_CONTINENT, POINTS_WONDER, VISA_PRICE } from '../engine/constants.ts';
+import { bigCountryPoints, BUSINESS_PRICE, CHALLENGE_POINTS, FREE_TRAVEL_TURNS, MOST_BUSINESS_POINTS_BONUS, MOST_WONDERS_BONUS, PAID_TRAVEL_TURNS, QUIZ_TRIES, VISA_TEST_FACTS, VISA_TEST_PASS, POINTS_BIG_COUNTRY_3_PARTS, POINTS_NEW_CONTINENT, POINTS_WONDER, VISA_PRICE } from '../engine/constants.ts';
 import { batch1 } from '../facts/batch1.ts';
 import type { AreaGeo } from './maps.ts';
 import { glowFor, innerBorders, pad, squeeze, svg, unionBox } from './maps.ts';
@@ -345,7 +345,7 @@ export function runGuide(kit: GuideKit, onDone: () => void, doneLabel = '▶ Sta
     { title: '🏢 Business Points', picture: () => el('div', { className: 'chips guide-chip' }, kit.businessChip()),
       lines: ['When you buy a business, your points turn into **Business Points** 🏢.',
         '**13 points + 5 Business Points = 18.** They all count at the end.',
-        `**Most businesses** of all players: **+${MOST_BUSINESSES_BONUS} at the end** (a tie gives nothing).`,
+        `**Most Business Points** of all players: **+${MOST_BUSINESS_POINTS_BONUS} at the end** (a tie gives nothing).`,
         'You can\'t buy tickets with Business Points, unless you **sell** the business to another player.',
         'Kris Ann never owns a business.'] },
     // Step 2.11 (owner): clearer texts, and a real visa test instead of raising a flag.
