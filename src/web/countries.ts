@@ -72,7 +72,7 @@ export const WONDER_STORY: Record<string, string> = {
   egypt: 'Tombs of the kings of Egypt, built about 4,500 years ago. The biggest, for King Khufu, was 147 meters high and stayed the tallest building in the world for about 3,800 years.',
   mexico: 'A great Maya city. Its step pyramid, about 1,000 years old, honors the snake god Kukulkan. Around the equinoxes, in March and September, evening shadows look like a snake sliding down the stairs.',
   'peru-bolivia': MACHU_PICCHU,
-  'new-zealand': 'A deep sea inlet, carved by glaciers over the last 2 million years. In Māori legend, Tū-te-raki-whānoa cut its cliffs with his adze, and it was his best work.',
+  'new-zealand': 'A deep inlet of the sea, carved by glaciers over the last 2 million years. In Māori legend, Tū-te-raki-whānoa cut its cliffs with his adze, and it was his best work.',
   greece: 'A marble temple for the goddess Athena, built from 447 to 432 BC. Inside stood a statue of her about 12 meters tall, covered in gold and ivory. The statue is lost today.',
   jordan: 'A city carved into pink cliffs by the Nabataeans, more than 2,000 years ago. Camel caravans brought incense and spices, and channels cut in the rock carried water to the desert city.',
   'cambodia-laos-vietnam': ANGKOR_WAT,

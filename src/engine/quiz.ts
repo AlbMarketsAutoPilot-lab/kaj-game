@@ -125,12 +125,14 @@ export function challengeStudyLine(c: Challenge): string {
   const wrong = c.options[1 - c.correct];
   const about = (prefix: string) => c.question.slice(prefix.length, -1);
   const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
+  // A money name is a common noun ("the euro"), unless it starts with a country's name ("the Canadian dollar", "the CFA franc").
+  const money = (x: string) => (!x.includes(' ') || x.startsWith('Convertible') ? x.charAt(0).toLowerCase() + x.slice(1) : x);
   switch (c.type) {
-    case 'capital': return `The capital of ${about('What is the capital of ')} is ${right}.`;
+    case 'capital': return `The capital of ${about('What is the capital of ')} is ${right}${right.endsWith('.') ? '' : '.'}`;
     case 'continent': return `${cap(about('Where is '))} is in ${right}.`;
-    case 'neighbour': return `${cap(about('Which country borders '))} borders ${right}.`;
+    case 'neighbour': return `${cap(about('Which country borders '))} borders ${withThe(right)}.`;
     case 'bigger': return `${cap(withThe(right))} is bigger than ${withThe(wrong)}.`;
-    case 'currency': return `The money of ${about('What money does ').replace(/ use$/, '')} is the ${right}.`;
+    case 'currency': return `The money of ${about('What money does ').replace(/ use$/, '')} is the ${money(right)}.`;
     default: throw new Error(`no study line for a ${c.type} challenge`);
   }
 }
