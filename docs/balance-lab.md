@@ -949,3 +949,101 @@ and Luxury 30–35% with planning robots). 100 turns, with 11 more route changes
 20** (2.12c: 18; old profiles 9 of 16, Kris Ann 3 of 4). Boredom 21–30% and 22–26%, lead changes 4.0–7.2 and 8.9–12.1, won
 by 3 or less 35–46% and 45–54%: about the same as 2.12c. The owner took every route change back, so the 2.12c numbers stand
 (the lab was not run again).
+
+## The last fairness test, Part 1 (2026-12-30): the game now against 3f45862 ("R13")
+
+Measure only; nothing in `src/` changed. Two copies outside the project: 3f45862 and the game of 951a33c. `lab2.ts` on 3f45862 gives **34 of 40**
+again for 30 and 50 turns; the 100-turn lines were played with a more detailed scratch tool (same seeds and seats, 0 differences from `lab2.ts`
+on the 8 lines of 30 and 50 turns) and give **18 of 20** again. Every line was played twice: games 1–3,200 and new games 3,201–6,400.
+
+**The lab robots are not the game's robots.** The lab's planner (`scripts/balance-lab/planner.ts`) counts a whole country for the bus only
+(`kind === 'bus'`), not for the car, so the lab robots take the car from Mexico on 0–20% of the offers, the real Normal and Hard robots on 66–80%
+(20–40 games per map). The normal lab robot (N2) otherwise makes the same move as the real Normal robot 97–99% of the time; the planning lab robot (P4) the
+same as the real Hard robot only 79–83% (all lab robots play with Normal's accuracy, Hard answers 90% right). Proof: with the car counted in a
+copy, N2 plays exactly as the real Normal robot (30 turns, 2 and 4 players, 1,600 games each, identical results). So every result above this
+section, and the card mixes K1-3 and F3-2 tuned on it, stand for robots that don't take the car.
+
+**Fair results** (targets: 40–60% with 2 players, 20–30% with 4):
+
+| Robots | Map | 3f45862, games 1–3,200 | now | 3f45862, new games | now | 3f45862, all 6,400 | now |
+|---|---|---|---|---|---|---|---|
+| lab (N2, P4) | 30 turns | 19 of 20 | 19 of 20 | 20 of 20 | 20 of 20 | 20 of 20 | 20 of 20 |
+| lab (N2, P4) | 50 turns | 15 of 20 | 13 of 20 | 13 of 20 | 13 of 20 | 13 of 20 | 13 of 20 |
+| lab (N2, P4) | 100 turns | 18 of 20 | 16 of 20 | 12 of 20 | 12 of 20 | 15 of 20 | 13 of 20 |
+| real (Easy, Normal, Hard) | 30 turns | 12 of 30 | 11 of 30 | 11 of 30 | 11 of 30 | 12 of 30 | 11 of 30 |
+| real (Easy, Normal, Hard) | 50 turns | 15 of 30 | 14 of 30 | 16 of 30 | 16 of 30 | 15 of 30 | 15 of 30 |
+| real (Easy, Normal, Hard) | 100 turns | 21 of 30 | 17 of 30 | 21 of 30 | 21 of 30 | 22 of 30 | 20 of 30 |
+
+A line with the lab robots on 100 turns moves between 12 and 18 of 20 from one set of games to the other, so 18 of 20 was partly luck.
+
+**Every profile, all 6,400 games per line: wins 3f45862 → now (average score now); ❌ outside the target now**
+
+| Line | Backpacker | Business | Luxury | Nomad | Kris Ann | Boredom | Lead changes | Won by ≤3 |
+|---|---|---|---|---|---|---|---|---|
+| 30 turns, 2 players, lab normal | 47% → 45% (59.1) | 59% → 59% (53.6) | 49% → 50% (53.5) | 55% → 57% (56.9) | 47% → 47% (55.8) | 29% → 29% | 4.0 → 4.4 | 41% → 41% |
+| 30 turns, 2 players, lab planning | 50% → 52% (61.9) | 46% → 45% (57.7) | 53% → 54% (59.6) | 44% → 45% (59.8) | 52% → 51% (60.3) | 32% → 32% | 4.5 → 5.0 | 37% → 37% |
+| 30 turns, 2 players, Easy | 73% → 73% ❌ (52.6) | 74% → 75% ❌ (47.8) | 74% → 74% ❌ (46.0) | 73% → 74% ❌ (50.5) | 27% → 26% ❌ (44.6) | 32% → 32% | 3.2 → 3.4 | 32% → 32% |
+| 30 turns, 2 players, Normal | 46% → 45% (56.8) | 75% → 76% ❌ (58.3) | 73% → 75% ❌ (55.3) | 84% → 84% ❌ (60.2) | 30% → 30% ❌ (54.4) | 27% → 27% | 4.1 → 4.3 | 35% → 35% |
+| 30 turns, 2 players, Hard | 29% → 28% ❌ (61.3) | 67% → 70% ❌ (68.1) | 22% → 23% ❌ (58.3) | 67% → 70% ❌ (69.9) | 54% → 53% (65.4) | 35% → 35% | 4.8 → 5.1 | 35% → 35% |
+| 30 turns, 4 players, lab normal | 29% → 28% (52.0) | 22% → 23% (50.1) | 25% → 26% (51.4) | 27% → 26% (52.0) | 22% → 22% (51.5) | 27% → 27% | 4.9 → 5.0 | 48% → 47% |
+| 30 turns, 4 players, lab planning | 22% → 21% (54.2) | 25% → 26% (55.0) | 25% → 25% (55.1) | 26% → 25% (56.0) | 27% → 27% (56.7) | 27% → 27% | 5.4 → 5.6 | 46% → 46% |
+| 30 turns, 4 players, Easy | 27% → 26% (44.1) | 20% → 20% ❌ (42.2) | 29% → 30% (44.6) | 28% → 27% (45.0) | 23% → 22% (43.8) | 33% → 33% | 4.4 → 4.3 | 46% → 45% |
+| 30 turns, 4 players, Normal | 19% → 18% ❌ (51.3) | 25% → 25% (51.9) | 28% → 29% (53.6) | 39% → 39% ❌ (55.6) | 17% → 17% ❌ (52.4) | 27% → 27% | 4.9 → 5.0 | 45% → 45% |
+| 30 turns, 4 players, Hard | 16% → 15% ❌ (56.0) | 24% → 24% (56.7) | 25% → 26% (58.4) | 22% → 22% (57.1) | 35% → 35% ❌ (60.2) | 31% → 31% | 6.1 → 6.1 | 49% → 49% |
+| 50 turns, 2 players, lab normal | 49% → 50% (77.8) | 41% → 42% (75.4) | 43% → 44% (76.3) | 61% → 63% ❌ (82.2) | 52% → 50% (78.8) | 23% → 23% | 5.0 → 5.2 | 41% → 41% |
+| 50 turns, 2 players, lab planning | 51% → 52% (86.6) | 64% → 64% ❌ (85.0) | 61% → 64% ❌ (85.5) | 41% → 43% (85.0) | 46% → 44% (85.4) | 26% → 26% | 5.4 → 5.8 | 37% → 37% |
+| 50 turns, 2 players, Easy | 75% → 75% ❌ (76.9) | 65% → 66% ❌ (73.4) | 65% → 66% ❌ (71.9) | 71% → 72% ❌ (76.5) | 31% → 30% ❌ (70.7) | 25% → 25% | 5.0 → 5.2 | 32% → 32% |
+| 50 turns, 2 players, Normal | 56% → 57% (77.7) | 36% → 36% ❌ (76.9) | 57% → 59% (78.2) | 61% → 63% ❌ (83.4) | 47% → 46% (78.7) | 22% → 22% | 6.0 → 6.1 | 42% → 41% |
+| 50 turns, 2 players, Hard | 69% → 71% ❌ (88.0) | 59% → 58% (93.0) | 26% → 27% ❌ (85.8) | 49% → 50% (94.2) | 49% → 48% (91.0) | 25% → 25% | 7.1 → 7.3 | 43% → 42% |
+| 50 turns, 4 players, lab normal | 34% → 34% ❌ (75.2) | 19% → 19% ❌ (71.7) | 26% → 27% (73.6) | 23% → 22% (73.4) | 24% → 24% (74.6) | 22% → 22% | 6.6 → 6.7 | 45% → 44% |
+| 50 turns, 4 players, lab planning | 18% → 18% ❌ (76.6) | 31% → 31% ❌ (79.7) | 23% → 24% (78.4) | 28% → 28% (80.0) | 25% → 24% (79.9) | 24% → 24% | 7.3 → 7.3 | 46% → 46% |
+| 50 turns, 4 players, Easy | 31% → 31% ❌ (68.4) | 25% → 25% (66.9) | 22% → 22% (66.7) | 29% → 29% (69.0) | 20% → 19% ❌ (67.2) | 26% → 26% | 5.9 → 6.1 | 44% → 44% |
+| 50 turns, 4 players, Normal | 25% → 24% (75.2) | 27% → 26% (75.1) | 22% → 22% (74.7) | 33% → 34% ❌ (77.3) | 20% → 20% ❌ (75.7) | 22% → 22% | 6.8 → 6.9 | 44% → 44% |
+| 50 turns, 4 players, Hard | 14% → 14% ❌ (80.0) | 28% → 29% (83.9) | 28% → 28% (83.9) | 22% → 22% (82.5) | 31% → 31% ❌ (85.9) | 24% → 25% | 8.3 → 8.4 | 44% → 44% |
+| 100 turns, 2 players, lab normal | 51% → 50% (129.3) | 41% → 40% ❌ (119.5) | 52% → 51% (121.3) | 42% → 41% (124.0) | 54% → 54% (125.8) | 26% → 26% | 8.7 → 9.0 | 45% → 43% |
+| 100 turns, 2 players, lab planning | 50% → 52% (133.0) | 62% → 60% ❌ (132.3) | 45% → 47% (134.9) | 56% → 60% (133.4) | 47% → 45% (133.7) | 24% → 24% | 10.0 → 10.4 | 55% → 54% |
+| 100 turns, 2 players, Easy | 60% → 59% (120.5) | 55% → 56% (115.6) | 53% → 54% (114.0) | 56% → 56% (119.0) | 44% → 44% (116.8) | 29% → 29% | 9.2 → 9.4 | 44% → 43% |
+| 100 turns, 2 players, Normal | 58% → 56% (130.2) | 37% → 37% ❌ (123.4) | 58% → 60% ❌ (127.9) | 56% → 55% (126.7) | 48% → 48% (128.0) | 25% → 25% | 9.1 → 9.4 | 43% → 42% |
+| 100 turns, 2 players, Hard | 49% → 48% (138.8) | 44% → 48% (131.9) | 59% → 60% (135.3) | 50% → 50% (137.4) | 50% → 49% (137.2) | 24% → 24% | 10.6 → 10.7 | 54% → 54% |
+| 100 turns, 4 players, lab normal | 31% → 31% ❌ (122.6) | 17% → 17% ❌ (117.0) | 27% → 26% (120.9) | 21% → 21% (120.1) | 28% → 29% (121.9) | 26% → 26% | 11.0 → 11.3 | 50% → 50% |
+| 100 turns, 4 players, lab planning | 20% → 21% (126.6) | 33% → 32% ❌ (128.9) | 24% → 24% (127.8) | 30% → 30% ❌ (129.1) | 20% → 20% ❌ (128.1) | 24% → 24% | 12.5 → 12.5 | 52% → 53% |
+| 100 turns, 4 players, Easy | 36% → 36% ❌ (116.8) | 25% → 25% (114.2) | 23% → 22% (113.8) | 30% → 30% (116.2) | 15% → 15% ❌ (112.7) | 29% → 29% | 11.1 → 11.2 | 47% → 46% |
+| 100 turns, 4 players, Normal | 26% → 26% (123.9) | 20% → 19% ❌ (120.4) | 30% → 29% (123.7) | 24% → 24% (123.6) | 25% → 26% (124.1) | 25% → 25% | 11.5 → 11.7 | 48% → 48% |
+| 100 turns, 4 players, Hard | 39% → 38% ❌ (133.2) | 16% → 16% ❌ (126.6) | 39% → 40% ❌ (132.5) | 13% → 13% ❌ (128.6) | 19% → 19% ❌ (131.2) | 24% → 24% | 12.4 → 12.5 | 48% → 48% |
+
+By chance alone a result moves about ±1.2 points for Kris Ann (2 players), ±1.0 (4 players), ±2.5 and ±1.2 for the others.
+
+**Boredom per profile now** (share of their turns that bring 0 points, or are blocked or lost; real robots, average of the 6 lines of a map):
+
+| Map | Backpacker | Business | Luxury | Nomad | Kris Ann |
+|---|---|---|---|---|---|
+| 30 turns | 31% | 26% | 31% | 29% | 33% |
+| 50 turns | 23% | 22% | 24% | 24% | 26% |
+| 100 turns | 26% | 27% | 25% | 25% | 26% |
+
+**Kris Ann at each level, now** (3,200 games per line, games 1–3,200; her wins, average score in brackets):
+
+| Map | Kris Ann | others Easy | others Normal | others Hard |
+|---|---|---|---|---|
+| 30 turns, 2 players | Easy | 26% (44.6) | 11% (45.2) | 7% (46.9) |
+| 30 turns, 2 players | Normal | 58% (52.6) | 29% (54.3) | 26% (56.3) |
+| 30 turns, 2 players | Hard | 91% (63.6) | 73% (65.4) | 52% (65.4) |
+| 30 turns, 4 players | Easy | 22% (43.8) | 5% (44.7) | 3% (45.7) |
+| 30 turns, 4 players | Normal | 56% (52.5) | 16% (52.2) | 12% (53.7) |
+| 30 turns, 4 players | Hard | 81% (60.0) | 43% (59.6) | 35% (60.2) |
+| 50 turns, 2 players | Easy | 30% (70.7) | 21% (71.5) | 11% (73.2) |
+| 50 turns, 2 players | Normal | 57% (77.5) | 45% (78.7) | 21% (79.8) |
+| 50 turns, 2 players | Hard | 78% (87.4) | 68% (88.4) | 48% (90.9) |
+| 50 turns, 4 players | Easy | 20% (67.2) | 8% (68.9) | 3% (70.1) |
+| 50 turns, 4 players | Normal | 45% (74.3) | 20% (75.8) | 10% (77.1) |
+| 50 turns, 4 players | Hard | 78% (83.7) | 49% (85.2) | 32% (86.0) |
+| 100 turns, 2 players | Easy | 42% (116.6) | 37% (119.5) | 30% (123.6) |
+| 100 turns, 2 players | Normal | 59% (124.2) | 48% (128.1) | 53% (132.9) |
+| 100 turns, 2 players | Hard | 70% (129.9) | 54% (131.3) | 49% (137.4) |
+| 100 turns, 4 players | Easy | 15% (112.4) | 11% (116.5) | 7% (119.2) |
+| 100 turns, 4 players | Normal | 32% (119.8) | 26% (123.9) | 17% (128.4) |
+| 100 turns, 4 players | Hard | 46% (124.3) | 30% (126.8) | 20% (131.2) |
+
+**Kris Ann, 3f45862 → now:** on average -0.4 points of win share over the 30 lines, -0.3 over the 18 lines with real robots; her average score rises by up
+to 0.6 points, and most other profiles gain as much or more. Too small for a player to notice; she was already weak with the
+real Easy and Normal robots in 3f45862.

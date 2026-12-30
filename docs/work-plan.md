@@ -1041,6 +1041,16 @@ play. Measure them in the lab in that session, each alone against the game witho
   finished; the game gives +1.
 - **Never measured so far:** the +1 for the most wonders and the most Business Points, and Skip Turn (robots never skip).
 
+**The last fairness test (owner, 2026-12-30), 4 parts, stop after each for the owner's OK.** Results: `docs/balance-lab.md`, last sections.
+
+| Part | What | Status |
+|---|---|---|
+| 1 | The game now against 3f45862, lab robots and real robots | ✅ measured (6,400 games per line). The lab robots never took the car; with the real robots the game is fair in 46 of 90 results (3f45862: 49) |
+| 1b | Robots that play for the two +1s and Skip Turn (owner, 2026-12-30), in a copy | running |
+| 2 | Kris Ann in depth | open |
+| 3 | A3, A6, the +1s, Skip Turn, hitchhiking, alone and together | open |
+| 4 | Proposal | open |
+
 After the audit: more languages, all in the one app (idea, not planned yet).
 (`docs/engine.md`, last section).
 **Windows:** 2.1.0.0 submitted to the Microsoft Store (2026-12-22). **Android:** 2.1.0 (code 6) published on
