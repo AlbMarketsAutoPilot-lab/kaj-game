@@ -25,7 +25,9 @@ could not be opened (it refused the request).
 
 Monaco, San Marino and Vatican City have a flag but no capital in the country lists. The sources give Monaco, San Marino (City of San Marino) and Vatican City.
 
-## Kosovo, Palestine, Western Sahara: the owner decides
+## Kosovo, Palestine, Western Sahara: names only (owner, 2026-12-30)
+
+They stay as they are: no flag, no capital, no questions about them.
 
 They are only names in the country rows of the area details and the end-of-turn popup; no question asks about their flag or capital.
 Flags for all three are in flag-icons 7.10.0 (MIT), the set the game already uses.
