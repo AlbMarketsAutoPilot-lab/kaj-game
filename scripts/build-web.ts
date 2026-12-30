@@ -31,11 +31,11 @@ const flags = Object.fromEntries(
     .map((f) => [f.slice(0, -4), `data:image/svg+xml;base64,${read(`assets/flags/${f}`).toString('base64')}`]),
 );
 
-// Wonder posters (task M6), as SVG text keyed by area id.
+// Wonder posters (task M6) and the postcard pictures of the big countries' parts, as SVG text keyed by area id.
 const wonders = Object.fromEntries(
-  readdirSync(new URL('assets/wonders/', root))
+  ['wonders', 'postcards'].flatMap((dir) => readdirSync(new URL(`assets/${dir}/`, root))
     .filter((f) => f.endsWith('.svg'))
-    .map((f) => [f.slice(0, -4), read(`assets/wonders/${f}`).toString()]),
+    .map((f) => [f.slice(0, -4), read(`assets/${dir}/${f}`).toString()])),
 );
 
 // Sounds (task 14C), as data URIs keyed by file name.

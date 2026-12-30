@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { test } from 'node:test';
 import { mapFor } from '../src/maps/index.ts';
 import { addCards, postcardOf, POSTCARD_AREAS, type Album } from '../src/web/postcards.ts';
@@ -13,6 +14,10 @@ test('every area of every map has a postcard with a fact and pictures', () => {
     assert.ok(fact.length > 10 && fact.length <= 130, `${m.id} ${a.id}: ${fact}`);
     assert.ok(pictures.length > 0, a.id);
   }
+});
+
+test('every part of a big country has its own picture, no map', () => {
+  for (const m of maps) for (const a of m.areas) if (a.bigCountry) assert.ok(existsSync(new URL(`../assets/postcards/${a.id}.svg`, import.meta.url)), a.id);
 });
 
 test('the album takes each card once, and only new ones are "new"', () => {
