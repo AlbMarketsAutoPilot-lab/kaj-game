@@ -1274,7 +1274,10 @@ function saleButtons(actions: Action[]): HTMLElement[] {
   return actions.flatMap((a) => (a.type === 'sell'
     ? [button(`Sell ${BUSINESS_ICON[a.business]} ${BUSINESS_NAME[a.business]} in ${areaById.get(a.area)!.name} to ${nameOf(a.to)} for ${BUSINESS_PRICE[a.business]}`, () => act(a))] : []));
 }
-const SALE_RULE = 'Sell at the price it was bought for: your Business Points 🏢 turn back into Travel Points. The buyer says yes or no; your turn goes on. One offer per turn.';
+// A text with **bold** parts and ==bold in the gold of the points== parts (owner, 2026-12-30), as in the guide.
+const rich = (t: string): (HTMLElement | string)[] => t.split(/(\*\*[^*]+\*\*|==[^=]+==)/).filter(Boolean)
+  .map((x) => (x.startsWith('**') ? el('strong', { textContent: x.slice(2, -2) }) : x.startsWith('==') ? el('strong', { className: 'travel-points', textContent: x.slice(2, -2) }) : x));
+const SALE_RULE = '**Sell** at the price it was bought for: your Business Points 🏢 turn back into Travel Points. The buyer says yes or no; your turn goes on. One offer per turn.';
 
 // Moves into an area with fees or a visa test ask first: "entering costs a 2-point visa / 1-point tour fee".
 function go(action: Action): void {
@@ -1595,13 +1598,13 @@ function renderTurn(s: GameState, actions: Action[], isRobot: boolean): HTMLElem
     if (actions.some((a) => a.type === 'blocked' || a.type === 'goHome') && blockedByMoney(s, gameMap, me)) {
       const homeName = areaById.get(homeFor(s, gameMap, me))!.name;
       const left = GO_HOME_TURNS - 1 - me.broke;
-      box.append(el('p', { className: 'note', textContent: left <= 0
+      box.append(el('p', { className: 'note' }, ...rich(left <= 0
         ? `🏠 Your money has run out: you go home to ${homeName}, free of any fees, and get +${GO_HOME_POINTS} to start again.`
-        : `💸 Out of money! You can't pay to enter any area or to board. ${s.businesses.some((b) => b.owner === me.seat) ? 'Sell a business to another player (💰 Sell Business), or wait for luck.' : 'Wait for luck.'} ${left === 1 ? 'Next turn' : `In ${left} turns`}, if you still can't pay, you go home to ${homeName} (+${GO_HOME_POINTS} to start again).` }));
+        : `💸 Out of money! You can't pay to enter any area or to board. ${s.businesses.some((b) => b.owner === me.seat) ? '**Sell** a business to another player (💰 **Sell** Business), or wait for luck.' : 'Wait for luck.'} ${left === 1 ? 'Next turn' : `In ${left} turns`}, if you still can't pay, you go home to ${homeName} (+${GO_HOME_POINTS} to start again).`)));
     } else if (me.points === 0 && actions.some((a) => a.type === 'sell')) {
       // Step 2.7 (owner): with 0 points and a business to sell, a reminder that selling brings points.
       const owned = s.businesses.filter((b) => b.owner === me.seat).length;
-      box.append(el('p', { className: 'note', textContent: `💰 You have 0 Travel Points, but you own ${owned === 1 ? '1 business' : `${owned} businesses`}. You can sell one to another player (💰 Sell Business) to get Travel Points back.` }));
+      box.append(el('p', { className: 'note' }, ...rich(`💰 You have 0 Travel Points, but you own ${owned === 1 ? '1 business' : `${owned} businesses`}. You can **sell** one to another player (💰 **Sell** Business) to get Travel Points back.`)));
     }
     const waiting = waitingNote(s);
     if (waiting) box.append(el('p', { className: 'small', textContent: waiting }));
@@ -1623,7 +1626,7 @@ function renderTurn(s: GameState, actions: Action[], isRobot: boolean): HTMLElem
     if (stuck && sales.length > 0 && !selling) row.append(button('💰 Sell Business', () => { selling = true; render(); }));
     if (row.children.length > 0) box.append(row);
     if (stuck && selling) {
-      box.append(el('p', { className: 'small', textContent: SALE_RULE }),
+      box.append(el('p', { className: 'small' }, ...rich(SALE_RULE)),
         el('div', { className: 'row' }, ...saleButtons(actions),
         button('Cancel', () => { selling = false; render(); })));
     }
@@ -2191,7 +2194,7 @@ function renderModal(s: GameState, actions: Action[], isRobot: boolean): Modal |
     return { turn: false, node: wrap(el('div', {},
       el('h2', { textContent: '⚠️ Few Travel Points left!' }),
       el('p', {}, 'You have ', el('strong', { textContent: String(l.points) }), ', and a plane ticket costs you ', el('strong', { textContent: String(l.ticket) }), '.'),
-      el('p', { textContent: 'You can still walk, win a free ticket with the quiz, or sell a business.' }),
+      el('p', {}, ...rich('You can still walk, win a free ticket with the quiz, or **sell** a business.')),
       ok(() => { lowPoints = null; render(); }))) };
   }
   if (answered) {
@@ -2393,7 +2396,7 @@ function renderModal(s: GameState, actions: Action[], isRobot: boolean): Modal |
     const hide = el('input', { type: 'checkbox' });
     return { turn: false, node: wrap(el('div', {},
       el('h2', { textContent: title }),
-      el('div', { className: 'note' }, ...lines.map((t) => el('div', {}, ...t.split('**').map((x, i) => (i % 2 ? el('strong', { textContent: x }) : x))))),
+      el('div', { className: kind === 'business' ? 'note plain' : 'note' }, ...lines.map((t) => el('div', {}, ...rich(t)))),
       el('label', { className: 'small' }, hide, ' Don\'t show this again'),
       ok(() => { if (hide.checked) setInfoOff(kind); done(); }, 'OK, I understand'))) };
   };
@@ -2408,10 +2411,10 @@ function renderModal(s: GameState, actions: Action[], isRobot: boolean): Modal |
   const bizKey = `bizinfo-${me.seat}`;
   if (s.phase === 'play' && me.kind === 'human' && !isRobot && !seenCards.has(bizKey) && !infoOff('business') && actions.some((a) => a.type === 'buy')) {
     return info('business', '🏢 You can buy a business!', [
-      'Own a business, and other players pay you **Travel Points** when they buy a ticket or a tour there.',
-      '🚶 **Travel Points:** earn them by visiting new countries and from your businesses. Use them to travel faster and to buy businesses.',
+      'Own a business, and other players pay you ==Travel Points== when they buy a ticket or a tour there.',
+      '🚶 ==Travel Points:== earn them by visiting new countries and from your businesses. Use them to travel faster and to buy businesses.',
       `🏢 **Business Points:** the businesses you own. The most gives +${MOST_BUSINESS_POINTS_BONUS} at the end (not on a tie).`,
-      'Need Travel Points? Sell a business to another player.',
+      'Need Travel Points? **Sell** a business to another player.',
     ], () => { seenCards.add(bizKey); render(); });
   }
   const homeKey = `homeinfo-${s.round}-${me.seat}`;
@@ -2492,7 +2495,7 @@ function renderModal(s: GameState, actions: Action[], isRobot: boolean): Modal |
       el('div', { className: 'row' }, yes, note.skip ? button('Cancel', shut) : '')), 'event') };
   }
   if (selling && !isRobot && s.phase === 'play' && !actions.some((a) => a.type === 'blocked' || a.type === 'goHome')) {
-    return { turn: false, node: wrap(el('div', {}, el('h2', { textContent: '💰 Sell a business' }), el('p', { textContent: SALE_RULE }),
+    return { turn: false, node: wrap(el('div', {}, el('h2', { textContent: '💰 Sell a business' }), el('p', {}, ...rich(SALE_RULE)),
       el('div', { className: 'row' }, ...saleButtons(actions), button('Cancel', () => { selling = false; render(); })))) };
   }
   // The Business's 2nd citizenship (step 2.6), in a popup (owner's request).
