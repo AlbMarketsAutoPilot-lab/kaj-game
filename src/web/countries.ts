@@ -17,8 +17,8 @@ for (const c of CHALLENGES) {
 // Capitals the challenges leave out (the name gives the answer away, or there is more than one); shown only, never asked.
 const MORE_CAPITALS: Record<string, string> = {
   Andorra: 'Andorra la Vella', Bolivia: 'Sucre (government in La Paz)', Djibouti: 'Djibouti', Guatemala: 'Guatemala City', Kuwait: 'Kuwait City',
-  Luxembourg: 'Luxembourg', Mexico: 'Mexico City', Panama: 'Panama City', Singapore: 'Singapore',
-  'South Africa': 'Pretoria, Cape Town and Bloemfontein',
+  Luxembourg: 'Luxembourg', Mexico: 'Mexico City', Monaco: 'Monaco', Panama: 'Panama City', 'San Marino': 'City of San Marino', Singapore: 'Singapore',
+  'South Africa': 'Pretoria, Cape Town and Bloemfontein', 'Vatican City': 'Vatican City',
 };
 for (const [country, name] of Object.entries(MORE_CAPITALS)) if (!capitals.has(country)) capitals.set(country, name);
 

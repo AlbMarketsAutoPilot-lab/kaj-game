@@ -1,6 +1,6 @@
 # Capitals audit (Part B, number 2)
 
-Report only: nothing is changed in the game. Checked on 2026-12-30.
+Finished. Checked on 2026-12-30.
 
 **Sources:** Wikipedia "List of national capitals"; the country list inside flag-icons 7.10.0 (the game's flag set); mledoze/countries (the
 game's country data); for Bolivia the constitution, article 6; for South Africa its foreign ministry (dirco.gov.za). The US State Department list
@@ -23,7 +23,7 @@ could not be opened (it refused the request).
 
 ## Found on the way
 
-Monaco, San Marino and Vatican City have a flag but no capital in the country lists. The sources give Monaco, San Marino (City of San Marino) and Vatican City.
+Monaco, San Marino and Vatican City had a flag but no capital in the country lists; added (owner, 2026-12-30). The sources give Monaco, San Marino (City of San Marino) and Vatican City.
 
 ## Kosovo, Palestine, Western Sahara: names only (owner, 2026-12-30)
 
