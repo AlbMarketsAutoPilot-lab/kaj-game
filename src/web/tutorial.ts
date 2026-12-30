@@ -4,13 +4,13 @@
 // comes back with "📖 How to play". It is a practice board of its own: the saved game is never
 // touched.
 
-import { bigCountryPoints, BUSINESS_PRICE, CHALLENGE_POINTS, FREE_TRAVEL_TURNS, MOST_BUSINESSES_BONUS, MOST_WONDERS_BONUS, PAID_TRAVEL_TURNS, QUIZ_TRIES, VISA_TEST_FACTS, VISA_TEST_PASS, POINTS_BIG_COUNTRY_3_PARTS, POINTS_NEW_CONTINENT, POINTS_WONDER, VISA_PRICE } from '../engine/constants.ts';
+import { bigCountryPoints, BUSINESS_PRICE, CHALLENGE_POINTS, FREE_TRAVEL_TURNS, MOST_BUSINESS_POINTS_BONUS, MOST_WONDERS_BONUS, PAID_TRAVEL_TURNS, QUIZ_TRIES, VISA_TEST_FACTS, VISA_TEST_PASS, POINTS_BIG_COUNTRY_3_PARTS, POINTS_NEW_CONTINENT, POINTS_WONDER, VISA_PRICE } from '../engine/constants.ts';
 import { batch1 } from '../facts/batch1.ts';
 import type { AreaGeo } from './maps.ts';
 import { glowFor, innerBorders, pad, squeeze, svg, unionBox } from './maps.ts';
 import { iconEl } from './icons.ts';
-import { airport, pawn, place } from './props.ts';
-import { hitchScene, tripScene } from './scenes.ts';
+import { airport, forSale, pawn, place } from './props.ts';
+import { tripScene } from './scenes.ts';
 import { play, stopTimer } from './sound.ts';
 
 const DONE_KEY = 'kaj-guide-done';
@@ -27,8 +27,10 @@ export interface GuideKit {
   // The country's flag picture, if there is one.
   flag: (country: string) => Node | '';
   // The game's own timed a/b question box (the airline quiz) and a way to stop its clock.
-  question: (title: string, text: string, options: string[], correct: number, onAnswer: (i: number) => void, key: string, note: string) => HTMLElement[];
+  question: (title: string, text: string, options: string[], correct: number, onAnswer: (i: number) => void, key: string, note: string, flags?: boolean) => HTMLElement[];
   stopClock: () => void;
+  // A player's chip as in the game's top bar: points and Business Points.
+  businessChip: () => HTMLElement;
 }
 
 // One step: its lines, an optional picture, and either ▶ Next or a thing to do.
@@ -43,7 +45,7 @@ interface Step {
 }
 
 const START_POINTS = 10;
-const PROTEST_LOSS = 2;
+const SHEEP_LOSS = 2;
 const ME = '#2e86de';
 // Audit 2.13: your flag on the airport in gold (blue on blue UK & Ireland could hardly be seen).
 const FLAG = '#f3c623';
@@ -147,8 +149,10 @@ export function runGuide(kit: GuideKit, onDone: () => void, doneLabel = '▶ Sta
   };
 
   // UK & Ireland with its drawn airport; after buying, the airport carries your pennant.
+  // Before that it is for sale, with the game's own sign.
+  const plane = (owned: boolean) => { const a = airport(owned ? FLAG : undefined); if (!owned) a.append(forSale()); return a; };
   const airportView = (owned: boolean, onTap?: () => void): SVGSVGElement =>
-    view(['uk-ireland'], () => 'here', undefined, (pos, size) => [place(airport(owned ? FLAG : undefined), ...pos('uk-ireland'), size, 'Airport', onTap)]);
+    view(['uk-ireland'], () => 'here', undefined, (pos, size) => [place(plane(owned), ...pos('uk-ireland'), size, 'Airport', onTap)]);
   const buyAirline = (done: () => void): Node => {
     const buy = button(`✈️ Buy the airline (${BUSINESS_PRICE.airline} points)`, () => { play('coins'); gain(-BUSINESS_PRICE.airline); done(); });
     buy.className = 'primary guide-glow';
@@ -225,14 +229,6 @@ export function runGuide(kit: GuideKit, onDone: () => void, doneLabel = '▶ Sta
     el('tr', {}, el('td', { textContent: '⚓ Ship' }), el('td', { textContent: turns(PAID_TRAVEL_TURNS.port) }), el('td', { textContent: turns(FREE_TRAVEL_TURNS.port) })),
     el('tr', {}, el('td', { textContent: '🚗 Car (Mexico)' }), el('td', { textContent: turns(PAID_TRAVEL_TURNS.car) }), el('td', { textContent: 'no quiz' })));
 
-  // Owner (J6): try to hitchhike in Mexico (the Backpacker's car). In the guide a car always stops; when one stops in
-  // the game stays a secret.
-  const hitchhike = (done: () => void): Node => {
-    const thumb = button('👍 Try to hitchhike', () => { play('car'); gain(POINTS_BIG_COUNTRY_3_PARTS); done(); });
-    thumb.className = 'primary guide-glow';
-    return el('div', {}, tripScene('car', true), el('div', { className: 'row' }, thumb));
-  };
-
   // Owner (J6): a challenge on a long trip, as in the game: the offer, then the 15-second question, then right or wrong.
   let challengeTries = 0;
   let challengeRight: boolean | null = null;
@@ -242,15 +238,15 @@ export function runGuide(kit: GuideKit, onDone: () => void, doneLabel = '▶ Sta
       challengeTries++;
       box.closest('.guide')?.classList.add('quiz-on'); // only the question now, as in the airline quiz
       box.replaceChildren(el('section', { className: 'card turn guide-quiz' },
-        ...kit.question('🌍 Challenge! 💰 Which currency?', 'What money does Japan use?', ['Yen', 'Euro'], 0,
+        ...kit.question('🌍 Challenge! 🚩 Which flag?', 'Which is Japan\'s flag?', ['France', 'Japan'], 1,
           (i) => {
             kit.stopClock();
             box.closest('.guide')?.classList.remove('quiz-on');
-            challengeRight = i === 0;
+            challengeRight = i === 1;
             if (challengeRight) { play('right'); gain(CHALLENGE_POINTS); } else { play('wrong'); gain(-CHALLENGE_POINTS); }
             done();
           },
-          `guide-challenge-${challengeTries}`, `Right +${CHALLENGE_POINTS}, wrong −${CHALLENGE_POINTS}.`)));
+          `guide-challenge-${challengeTries}`, `Right +${CHALLENGE_POINTS}, wrong −${CHALLENGE_POINTS}.`, true)));
     });
     playIt.className = 'primary guide-glow';
     const no = button('😴 No thanks', () => { challengeRight = null; done(); });
@@ -272,8 +268,8 @@ export function runGuide(kit: GuideKit, onDone: () => void, doneLabel = '▶ Sta
         svg('text', { x: pos('france')[0], y: pos('france')[1], class: 'guide-zero', 'font-size': size * 0.35, 'text-anchor': 'middle' }, '✔ +0')]),
     el('p', { className: 'small', textContent: '🇫🇷 France: already visited ✔' }));
 
-  const protest = (done: () => void): Node => {
-    const go = button('Continue guide', () => { gain(-PROTEST_LOSS); done(); });
+  const sheep = (done: () => void): Node => {
+    const go = button('Continue guide', () => { gain(-SHEEP_LOSS); done(); });
     go.className = 'primary';
     play('card-bad');
     // Audit 2.13: the game's own news card (who, "News from …", a title, the news and what it means).
@@ -281,9 +277,9 @@ export function runGuide(kit: GuideKit, onDone: () => void, doneLabel = '▶ Sta
       el('div', { className: 'event-card' },
         el('div', { className: 'event-rays' }),
         el('div', { className: 'event-kind', textContent: '🙂 You · 📰 News from France' }),
-        el('h2', { className: 'event-title', textContent: '🚧 Roads closed' }),
-        el('p', { className: 'event-text', textContent: '“A protest blocks the roads in France.”' }),
-        el('div', { className: 'event-meaning' }, 'What this means for you: ', el('span', { className: 'event-badge bad', textContent: `−${PROTEST_LOSS} points` }))),
+        el('h2', { className: 'event-title', textContent: '🐑 Sheep on the road' }),
+        el('p', { className: 'event-text', textContent: '“A big flock of sheep is crossing the road in France. Everyone waits!”' }),
+        el('div', { className: 'event-meaning' }, 'What this means for you: ', el('span', { className: 'event-badge bad', textContent: `−${SHEEP_LOSS} points` }))),
       el('div', { className: 'row guide-actions' }, go));
   };
 
@@ -315,7 +311,7 @@ export function runGuide(kit: GuideKit, onDone: () => void, doneLabel = '▶ Sta
     return box;
   };
 
-  // The owner's texts (M5), shorter for young readers (owner, 2026-12-22: the same 16 slides and tries). **…** is bold.
+  // The owner's texts (M5), shorter for young readers (owner, 2026-12-22: the same slides and tries). **…** is bold.
   const steps: Step[] = [
     { title: '🌍 Welcome, traveller!', task: true, picture: firstTrip,
       lines: ['Let\'s practise! Nothing counts yet.', '**Travel more, get more points.** Your turns are limited. When they end, **most points wins**.', '**Tap Iberia on the map** 👉'],
@@ -326,36 +322,31 @@ export function runGuide(kit: GuideKit, onDone: () => void, doneLabel = '▶ Sta
       after: { title: `🎉 All of Canada! +${POINTS_BIG_COUNTRY_3_PARTS}`, lines: ['You visited all 3 parts. Well done!'] } },
     // Step 2.11 (owner): the travel slide in three parts, with pictures; the profiles slide is gone (players see each
     // profile when they choose it).
-    { title: '🚀 Travel faster (1/5): the ways to travel', picture: ways,
-      lines: ['**Walking is free:** one area per turn.', 'These are faster. Use **points**, or **what you know!**'] },
-    { title: '🚀 Travel faster (2/5): the free quiz', task: true, picture: quiz,
+    { title: '🚀 Travel faster (1/4): the ways to travel', picture: ways,
+      lines: ['🚶 **Walking is free:** one area per turn.', 'These are faster. Use **points**, or **what you know!**'] },
+    { title: '🚀 Travel faster (2/4): the free quiz', task: true, picture: quiz,
       lines: ['Answer right and your **ticket is free**: plane, ship, train or bus.', '**Try one now!**'],
       after: { title: '✅ Right!', lines: ['Free ticket!', `In the game, a **wrong answer ends your turn**. After **${QUIZ_TRIES} wrong answers** in one place, you use your points for the ticket, or **go home** if you have too few.`] } },
-    { title: '🚀 Travel faster (3/5): points or quiz?', picture: payOrQuiz,
+    { title: '🚀 Travel faster (3/4): points or quiz?', picture: payOrQuiz,
       lines: ['**Points are fast. The quiz is free, but slower.**'] },
-    // Owner (J6): the bus and the car get their own slide, with a hitchhiking try; the challenges get theirs.
-    { title: '🚀 Travel faster (4/5): bus and car', task: true, picture: hitchhike,
-      lines: ['**Bus 🚌 from Mongolia:** all of Russia (+5) or China (+3) at once. For the Nomad, the Backpacker and Kris Ann.', '**Car 🚗 from Mexico:** all of the USA or Canada (+5) at once. The Backpacker hitchhikes 👍.', '**Try to hitchhike now!**'],
-      after: { title: '👍 A car stops!', picture: () => hitchScene(true),
-        lines: [`A free ride: **all of the USA, +${POINTS_BIG_COUNTRY_3_PARTS}!**`, 'In the game a car doesn\'t always stop. Then you walk on.'] } },
-    { title: '🚀 Travel faster (5/5): challenges', task: true, picture: challenge,
+    { title: '🚀 Travel faster (4/4): challenges', task: true, picture: challenge,
       lines: ['On long trips you can play a challenge. **Right: +1. Wrong: −1.**', '**Try one now!**'],
       after: {
         get title() { return challengeRight === null ? '😴 No thanks' : challengeRight ? `✅ Right! +${CHALLENGE_POINTS}` : `❌ Wrong: −${CHALLENGE_POINTS}`; },
         get lines() {
           return [challengeRight === null ? 'You can always say no. The trip goes on.'
-            : challengeRight ? 'Japan uses the yen. Well done!' : 'Japan uses the yen. Better luck next time!'];
+            : challengeRight ? 'Japan\'s flag is white with a red circle, like the sun. Well done!' : 'Japan\'s flag is white with a red circle, like the sun. Better luck next time!'];
         } } },
     { title: '💼 Own a business', task: true, picture: buyAirline,
       lines: ['Own a business, and **other players\' points come to you** when they use it.', '✈️ airline · ⚓ ferry · 🚆 train · 🚌 bus · 🚗 car · 🏛️ guided tours', '**Buy this airline!**'],
       after: { title: '🎉 You own the airline!', picture: () => airportView(true),
         lines: ['Your flag is on the airport. When others buy a plane ticket here, the points go to you.'] } },
-    // Owner (J6): businesses never waste points, and they can be sold back.
-    { title: '💼 Businesses never waste your points',
-      lines: ['At the end, each business **counts its price**.',
-        `You have 10 points and buy an airline for ${BUSINESS_PRICE.airline}: **${10 - BUSINESS_PRICE.airline} points + ${BUSINESS_PRICE.airline} for the airline = still 10**.`,
-        `**Most businesses** of all players: **+${MOST_BUSINESSES_BONUS} at the end** (a tie gives nothing).`,
-        '**Need points back?** Offer a business to another player before you move.',
+    // Owner (2026-12-30): what a business costs becomes Business Points.
+    { title: '🏢 Business Points', picture: () => el('div', { className: 'chips guide-chip' }, kit.businessChip()),
+      lines: ['When you buy a business, your points turn into **Business Points** 🏢.',
+        '**13 points + 5 Business Points = 18.** They all count at the end.',
+        `**Most Business Points** of all players: **+${MOST_BUSINESS_POINTS_BONUS} at the end** (a tie gives nothing).`,
+        'You can\'t buy tickets with Business Points, unless you **sell** the business to another player.',
         'Kris Ann never owns a business.'] },
     // Step 2.11 (owner): clearer texts, and a real visa test instead of raising a flag.
     { title: '🛂 Citizenship and visas', task: true, picture: visaTest,
@@ -373,8 +364,8 @@ export function runGuide(kit: GuideKit, onDone: () => void, doneLabel = '▶ Sta
     { title: '🧳 Choose your traveller', picture: travellers,
       lines: ['Each traveller is good at some things and bad at others. **Read about them before you choose!**'] },
     { title: '🤔 Sounds too easy?', lines: ['**Everything you can own, the other players can own too.** Be smart!'] },
-    { title: '⏳ Don\'t waste turns', picture: revisitView, lines: ['Going back to an old area gives **0 points** and uses your turn.'] },
-    { title: '📱 Breaking news!', task: true, picture: protest, cls: 'event',
+    { title: '⏳ Don\'t waste turns', picture: revisitView, lines: ['Going back to an old area gives **0 points** and uses your turn.', 'Sometimes waiting is smart: **😴 Skip Turn** keeps you where you are, for example to block another player. Never two turns in a row!'] },
+    { title: '📱 Breaking news!', task: true, picture: sheep, cls: 'event',
       lines: ['Sometimes your phone buzzes with news. It can bring points or take them away.'],
       after: { title: '🤷 That\'s travel!', lines: ['Bad luck happens to everyone. Keep going!'] } },
     { title: '🏁 You are ready!', lines: ['You will learn the rest by playing.', 'Have a great journey! 🌍'] },

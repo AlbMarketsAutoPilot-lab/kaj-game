@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { BUSINESS_PRICE, GO_HOME_POINTS, GO_HOME_TURNS, MOST_BUSINESSES_BONUS, MOST_WONDERS_BONUS, TOUR_FEE, VISA_PRICE } from '../src/engine/constants.ts';
+import { BUSINESS_PRICE, GO_HOME_POINTS, GO_HOME_TURNS, MOST_BUSINESS_POINTS_BONUS, MOST_WONDERS_BONUS, TOUR_FEE, VISA_PRICE } from '../src/engine/constants.ts';
 import { apply, businessAt, finalScore, legalActions, mapBusinesses, mostWondersBonus, rank } from '../src/engine/engine.ts';
 import type { Action, BusinessKind, GameMap, GameState, Player, Profile } from '../src/engine/types.ts';
 import { testMap, travelMap } from './fixtures/test-map.ts';
@@ -274,7 +274,7 @@ test('final score: points plus the price of every business owned, +1 for owning 
   p1(s).points = 5;
   p2(s).points = 4;
   own(s, 'eu-west', 'airline', p2(s));
-  assert.equal(finalScore(s, p2(s)), 4 + 2 + MOST_BUSINESSES_BONUS);
+  assert.equal(finalScore(s, p2(s)), 4 + 2 + MOST_BUSINESS_POINTS_BONUS);
   assert.equal(finalScore(s, p1(s)), 5 + MOST_WONDERS_BONUS); // p1 starts in a wonder area: the only one with a wonder
   assert.deepEqual(rank(s.players, s.businesses).winners, [p2(s).seat]);
   assert.deepEqual(rank(s.players).winners, [p1(s).seat]);
@@ -350,23 +350,24 @@ test('a sold business counts for its new owner at the end', () => {
   own(s, 'eu-west', 'airline', p1(s));
   s = go(s, { type: 'sell', business: 'airline', area: 'eu-west', to: p2(s).seat });
   s = go(s, { type: 'sellAnswer', accept: true });
-  assert.equal(finalScore(s, p2(s)), p2(s).points + BUSINESS_PRICE.airline + MOST_BUSINESSES_BONUS);
+  assert.equal(finalScore(s, p2(s)), p2(s).points + BUSINESS_PRICE.airline + MOST_BUSINESS_POINTS_BONUS);
   assert.equal(finalScore(s, p1(s)), p1(s).points);
 });
 
-test('the most businesses: +1 for a single clear winner, nothing on a tie; equal points broken by businesses, then continents (step 2.7)', () => {
+test('the most Business Points (owner, 2026-12-30): +1 for a single clear winner, nothing on a tie; equal points broken by businesses, then continents (step 2.7)', () => {
   const s = game(['as-west', 'eu-west', 'na-one'], ['business', 'luxury', 'nomad']);
   const p3 = seatOf(s, 2);
   own(s, 'eu-west', 'airline', p1(s));
   own(s, 'as-west', 'tours', p2(s));
-  // 1 business each for p1 and p2: a tie, so no bonus (owner, 2026-12-22); p3 owns none.
-  assert.equal(finalScore(s, p1(s)), p1(s).points + 2);
+  // 1 business each, but the airline costs more: 2 Business Points beat 1. p3 owns none.
+  assert.equal(finalScore(s, p1(s)), p1(s).points + 2 + MOST_BUSINESS_POINTS_BONUS);
   assert.equal(finalScore(s, p2(s)), p2(s).points + 1);
   assert.equal(finalScore(s, p3), p3.points);
   // Equal scores: more businesses wins, before more continents.
   p1(s).points = 10; p2(s).points = 0; p3.points = 13;
-  own(s, 'na-one', 'tours', p2(s)); // p2: 2 businesses (the only one with the most)
-  p2(s).points = 13 - 2 - 1;
+  own(s, 'na-one', 'tours', p2(s)); // two tours: 2 Business Points, like the airline: a tie, so nobody gets the bonus
+  assert.equal(finalScore(s, p1(s)), 10 + 2);
+  p2(s).points = 13 - 2;
   p3.visitedContinents.push('Asia', 'Europe');
   assert.equal(finalScore(s, p2(s)), 13);
   assert.equal(finalScore(s, p3), 13);

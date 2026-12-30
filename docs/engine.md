@@ -1328,3 +1328,51 @@ After Google Play's Teacher Approved feedback on 2.0.0. The lab was not run (own
 - **Visa:** one short notice (with Cancel) before the test, instead of two popups; after a free quiz it comes after the
   right answer, as before.
 - **Guide:** the same 16 slides and tries, shorter texts. Profile, home country and business texts are shorter too.
+
+## Event cards for all ages and wonder stories (owner-approved 2026-12-25)
+
+Screens and texts only: no rule, points, lab or save change (saves stay version 22).
+- **Event cards** (`src/cards/cards.ts`): c12 "Pickpocket warning" is now "Backpack left behind"; c18 (strangers buying dinner), c3
+  (dancing until late) and c33 (paying private drivers) have new words. Same points.
+- **Wonder stories** (`WONDER_STORY` in `src/web/countries.ts`): the wonder screen says what each of the 11 wonders is, when it was
+  built or formed, and its story. The screen shows picture and text side by side on every phone and fits without scrolling at
+  568×320, 640×360, 800×360 and 1280×800. Test: `tests/wonders.test.ts`.
+- **Sources:** checked through web search summaries (only the New Zealand page was opened): history.com (Colosseum, Machu Picchu), whc.unesco.org
+  (Taj Mahal, Mount Fuji), Wikipedia (Fuji's eruptions, Fiordland), nationalgeographic.com (Giza, Petra, Angkor Wat), thecollector.com (Giza), INAH and
+  Exploratorium (Chichén Itzá), worldhistory.org (Machu Picchu, Parthenon), doc.govt.nz (Milford Sound), smarthistory.org (Angkor Wat), geolsoc.org.uk
+  (Kilimanjaro). Not seen in those summaries: the Parthenon's start year, the Taj Mahal's marble, Petra's pink cliffs, Kilimanjaro's ice.
+
+## Skip Turn, action buttons, For Sale signs and Business Points (owner-approved 2026-12-30)
+
+- **Skip Turn:** the action `skip` is checked by `skipBlock`, not listed in `legalActions`, so robots, the balance lab and the
+  stuck-state checker don't use it. The optional player field `waited` keeps the save version at 22.
+- **Action buttons:** Sell Business, Get 2nd Citizenship (Business only) and Skip Turn keep their own row between the world map
+  and the info; only the info scrolls. A dimmed button says why when tapped.
+- **For Sale signs** (cream) stand beside every unowned business where the player is; not on Kris Ann's turn, nor by the hitchhiker.
+- **Business Points** is the name for what a player's businesses cost, in every popup, the guide and card k6.
+- **Guide:** 15 slides (bus and car with the hitchhike removed), a flag challenge, sheep instead of a protest. Cards c30 and c31
+  have no police and no strike any more.
+- **The +1 at the end** goes to the most Business Points (`mostBusinessPointsBonus`), no longer to the most businesses; a tie gives nothing.
+  Equal final scores are still broken by the number of businesses first.
+
+## The last five turns and "What I learned" (owner-approved 2026-12-30)
+
+Screens only: no rule, points or save change (saves stay version 22).
+- **Last five turns:** each person's popup shows the ranking, the gap to the leader and one tip within walking reach (`lastTip`); a gold
+  counter replaces the round ("5 turns left" to "Last turn!"); the music plays 12% faster (`setMusicSpeed`).
+- **What I learned:** a button under "Passport" at the end of the game. It opens 3 facts from the person's own questions, wrong answers
+  first, then facts of areas visited. The answers are kept on the device (`kaj-learned`) and cleared when a new game starts.
+
+## Postcards (owner-approved 2026-12-30)
+
+`src/web/postcards.ts`; no rules, points or saves change.
+
+- **Cards:** one for every area of the three maps (167): the area's shape or its wonder's picture, a flag stamp and one of the area's own
+  facts. The table `CARDS` gives the number of the fact and the small pictures. If an area's facts change order, check its number there.
+- **Album:** one for everybody on the device (`kaj-postcards`; 1 = new, 0 = seen). Every new area of a person, home included, adds its card;
+  robots add none. Clearing the app's data deletes it.
+- **In the game:** a one-line note "Postcard from …" with "See Postcard" in the right panel, on a person's turn, only for a
+  card new to the album and only for the person who brought it, while they are there.
+- **Home page:** "Postcards" opens the album, by continent, new cards first with a NEW label. Closing it clears the labels.
+- **End of the game:** "New postcards" (only if there are any) shows the cards this game added (`kaj-postcards-game`, cleared when a new
+  game starts).

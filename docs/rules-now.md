@@ -54,7 +54,7 @@ an older one, the old one is shown ~~struck out~~.
 - Points never go below 0.
 - **End of the game:** points plus the price of every business owned.
   - ~~**[2.7]** Every player owning the most businesses (at least 1) gets **+1**.~~ **[Owner, 2026-12-22]** The player owning
-    the **most businesses** gets **+1**, only if there is a single clear winner; on a tie nobody gets it.
+    the ~~most businesses~~ **[Owner, 2026-12-30] most Business Points** gets **+1**, only if there is a single clear winner; on a tie nobody gets it.
   - **[Owner, 2026-12-22]** The player who visited the **most wonders** gets **+1**, only if there is a single clear winner;
     on a tie nobody gets it. A wonder in the start area counts as visited.
   - ~~Ties are broken by more continents, then more areas.~~ **[2.7]** Ties are broken by **more businesses**,
@@ -175,6 +175,10 @@ test next turn (read 6 facts, 3 questions, 2 right to pass), Luxury granted at o
 - **Hitchhiking:** the test only if a car stops. If it fails: no trip, and the turn ends.
 - **Going home** is free: no test, no visa.
 
+**[Owner, 2026-12-30] Skip Turn:** a player who could move may stay and do nothing. The area stays closed to the others, and
+event cards still come every 3rd turn. Never two turns in a row, never right after a turn lost to a card, never on a trip.
+Robots never skip (the effect on fairness is not measured).
+
 ## 7. Businesses
 
 | Business | Where | Price **[2.7]** (was) | Earns |
@@ -191,7 +195,9 @@ test next turn (read 6 facts, 3 questions, 2 right to pass), Luxury granted at o
 - **Selling:** on their own turn, before moving, a player may offer one business to another player
   who can pay its price; the buyer answers yes or no. One offer per turn, never to a player who is
   travelling.
-- **At the end:** each business counts its price; **[2.7]** owning the most businesses gives +1 (not on a tie), and more
+- **[Owner, 2026-12-30] Business Points:** the price of a player's businesses is called their Business Points (13 +🏢5=18).
+  They count at the end but can't pay for anything unless the business is sold. The +1 goes to the most Business Points.
+- **At the end:** each business counts its price; **[Owner, 2026-12-30]** the most Business Points give +1 (not on a tie), and more
   businesses break a tie (section 3).
 - **[2.7]** A player with 0 points who owns a business sees a reminder that selling one brings points back.
 - **Strict fees:** no money, no entry. A visa and a tour fee must be in hand to enter (with the ticket

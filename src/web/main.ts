@@ -2,10 +2,9 @@
 // landscape board (left: the current area drawn; right: the world map and the turn panel).
 // Robots play with simple rules, at the level chosen for each seat (task 13).
 
-import { BUSINESS_PRICE, cardEvery, CHALLENGE_POINTS, SETUP_LENGTHS, CONTINENT_BONUS, VISA_TEST_FACTS, VISA_TEST_PASS, POINTS_NOMAD_BONUS, POINTS_NOMAD_TRIP, POINTS_NEW_AREA, POINTS_NEW_CONTINENT, POINTS_WONDER, WELCOME_BONUS, GO_HOME_POINTS, GO_HOME_TURNS, MOST_BUSINESSES_BONUS, MOST_WONDERS_BONUS, QUIZ_TRIES, ROUTE_KINDS, bigCountryReward, ownsNoBusiness, KRISANN_BIG_COUNTRY_EXTRA, KRISANN_PLANE_PRICE, canRide, TICKET_BUSINESS, TICKET_PRICE, ticketPrice, TOUR_FEE, travelTurns, VISA_PRICE } from '../engine/constants.ts';
+import { BUSINESS_PRICE, cardEvery, CHALLENGE_POINTS, SETUP_LENGTHS, CONTINENT_BONUS, VISA_TEST_FACTS, VISA_TEST_PASS, POINTS_NOMAD_BONUS, POINTS_NOMAD_TRIP, POINTS_NEW_AREA, POINTS_NEW_CONTINENT, POINTS_WONDER, WELCOME_BONUS, GO_HOME_POINTS, GO_HOME_TURNS, MOST_BUSINESS_POINTS_BONUS, MOST_WONDERS_BONUS, QUIZ_TRIES, ROUTE_KINDS, bigCountryReward, ownsNoBusiness, KRISANN_BIG_COUNTRY_EXTRA, KRISANN_PLANE_PRICE, canRide, TICKET_BUSINESS, TICKET_PRICE, ticketPrice, TOUR_FEE, travelTurns, VISA_PRICE } from '../engine/constants.ts';
 import {
-  apply, blockedByMoney, continentReward, citizenAreas, citizenshipOf, needsVisaTest, visaOwner, bookedBy, businessAt, canPayAfterQuiz, destinations, businessValue, businessCount, mostBusinessesBonus, mostWondersBonus, wonderCount, createGame, currentPlayer, entryFees, feeTotal, finalScore, homeFor, landTurnsToCard, legalActions, nomadAlert,
-} from '../engine/engine.ts';
+  apply, blockedByMoney, continentReward, citizenAreas, citizenshipOf, needsVisaTest, visaOwner, bookedBy, businessAt, canPayAfterQuiz, destinations, businessValue, businessCount, mostBusinessPointsBonus, mostWondersBonus, wonderCount, createGame, currentPlayer, entryFees, feeTotal, finalScore, homeFor, landTurnsToCard, legalActions, nomadAlert, skipBlock } from '../engine/engine.ts';
 import { robotAction } from '../engine/normal-robot.ts';
 import { loadGame, saveGame } from '../engine/save.ts';
 import type { Action, Area, BusinessKind, Reward, Challenge, ChallengeResult, ChallengeType, Continent, Deck, DrawnCard, GameState, NomadAlert, Payment, Player, Profile, RobotLevel, RouteKind, SeatKind } from '../engine/types.ts';
@@ -19,16 +18,17 @@ import { shapes50 } from '../maps/shapes50.ts';
 import { shapes100 } from '../maps/shapes100.ts';
 import { centres } from '../maps/centres.ts';
 import { colours } from '../maps/colours.ts';
-import { countryCapital, countryFlag, SURPRISE_FACT, WONDER_NAME, WONDER_PLACE } from './countries.ts';
+import { countryCapital, countryFlag, SURPRISE_FACT, WONDER_NAME, WONDER_PLACE, WONDER_STORY } from './countries.ts';
 import { passportBook, recordLine, recordsBox, type PassportData } from './passport.ts';
 import { COUNTRY_CODE3 } from './passport-codes.ts';
 import { addWin, loadRecords, saveRecords, type WinRecord } from './records.ts';
 import { areaAt, buildGeo, colourAreas, continentBox, glowFor, innerBorders, isOutlying, MAP_NAME, nameLayouts, pad, propSpots, squeeze, svg, unionBox, type Box, type PropKind } from './maps.ts';
-import { airport, busStop, carRental, citizenFlag, monument, pawn, place, port, station } from './props.ts';
+import { airport, busStop, carRental, citizenFlag, forSale, monument, pawn, place, port, station } from './props.ts';
 import { iconEl, iconUse, installIcons, PROFILE_COLOUR } from './icons.ts';
 import { hitchScene, tripScene, wonderScene } from './scenes.ts';
+import { albumSeen, collectCards, gameCards, loadAlbum, postcardOf, startCards } from './postcards.ts';
 import { guideSeen, runGuide } from './tutorial.ts';
-import { play, setMusic, soundOn, startTimer, stopTimer, toggleSound, type SoundName } from './sound.ts';
+import { play, setMusic, setMusicSpeed, soundOn, startTimer, stopTimer, toggleSound, type SoundName } from './sound.ts';
 
 // Players are named by their profile, with its icon and colour (owner's change, after task 14g);
 // before the profiles are chosen they are "Player 1", "Player 2"…
@@ -111,11 +111,15 @@ let continents: Continent[] = [];
 let geo: ReturnType<typeof buildGeo> = new Map();
 let worldBox: Box;
 let areaColour = new Map<string, string>();
-function useMap(m: GameMap): void {
+function drawnMap(m: GameMap) {
   if (!drawn.has(m.id)) {
     const g = buildGeo(m, SHAPES[m.id], centres[m.id]);
     drawn.set(m.id, { geo: g, colour: colours[m.id] ? new Map(Object.entries(colours[m.id])) : colourAreas(m, g) });
   }
+  return drawn.get(m.id)!;
+}
+function useMap(m: GameMap): void {
+  drawnMap(m);
   gameMap = m;
   areaById = new Map(m.areas.map((a) => [a.id, a]));
   continents = [...new Set(m.areas.map((a) => a.continent))];
@@ -160,6 +164,8 @@ let hitched: { stopped: boolean; to: string } | null = null;
 const seenCards = new Set<string>();
 // The Business's "Take citizenship" popup is open (step 2.6; a button and a popup, owner's request).
 let citizenPopup = false;
+// The notice of a tapped action button (owner, 2026-12-30): 'skip' asks before Skip Turn; any other text says why not now.
+let actionNote: { title: string; text: string; skip?: true } | null = null;
 // Until when the next popup waits (POPUP_PAUSE_MS after a popup was closed).
 let pauseUntil = 0;
 let pauseTimer = 0;
@@ -261,9 +267,17 @@ function renderStart(): void {
   const saved = readSave();
   // The guide starts by itself on the very first ▶ Play (owner's request).
   const guide = (after: () => void, doneLabel?: string) => runGuide({
-    app, geo, areaColour, el, button,
+    app, geo, areaColour, el, button, businessChip: () => { const c = el('span', { className: 'chip' }, iconEl('luxury'), ' Luxury ', el('b', { textContent: '13' }), pointsWithBusiness(13, 5).slice(2)); c.style.borderColor = 'var(--gold-bright)'; return c; },
     flag: (country) => { const code = countryFlag(country); return code && FLAGS[code] ? el('img', { className: 'mini-flag', src: FLAGS[code], alt: '' }) : ''; },
-    question: (title, text, options, correct, onAnswer, key, note) => timedQuestion([title], text, options, correct, onAnswer, QUIZ_SECONDS, key, note),
+    question: (title, text, options, correct, onAnswer, key, note, flags) => {
+      const nodes = timedQuestion([title], text, options, correct, onAnswer, QUIZ_SECONDS, key, note);
+      // Flags as answers: the picture instead of the words.
+      if (flags) nodes.find((n) => n.classList.contains('row'))?.querySelectorAll('button').forEach((b, i) => {
+        const code = countryFlag(options[i]);
+        if (code && FLAGS[code]) b.replaceChildren(el('img', { className: 'flag-answer', src: FLAGS[code], alt: `Flag ${i + 1}` }));
+      });
+      return nodes;
+    },
     stopClock: () => { clearInterval(quizTimer); stopTimer(); },
   }, after, doneLabel);
   const play = button('▶ Play', () => (guideSeen() ? renderSetup() : guide(renderSetup)));
@@ -282,14 +296,15 @@ function renderStart(): void {
       // Audit 2.13: an answer popup that was open when the app closed comes back.
       answered = readAnswered(state);
       // Step 2.12 J6: Halfway and the last five turns are not shown again when their round has passed.
-      for (const m of milestones(state.totalRounds)) if (state.round > m.round) seenCards.add(m.key);
+      for (const m of milestones(state.totalRounds)) if (state.round > m.round) for (const k of [m.key, ...state.players.map((p) => `${m.key}-${p.seat}`)]) seenCards.add(k);
       render();
     })
     : null;
   app.replaceChildren(
     el('section', { className: 'poster' },
       POSTER ? el('img', { src: POSTER, alt: "Kris Ann's Journey" }) : title(),
-      el('div', { className: 'poster-buttons' }, play, resume ?? '', howTo, records, soundButton()),
+      el('div', { className: 'poster-buttons' }, play, resume ?? '', howTo, records,
+        el('div', { className: 'poster-pair' }, button('📮 Postcards', () => openOverlay(albumBox())), soundButton())),
       el('footer', { className: 'poster-legal' },
         el('p', {}, legalLink('privacy'), legalLink('copyright')),
         el('p', { textContent: '© 2026 Connect AL. All rights reserved.' }))),
@@ -385,6 +400,8 @@ function renderSetup(): void {
       resetScreen();
       clearClock();
       writeAnswered(null, null);
+      try { localStorage.removeItem(LEARNED_KEY); } catch { /* not kept */ }
+      startCards();
       useMap(mapFor(turns));
       state = createGame({ seats, seed }, gameMap);
       render();
@@ -622,13 +639,21 @@ function act(action: Action): void {
   const before = state;
   state = apply(state, gameMap, action);
   const after = state.players[mover.seat];
+  // Every new area of a person puts its postcard in the album.
+  collectCards(state.players.flatMap((p, i) => (p.kind === 'human' ? p.visitedAreas.filter((a) => !before.players[i].visitedAreas.includes(a)) : [])));
   const lines: string[] = [];
   stopTimer();
   clearClock();
   if (mover.kind === 'human') {
     moveSound(action, state.payments.some((p) => p.from === mover.seat && (p.reason === 'buy' || p.reason === 'sale')));
     answered = answerResult(before, state, action);
-    if (answered) writeAnswered(state, answered);
+    if (answered) {
+      writeAnswered(state, answered);
+      const asked = quiz ? { to: quiz.to, text: factFor(quiz.to, quiz.question.text) }
+        : before.visa ? { to: before.visa.to, text: factFor(before.visa.to, before.visa.questions[before.visa.answers.length].text) } : null;
+      const c = before.challenge;
+      noteLearned({ seat: mover.seat, ok: answered.ok, text: asked ? asked.text : c ? challengeFact(c) : '', country: asked ? factCountry(asked.to, asked.text) : c ? c.flag ?? c.options[c.correct] : '' });
+    }
     if (action.type === 'hitchhike' && state.hitchhiked) hitched = { stopped: state.hitchhiked.stopped, to: action.to };
   } else if (action.type === 'walk') {
     play('walk');
@@ -715,6 +740,7 @@ function act(action: Action): void {
   if (mover.kind === 'human' && lines.length > 0) newsNow = true;
   pendingFees = null;
   selling = false;
+  actionNote = null;
   citizenPopup = false;
   zoom = null;
   pickedStart = null;
@@ -850,10 +876,10 @@ function incomeLine(s: GameState, p: Payment): { seat: number; text: string } | 
 function scoreDetail(s: GameState, seat: number): string {
   const p = s.players[seat];
   const owned = businessCount(s.businesses, seat);
-  const most = mostBusinessesBonus(s.businesses, seat);
+  const most = mostBusinessPointsBonus(s.businesses, seat);
   const wonders = mostWondersBonus(s.players, s.businesses, seat);
   return [`${p.points} travel`, `${businessValue(s, seat)} from businesses`,
-    ...(most ? [`${most} for the most businesses`] : []), ...(wonders ? [`${wonders} for the most wonders`] : [])].join(' + ')
+    ...(most ? [`${most} for the most Business Points`] : []), ...(wonders ? [`${wonders} for the most wonders`] : [])].join(' + ')
     + `; ${owned === 1 ? '1 business' : `${owned} businesses`}, ${plural(wonderCount(s.businesses, p), 'wonder')}`;
 }
 function rankKey(s: GameState, p: Player): number[] {
@@ -863,7 +889,7 @@ function placeOf(s: GameState, p: Player): number {
   const better = (a: number[], b: number[]) => { for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] > b[i]; return false; };
   return 1 + s.players.filter((o) => better(rankKey(s, o), rankKey(s, p))).length;
 }
-const BONUS_RULE = `Most businesses: +${MOST_BUSINESSES_BONUS}. Most wonders visited: +${MOST_WONDERS_BONUS}. If players tie for the most, nobody gets that bonus.`;
+const BONUS_RULE = `Most Business Points: +${MOST_BUSINESS_POINTS_BONUS}. Most wonders visited: +${MOST_WONDERS_BONUS}. If players tie for the most, nobody gets that bonus.`;
 const TIE_RULE = `${BONUS_RULE} Equal points? More businesses wins, then more continents, then more areas.`;
 
 // The end of the game: the winner popup (step 2.10 design, owner). Left: the trophy, the title, a cheer for
@@ -916,15 +942,18 @@ function finishPopup(s: GameState): HTMLElement {
         const passport = p.kind === 'human'
           ? [button('🛂 Passport', () => openOverlay(passportBook(passportData(s, p, date), closeOverlay)))]
           : [];
-        if (passport[0]) passport[0].className = 'ppb';
+        if (p.kind === 'human') passport.push(button('🧠 What I learned', () => openOverlay(learnedBox(p))));
+        for (const b of passport) b.className = 'ppb';
         return el('li', { className: place === 1 ? 'first' : '' },
           el('div', {},
             el('span', { className: 'medal', textContent: ['🥇', '🥈', '🥉'][place - 1] ?? `${place}.` }),
             ' ', dot(seat), ` ${nameOf(seat)}${p.kind === 'robot' ? ' 🤖' : ''}: `, el('b', { textContent: plural(finalScore(s, p), 'point') }),
             el('small', { textContent: scoreDetail(s, seat).replace('; ', ' · ') })),
-          ...passport);
+          el('div', { className: 'ppbs' }, ...passport));
       })),
-      el('div', { className: 'row' }, again, records)));
+      ),
+    el('div', { className: 'row fin-buttons' }, again, records, ...(gameCards().length > 0
+      ? [button('📮 New postcards', () => openOverlay(albumBox(gameCards())))] : [])));
 }
 
 // Step 2.10: each person's win goes into the records on this device once per game (robots never).
@@ -1005,7 +1034,7 @@ function wonderPoster(s: GameState, me: Player, actions: Action[], seen: () => v
   let offer: string;
   let buttons: HTMLElement[];
   if (buy) {
-    offer = `Nobody runs its Guided Tours yet. Buy them now for ${price}: every other player who visits ${name} pays you a ${TOUR_FEE}-point tour fee, and the tours count ${price} at the end. Or leave them and travel on.`;
+    offer = `Nobody runs its Guided Tours yet. Buy them now for ${price}: every other player who visits ${name} pays you a ${TOUR_FEE}-point tour fee. ${toBusinessPoints(BUSINESS_PRICE.tours)} Or leave them and travel on.`;
     const yes = button(`🏛️ Buy the tours · ${price}`, () => { seen(); act(buy); });
     yes.className = 'primary';
     buttons = [yes, button('Not now', close)];
@@ -1019,9 +1048,10 @@ function wonderPoster(s: GameState, me: Player, actions: Action[], seen: () => v
     buttons = [ok];
   }
   const title = name.replace(/^the /, '');
-  return el('div', { className: 'trip-turn' }, wonderScene(area), el('div', { className: 'trip-text' },
+  return el('div', { className: 'trip-turn wonder-turn' }, wonderScene(area), el('div', { className: 'trip-text' },
     el('h1', { className: 'title wonder-name', textContent: title }),
     el('p', { className: 'wonder-where', textContent: WONDER_PLACE[area] ?? '' }),
+    el('p', { className: 'wonder-story', textContent: WONDER_STORY[area] ?? '' }),
     el('h2', { textContent: `🏛️ ${nameOf(me.seat)}, you reached a wonder!` }),
     el('p', {}, el('span', { className: 'wonder-points', textContent: `+${plural(POINTS_WONDER, 'point')}` }), ` just for visiting ${name}! ${WONDERS_RULE}`),
     el('p', { className: 'small', textContent: offer }),
@@ -1034,6 +1064,134 @@ const milestones = (total: number) => [
   { key: 'milestone-half', round: total / 2 + 1, title: '🧭 Halfway there!', text: `Half of your journey is already behind you: ${total / 2} more turns to go. Think about where you still want to go!` },
   { key: 'milestone-last', round: total - 4, title: '⏳ The last five turns!', text: 'These are the last five turns of the journey. Make them count: new areas, wonders and the continents you still need!' },
 ];
+
+// ---------- postcards (owner, 2026-12-30) ----------
+
+// Every area of the three maps once, with the map it is drawn from (the shortest game that has it).
+const cardAreas = [30, 50, 100].map((n) => mapFor(n as GameLength)).reduce((all, m) => {
+  for (const a of m.areas) if (!all.has(a.id)) all.set(a.id, { area: a, map: m });
+  return all;
+}, new Map<string, { area: Area; map: GameMap }>());
+
+// One postcard: the area's shape (or its wonder), the flag as a stamp and a fact. `small`: only the picture, for the album.
+function postcard(id: string, small = false, isNew = false): HTMLElement {
+  const { area, map } = cardAreas.get(id)!;
+  const { fact, pictures } = postcardOf(id, map.facts?.[id] ?? []);
+  const { geo: shapes, colour } = drawnMap(map);
+  const { core, path } = shapes.get(id)!;
+  const k = squeeze(core);
+  const m = 0.06 * Math.max(core.w * k, core.h);
+  const picture = area.wonder ? wonderScene(id)
+    : svg('svg', { viewBox: `${core.x * k - m} ${core.y - m} ${core.w * k + 2 * m} ${core.h + 2 * m}`, class: 'pcard-shape' },
+      svg('path', { transform: `scale(${k} 1)`, d: path, fill: colour.get(id)!, stroke: '#fff', 'stroke-width': 1.5, 'vector-effect': 'non-scaling-stroke' }));
+  const names = area.countries ?? [];
+  const code = countryFlag(names.find((c) => fact.includes(c)) ?? names[0] ?? '');
+  const front = el('div', { className: `pcard-front c-${area.continent.replace(' ', '-')}` }, picture,
+    area.wonder ? '' : el('span', { className: 'pcard-icons', textContent: pictures }),
+    el('div', { className: 'pcard-hello' }, small ? '' : el('small', { textContent: 'Greetings from' }), el('b', { textContent: area.name })));
+  return el('div', { className: `pcard${small ? ' small' : ''}${isNew ? ' new' : ''}` }, front,
+    small ? '' : el('div', { className: 'pcard-back' },
+      code && FLAGS[code] ? el('img', { className: 'pcard-stamp', src: FLAGS[code], alt: '' }) : '', el('span', { className: 'pcard-mark', textContent: 'KAJ' }),
+      el('p', { textContent: fact })),
+    isNew ? el('span', { className: 'pcard-new', textContent: 'NEW' }) : '');
+}
+// One big card over everything; `back`: what Close returns to (the album), or nothing.
+function cardPopup(id: string, back?: () => void): HTMLElement {
+  const shut = button('✕ Close', back ?? closeOverlay);
+  shut.className = 'pp-x';
+  return el('div', { className: 'modal-back pp-back' }, postcard(id), shut);
+}
+// The album. With `only` (the end of a game): just those cards. On the home page: all, by continent, the missing ones as "?".
+function albumBox(only?: string[], tab?: Continent): HTMLElement {
+  const album = loadAlbum();
+  const all = [...cardAreas.values()].map((x) => x.area);
+  const tabs = [...new Set(all.map((a) => a.continent))];
+  const shown = tab ?? tabs.find((c) => all.some((a) => a.continent === c && album[a.id] === 1)) ?? tabs[0];
+  const list = only ? only.map((id) => cardAreas.get(id)!.area) : all.filter((a) => a.continent === shown).sort((a, b) => (album[b.id] ?? -1) - (album[a.id] ?? -1)); // the new ones first, the missing ones last
+  const again = () => openOverlay(albumBox(only, shown));
+  const close = button('✕ Close', () => { if (!only) albumSeen(); closeOverlay(); });
+  close.className = 'pp-x';
+  return el('div', { className: 'modal-back pp-back' }, el('div', { className: 'modal card gold album' },
+    el('h2', { className: 'big-title', textContent: only ? `📮 New postcards · ${only.length}` : `📮 Postcards · ${Object.keys(album).length} of ${all.length}` }),
+    only ? '' : el('div', { className: 'pp-tabs' }, ...tabs.map((c) => {
+      const of = all.filter((a) => a.continent === c);
+      const b = button(`${c.replace('North ', 'N. ').replace('South ', 'S. ')} ${of.filter((a) => a.id in album).length}/${of.length}`, () => openOverlay(albumBox(undefined, c)));
+      if (c === shown) b.className = 'on';
+      if (of.some((a) => album[a.id] === 1)) b.classList.add('has-new');
+      return b;
+    })),
+    el('div', { className: 'album-grid' }, ...list.map((a) => {
+      if (!only && !(a.id in album)) return el('div', { className: 'pcard small none' }, el('span', { textContent: '?' }), el('b', { textContent: a.name }));
+      const b = el('button', { className: 'album-card', title: `Postcard from ${a.name}` }, postcard(a.id, true, !only && album[a.id] === 1));
+      b.addEventListener('click', () => openOverlay(cardPopup(a.id, again)));
+      return b;
+    }))), close);
+}
+
+// The last five turns (owner, 2026-12-30): the ranking now, and one true tip for this player.
+function lastFiveBox(s: GameState, me: Player): HTMLElement[] {
+  const order = [...s.players].sort((a, b) => placeOf(s, a) - placeOf(s, b));
+  const mine = finalScore(s, me);
+  const best = Math.max(...s.players.filter((p) => p !== me).map((p) => finalScore(s, p)));
+  const gap = mine > best ? `You lead by ${plural(mine - best, 'point')}!` : mine === best ? 'You share the lead!' : `You are ${plural(best - mine, 'point')} behind the leader.`;
+  return [el('ol', { className: 'last-five' }, ...order.map((p) => el('li', { className: p === me ? 'me' : '' },
+    `${['🥇', '🥈', '🥉'][placeOf(s, p) - 1] ?? `${placeOf(s, p)}.`} `, dot(p.seat), ` ${nameOf(p.seat)}${p.kind === 'robot' ? ' 🤖' : ''} `, el('b', { textContent: String(finalScore(s, p)) })))),
+  el('p', {}, el('b', { textContent: gap })),
+  el('p', { textContent: `💡 ${lastTip(me, s.totalRounds - s.round + 1)}` })];
+}
+// The nearest big reward still open: a big country with one part left, a continent with one or two areas left, a wonder next door.
+function lastTip(me: Player, turns: number): string {
+  const left = (all: Area[]) => all.filter((a) => !me.visitedAreas.includes(a.id));
+  // Only places this player can still walk to in the turns left.
+  const near = new Map<string, number>(me.area ? [[me.area, 0]] : []);
+  for (const [id, steps] of near) for (const n of areaById.get(id)!.neighbours) if (!near.has(n)) near.set(n, steps + 1);
+  const inReach = (all: Area[]) => all.reduce((sum, a) => sum + (near.get(a.id) ?? 99), 0) <= turns;
+  for (const country of new Set(gameMap.areas.flatMap((a) => (a.bigCountry ? [a.bigCountry] : [])))) {
+    const all = gameMap.areas.filter((a) => a.bigCountry === country);
+    const todo = left(all);
+    if (todo.length === 1 && inReach(todo) && !me.bigCountries.includes(country)) return `Visit ${todo[0].name} to finish ${country === 'United States' ? 'the USA' : country}: +${bigCountryReward(me.profile, all.length)}!`;
+  }
+  for (const c of new Set(gameMap.areas.map((a) => a.continent))) {
+    const todo = left(gameMap.areas.filter((a) => a.continent === c));
+    if (todo.length > 0 && todo.length <= 2 && inReach(todo) && !me.fullContinents.includes(c)) return `Only ${todo.map((a) => a.name).join(' and ')} left in ${c}: +${continentReward(gameMap, c)} for all of it!`;
+  }
+  const wonder = left(gameMap.areas).filter((a) => a.wonder && inReach([a])).sort((a, b) => near.get(a.id)! - near.get(b.id)!)[0];
+  if (wonder) return `${capital(WONDER_NAME[wonder.id] ?? 'A new wonder')} is ${plural(near.get(wonder.id)!, 'step')} away!`;
+  const fresh = left(gameMap.areas).filter((a) => inReach([a])).sort((a, b) => near.get(a.id)! - near.get(b.id)!)[0];
+  if (fresh) return `The nearest new area is ${fresh.name}, ${plural(near.get(fresh.id)!, 'step')} away. A plane or ship can be faster!`;
+  return 'Choose new areas: an old area gives 0 points.';
+}
+
+// What each person learned (owner, 2026-12-30): the facts behind their own questions, kept on the device for this game.
+const LEARNED_KEY = 'kaj-learned';
+interface Learned { seat: number; ok: boolean; text: string; country: string }
+const readLearned = (): Learned[] => { try { return JSON.parse(localStorage.getItem(LEARNED_KEY) ?? '[]') as Learned[]; } catch { return []; } };
+function noteLearned(entry: Learned): void {
+  if (!entry.text) return;
+  try { localStorage.setItem(LEARNED_KEY, JSON.stringify([...readLearned().filter((x) => x.seat !== entry.seat || x.text !== entry.text), entry])); } catch { /* not kept */ }
+}
+// The country a fact is about, for its flag: the one it names, or the area's only one ('' if neither).
+function factCountry(area: string, text: string): string {
+  const all = areaById.get(area)!.countries ?? [];
+  return all.find((c) => text.includes(c)) ?? (all.length === 1 ? all[0] : '');
+}
+// Three facts: first the wrong answers, then the right ones (the newest first), then facts of countries visited.
+function learnedFacts(p: Player): Learned[] {
+  const own = readLearned().filter((x) => x.seat === p.seat).reverse();
+  const extra = p.visitedAreas.flatMap((a) => { const f = gameMap.facts?.[a]?.[0]; return f ? [{ seat: p.seat, ok: true, text: f.text, country: factCountry(a, f.text) }] : []; });
+  return [...own.filter((x) => !x.ok), ...own.filter((x) => x.ok), ...extra].filter((x, i, all) => all.findIndex((y) => y.text === x.text) === i).slice(0, 3);
+}
+function learnedBox(p: Player): HTMLElement {
+  const shut = button('✕ Close', closeOverlay);
+  shut.className = 'pp-x';
+  return el('div', { className: 'modal-back pp-back' }, el('div', { className: 'modal card gold learned' },
+    el('h2', { className: 'big-title', textContent: '🧠 What I learned' }),
+    el('p', { className: 'small', textContent: `${nameOf(p.seat)}'s journey: ${plural(p.visitedAreas.length, 'area')}` }),
+    ...learnedFacts(p).map((x) => {
+      const code = countryFlag(x.country);
+      return el('div', { className: 'learned-fact' }, code && FLAGS[code] ? el('img', { src: FLAGS[code], alt: '' }) : el('span', { className: 'learned-icon', textContent: '💡' }), el('span', { textContent: x.text }));
+    })), shut);
+}
 
 // "Who was paid", after a move.
 function paymentNote(p: Payment): string {
@@ -1053,11 +1211,50 @@ function paymentNote(p: Payment): string {
         : `${from}'s ${p.amount}-point ticket went to ${to}, owner of the ${business}.`;
     }
     case 'sale':
-      return `🤝 ${from} bought ${to}'s ${BUSINESS_ICON[p.business!]} ${BUSINESS_NAME[p.business!]} in ${where} for ${plural(p.amount, 'point')}. It now earns for ${from}, and counts ${plural(p.amount, 'point')} at the end.`;
+      return `🤝 ${from} bought ${to}'s ${BUSINESS_ICON[p.business!]} ${BUSINESS_NAME[p.business!]} in ${where} for ${plural(p.amount, 'point')}. It now earns for ${from}. ${toBusinessPoints(p.amount, `${from}'s`)}`;
     case 'buy':
-      return `${BUSINESS_ICON[p.business!]} ${from} bought the ${BUSINESS_NAME[p.business!]} in ${where} for ${plural(p.amount, 'point')}: ${BUSINESS_EARNS[p.business!].replace('you', from)}. It counts ${plural(p.amount, 'point')} at the end.`;
+      return `${BUSINESS_ICON[p.business!]} ${from} bought the ${BUSINESS_NAME[p.business!]} in ${where} for ${plural(p.amount, 'point')}: ${BUSINESS_EARNS[p.business!].replace('you', from)}. ${toBusinessPoints(p.amount, 'The')}`;
   }
 }
+
+// The action buttons (owner, 2026-12-30): always in their own row between the world map and the info, which scrolls below
+// them. A button that can't be used now is dimmed; a tap on it says why.
+function actionRow(s: GameState, actions: Action[], isRobot: boolean): HTMLElement {
+  const me = currentPlayer(s);
+  const mine = !isRobot && !hold && me.kind === 'human';
+  const one = (icon: string, text: string, on: boolean, whyNot: () => { title: string; text: string }, use: () => void) => {
+    const b = el('button', { className: mine && on ? '' : 'off' }, el('span', { textContent: icon }), el('span', { textContent: text }));
+    b.setAttribute('aria-disabled', String(!(mine && on)));
+    b.addEventListener('click', () => {
+      popup = null;
+      if (mine && on) use();
+      else actionNote = mine ? whyNot() : { title: '⏳ Wait for your turn', text: 'You can use this button on your own turn.' };
+      render();
+    });
+    return b;
+  };
+  const owned = s.businesses.filter((b) => b.owner === me.seat).length;
+  const block = skipBlock(s, gameMap);
+  return el('div', { className: 'action-row' },
+    one('💰', 'Sell Business', actions.some((a) => a.type === 'sell'), () => ({ title: '🚫 You can’t sell now', text:
+      ownsNoBusiness(me.profile) ? 'Kris Ann never owns a business.'
+      : owned === 0 ? 'You have no business to sell.'
+      : s.offeredThisTurn ? 'You already made an offer this turn. One offer per turn.'
+      : 'No other player can buy your business now.' }), () => { selling = true; }),
+    ...(me.profile === 'business' ? [one('🛂', 'Get 2nd Citizenship', actions.some((a) => a.type === 'buyCitizenship'), () => ({ title: '🚫 No 2nd citizenship here', text:
+      me.bought ? 'You already have your 2nd citizenship. It can be taken only once.' : 'Another traveller calls this country home, or it is already yours. Try in another country.' }), () => { citizenPopup = true; })] : []),
+    one('😴', 'Skip Turn', block === null, () => (block === 'twice'
+      ? { title: '🚫 You can’t skip two turns in a row', text: 'You skipped your last turn. This time you must travel.' }
+      : { title: '🚫 You can’t skip this turn', text: 'You can’t skip during a trip or right after losing a turn.' }),
+    () => { actionNote = { title: '😴 You decided not to travel this turn', text: `You stay in ${me.area ? areaById.get(me.area)!.name : 'your place'} and do nothing. Next turn you must travel.`, skip: true }; }));
+}
+
+// The player's sale offers, one button each.
+function saleButtons(actions: Action[]): HTMLElement[] {
+  return actions.flatMap((a) => (a.type === 'sell'
+    ? [button(`Sell ${BUSINESS_ICON[a.business]} ${BUSINESS_NAME[a.business]} in ${areaById.get(a.area)!.name} to ${nameOf(a.to)} for ${BUSINESS_PRICE[a.business]}`, () => act(a))] : []));
+}
+const SALE_RULE = 'Sell at the price it was bought for: your Business Points 🏢 turn back into points. The buyer says yes or no; your turn goes on. One offer per turn.';
 
 // Moves into an area with fees or a visa test ask first: "entering costs a 2-point visa / 1-point tour fee".
 function go(action: Action): void {
@@ -1115,12 +1312,17 @@ function render(): void {
   } else {
     const header = el('header', {},
       title('strong'),
-      el('span', { className: 'round', textContent: s.phase === 'play' || s.phase === 'finished' ? `Round ${s.round} / ${s.totalRounds}` : 'Getting ready' }),
+      s.phase === 'play' && s.round > s.totalRounds - 5
+        ? el('span', { className: 'round last', textContent: s.round === s.totalRounds ? '🏁 Last turn!' : `⏳ ${s.totalRounds - s.round + 1} turns left` })
+        : el('span', { className: 'round', textContent: s.phase === 'play' || s.phase === 'finished' ? `Round ${s.round} / ${s.totalRounds}` : 'Getting ready' }),
       renderChips(s),
       soundButton(),
       button('New game', renderSetup));
+    setMusicSpeed(s.phase === 'play' && s.round > s.totalRounds - 5 ? 1.12 : 1);
     const side = el('div', { className: 'side' });
     if (s.phase !== 'chooseStart') side.append(renderWorld(s));
+    if (s.phase === 'play') { side.classList.add('fixed'); side.append(actionRow(s, actions, isRobot)); }
+    const pinned = side.children.length; // the world map and the action buttons stay; the rest scrolls
     if (detailArea) side.append(renderAreaDetails(s, detailArea));
     if (shownPlayer !== null) side.append(playerCard(s, shownPlayer));
     if (hold) {
@@ -1137,6 +1339,7 @@ function render(): void {
       const people = s.players.filter((p) => p.kind === 'human' && p.profile);
       for (const p of people) side.append(profileNote(p.profile!, people.length > 1 ? nameOf(p.seat) : ''));
     }
+    if (s.phase === 'play') side.append(el('div', { className: 'side-info' }, ...[...side.children].slice(pinned)));
     app.replaceChildren(el('div', { className: 'game' }, header,
       el('div', { className: 'board' },
         el('div', { className: 'left' }, s.phase === 'chooseStart' ? renderStartMap(s, isRobot) : renderAreaView(s, isRobot)),
@@ -1164,6 +1367,10 @@ function render(): void {
   }
 }
 
+// Business Points (owner, 2026-12-30): what a player's businesses cost, shown beside the points: "13 +🏢5=18". They count at the end.
+const pointsWithBusiness = (points: number, value: number) => `${points} +🏢${value}=${points + value}`;
+const toBusinessPoints = (n: number, whose = 'Your') => `${whose} ${plural(n, 'point')} ${n === 1 ? 'turns' : 'turn'} into ${plural(n, 'Business Point')} 🏢.`;
+
 // One small chip per player in the top bar; tapping it opens the full player card.
 function renderChips(s: GameState): HTMLElement {
   const me = hold ? s.players[hold.seat] : currentPlayer(s);
@@ -1174,7 +1381,7 @@ function renderChips(s: GameState): HTMLElement {
     const chip = el('button', { className: 'chip' + (p === me && s.phase !== 'finished' ? ' active' : '') + (shownPlayer === seat ? ' open' : ''), title: 'Show details' },
       dot(seat), ` ${shortOf(seat)}`, p.kind === 'robot' ? el('span', { className: 'bot', textContent: ' 🤖' }) : '', ' ', el('b', { textContent: String(points) }),
       // Owner (step 2.12 J6): points + businesses = their total; the most-businesses bonus only in the final ranking.
-      businessValue(s, seat) && s.phase !== 'finished' ? ` +🏢${businessValue(s, seat)}=${p.points + businessValue(s, seat)}` : '');
+      businessValue(s, seat) && s.phase !== 'finished' ? pointsWithBusiness(p.points, businessValue(s, seat)).slice(String(p.points).length) : '');
     chip.style.borderColor = colourOf(seat);
     chip.addEventListener('click', () => { shownPlayer = shownPlayer === seat ? null : seat; render(); });
     return chip;
@@ -1190,7 +1397,7 @@ function playerCard(s: GameState, seat: number): HTMLElement {
       button('✕', () => { shownPlayer = null; render(); })),
     el('div', { className: 'points', textContent: s.phase === 'finished'
       ? plural(finalScore(s, p), 'point')
-      : `${plural(p.points, 'point')}${businessValue(s, seat) ? ` + 🏢 ${businessValue(s, seat)}` : ''}` }),
+      : `${plural(p.points, 'point')}${businessValue(s, seat) ? ` + 🏢 ${plural(businessValue(s, seat), 'Business Point')}` : ''}` }),
     el('div', { className: 'small', textContent: `📍 ${area}${p.home ? ` · 🏠 Home: ${areaById.get(p.home)!.name}` : ''}` }),
     el('div', { className: 'small', textContent: p.citizenship
       ? `🛂 Citizen of ${citizenshipName(p.citizenship)}${p.bought ? ` and ${citizenshipName(p.bought)}` : ''}`
@@ -1260,7 +1467,7 @@ function renderTurn(s: GameState, actions: Action[], isRobot: boolean): HTMLElem
       return box;
     }
     box.append(el('h2', {}, buyer, `: ${nameOf(o.from)} offers you ${what} for ${plural(o.price, 'point')}`),
-      el('p', { textContent: `If you buy it, ${BUSINESS_EARNS[o.business]}, and it counts ${plural(o.price, 'point')} for you at the end. You have ${plural(s.players[o.to].points, 'point')}.` }),
+      el('p', { textContent: `If you buy it, ${BUSINESS_EARNS[o.business]}. ${toBusinessPoints(o.price)} You have ${plural(s.players[o.to].points, 'point')}.` }),
       el('div', { className: 'row' }, ...actions.map((a) => a.type === 'sellAnswer'
         ? button(a.accept ? `Yes, buy it (−${o.price})` : 'No, thanks', () => act(a)) : '')));
     return box;
@@ -1364,26 +1571,26 @@ function renderTurn(s: GameState, actions: Action[], isRobot: boolean): HTMLElem
     }
     // Title, then the action buttons, then the guide (owner's order, task 14 B2).
     box.append(el('h2', {}, who, `, you are in ${here.name}`));
+    const see = button('See Postcard', () => openOverlay(cardPopup(here.id)));
+    // Only for a card new to the album, and only for the person who brought it (nobody else had been here).
+    if (me.kind === 'human' && me.visitedAreas[me.visitedAreas.length - 1] === here.id && gameCards().includes(here.id)
+      && !s.players.some((p) => p !== me && p.kind === 'human' && p.visitedAreas.includes(here.id))) box.append(el('p', { className: 'small postcard-note' }, `📮 Postcard from ${here.name} `, see));
     if (actions.some((a) => a.type === 'blocked' || a.type === 'goHome') && blockedByMoney(s, gameMap, me)) {
       const homeName = areaById.get(homeFor(s, gameMap, me))!.name;
       const left = GO_HOME_TURNS - 1 - me.broke;
       box.append(el('p', { className: 'note', textContent: left <= 0
         ? `🏠 Your money has run out: you go home to ${homeName}, free of any fees, and get +${GO_HOME_POINTS} to start again.`
-        : `💸 Out of money! You can't pay to enter any area or to board. ${s.businesses.some((b) => b.owner === me.seat) ? 'Sell a business to another player (💰 below), or wait for luck.' : 'Wait for luck.'} ${left === 1 ? 'Next turn' : `In ${left} turns`}, if you still can't pay, you go home to ${homeName} (+${GO_HOME_POINTS} to start again).` }));
+        : `💸 Out of money! You can't pay to enter any area or to board. ${s.businesses.some((b) => b.owner === me.seat) ? 'Sell a business to another player (💰 Sell Business), or wait for luck.' : 'Wait for luck.'} ${left === 1 ? 'Next turn' : `In ${left} turns`}, if you still can't pay, you go home to ${homeName} (+${GO_HOME_POINTS} to start again).` }));
     } else if (me.points === 0 && actions.some((a) => a.type === 'sell')) {
       // Step 2.7 (owner): with 0 points and a business to sell, a reminder that selling brings points.
       const owned = s.businesses.filter((b) => b.owner === me.seat).length;
-      box.append(el('p', { className: 'note', textContent: `💰 You have 0 points, but you own ${owned === 1 ? '1 business' : `${owned} businesses`}. You can sell one to another player (💰 below) to get points back.` }));
+      box.append(el('p', { className: 'note', textContent: `💰 You have 0 points, but you own ${owned === 1 ? '1 business' : `${owned} businesses`}. You can sell one to another player (💰 Sell Business) to get points back.` }));
     }
     const waiting = waitingNote(s);
     if (waiting) box.append(el('p', { className: 'small', textContent: waiting }));
     const warning = lastTryWarning(s, plainActions(actions));
     if (warning) box.append(el('p', { className: 'note', textContent: warning }));
     const row = el('div', { className: 'row' });
-    // Step 2.6: the Business's free 2nd citizenship, of the area it stands in.
-    if (actions.some((a) => a.type === 'buyCitizenship')) {
-      row.append(button(`🛂 Take citizenship of ${citizenshipName(citizenshipAreasOf(here.id))}…`, () => { citizenPopup = true; render(); }));
-    }
     // Walking, planes, ships and buying are on the map (owner's choice, task 14 B1).
     for (const a of plainActions(actions)) {
       if (a.type === 'blocked') {
@@ -1392,13 +1599,15 @@ function renderTurn(s: GameState, actions: Action[], isRobot: boolean): HTMLElem
         row.append(button(`🏠 Go home to ${areaById.get(homeFor(s, gameMap, me))!.name}`, () => act(a)));
       }
     }
+    // Selling and the 2nd citizenship are in the action buttons (owner, 2026-12-30). A blocked player's popup covers them, so
+    // it has its own sell button.
+    const stuck = actions.some((a) => a.type === 'blocked' || a.type === 'goHome');
     const sales = actions.filter((a) => a.type === 'sell');
-    if (sales.length > 0 && !selling) row.append(button('💰 Sell a business…', () => { selling = true; render(); }));
-    box.append(row);
-    if (selling) {
-      box.append(el('p', { className: 'small', textContent: 'Sell at the price it was bought for. The buyer says yes or no; your turn goes on. One offer per turn.' }),
-        el('div', { className: 'row' }, ...sales.map((a) => a.type === 'sell'
-          ? button(`Sell ${BUSINESS_ICON[a.business]} ${BUSINESS_NAME[a.business]} in ${areaById.get(a.area)!.name} to ${nameOf(a.to)} for ${BUSINESS_PRICE[a.business]}`, () => act(a)) : ''),
+    if (stuck && sales.length > 0 && !selling) row.append(button('💰 Sell Business', () => { selling = true; render(); }));
+    if (row.children.length > 0) box.append(row);
+    if (stuck && selling) {
+      box.append(el('p', { className: 'small', textContent: SALE_RULE }),
+        el('div', { className: 'row' }, ...saleButtons(actions),
         button('Cancel', () => { selling = false; render(); })));
     }
     box.append(
@@ -2155,8 +2364,8 @@ function renderModal(s: GameState, actions: Action[], isRobot: boolean): Modal |
   if (s.phase === 'play' && me.kind === 'human' && !isRobot && !seenCards.has(bizKey) && !infoOff('business') && actions.some((a) => a.type === 'buy')) {
     return info('business', '🏢 You can buy a business!', [
       'When other players use your business, they pay you.',
-      'You lose no points: each business counts its price at the end.',
-      `Own more businesses than anyone else: +${MOST_BUSINESSES_BONUS} at the end. A tie gives no bonus.`,
+      `Your points turn into Business Points 🏢, like this: ${pointsWithBusiness(13, 5)}. They count at the end, but you can’t buy tickets with them unless you sell the business.`,
+      `Most Business Points of all players: +${MOST_BUSINESS_POINTS_BONUS} at the end. A tie gives no bonus.`,
     ], () => { seenCards.add(bizKey); render(); });
   }
   const homeKey = `homeinfo-${s.round}-${me.seat}`;
@@ -2198,12 +2407,13 @@ function renderModal(s: GameState, actions: Action[], isRobot: boolean): Modal |
   }
   // Halfway and the last five turns, on a person's turn.
   if (s.phase === 'play' && !isRobot && me.kind === 'human') {
-    const due = milestones(s.totalRounds).filter((m) => s.round >= m.round && !seenCards.has(m.key));
+    // The last five turns: one popup for each person, with their own place and tip.
+    const due = milestones(s.totalRounds).map((m) => (m.key === 'milestone-last' ? { ...m, key: `${m.key}-${me.seat}` } : m)).filter((m) => s.round >= m.round && !seenCards.has(m.key));
     if (due.length > 0) {
       const m = due[due.length - 1];
       return { turn: false, node: wrap(el('div', { className: 'milestone' },
         el('h2', { className: 'big-title', textContent: m.title }),
-        el('p', { textContent: m.text }),
+        ...(m.key.startsWith('milestone-last') ? lastFiveBox(s, me) : [el('p', { textContent: m.text })]),
         el('p', { className: 'small', textContent: `Round ${s.round} of ${s.totalRounds}.` }),
         ok(() => { for (const x of due) seenCards.add(x.key); render(); }, "Let's go!")), 'gold'), sound: 'milestone', soundKey: m.key };
     }
@@ -2225,6 +2435,19 @@ function renderModal(s: GameState, actions: Action[], isRobot: boolean): Modal |
         ? 'The Digital Nomad has no citizenship: you pay visas, but get none. If you are ever sent home, you come back here.'
         : `You will be a citizen of ${citizenshipName(citizenshipAreasOf(pickedStart))}: other players need a visa to come in. If you are ever sent home, you come back here.` }),
       el('div', { className: 'row' }, start, button('Choose again', () => { pickedStart = null; detailArea = null; render(); })))) };
+  }
+  // The action buttons' popups (owner, 2026-12-30): why not now, Skip Turn, and the list of sale offers.
+  if (actionNote && s.phase === 'play') {
+    const note = actionNote;
+    const shut = () => { actionNote = null; render(); };
+    const yes = note.skip ? button('😴 Skip turn', () => act({ type: 'skip' })) : button('OK', shut);
+    yes.className = 'primary';
+    return { turn: false, node: wrap(el('div', {}, el('h2', { textContent: note.title }), el('p', { textContent: note.text }),
+      el('div', { className: 'row' }, yes, note.skip ? button('Cancel', shut) : '')), 'event') };
+  }
+  if (selling && !isRobot && s.phase === 'play' && !actions.some((a) => a.type === 'blocked' || a.type === 'goHome')) {
+    return { turn: false, node: wrap(el('div', {}, el('h2', { textContent: '💰 Sell a business' }), el('p', { textContent: SALE_RULE }),
+      el('div', { className: 'row' }, ...saleButtons(actions), button('Cancel', () => { selling = false; render(); })))) };
   }
   // The Business's 2nd citizenship (step 2.6), in a popup (owner's request).
   if (citizenPopup && !isRobot && s.phase === 'play') {
@@ -2635,6 +2858,18 @@ function renderAreaView(s: GameState, isRobot: boolean): HTMLElement {
   const spot = propSpots(geo, focus, kinds, P, k);
   const put = (kind: PropKind, prop: SVGGElement, size: number, title: string) => {
     const [x, y] = spot.get(kind)!;
+    // Owner (2026-12-30): a "For Sale" sign on every business nobody owns. Not on Kris Ann's turn (she never owns one), nor beside
+    // the Backpacker's hitchhiker. On the right of the prop, or on the left where a walk badge, another prop or the edge is in the way.
+    const sold = kind === 'citizen' || kind === 'car' && me.profile === 'backpacker' || ownsNoBusiness(me.profile)
+      || businessAt(s, focus, PROP_BUSINESS[kind])?.owner !== null;
+    if (!sold) {
+      const free = (side: 1 | -1) => {
+        const sx = x + side * P * 0.7;
+        return Math.abs(sx - (v.x + v.width / 2)) < v.width / 2 - P * 0.26 && !overlapsPlaced(sx, y, P * 0.5, P * 0.8)
+          && [[hx, hy], ...[...spot].filter(([other]) => other !== kind).map(([, at]) => at)].every(([ox, oy]) => Math.abs(ox - sx) > P * 0.6 || Math.abs(oy - y) > P * 0.75);
+      };
+      prop.append(forSale(!free(1) && free(-1)));
+    }
     d.labels.append(place(prop, x, y, size, title, open(kind)));
   };
   if (here.wonder) put('wonder', monument(owner('tours')), P, `Wonder: ${WONDER_NAME[focus] ?? here.name}`);
@@ -2724,6 +2959,8 @@ const TRIP_WORD: Record<RouteKind, string> = { airport: 'plane', port: 'ship', s
 
 // The popup menus of the drawn props (planes, ships, trains, the bus, the car, wonder, citizenship).
 type PopupKind = RouteKind | 'wonder' | 'citizen';
+
+const PROP_BUSINESS: Record<Exclude<PopupKind, 'citizen'>, BusinessKind> = { wonder: 'tours', airport: 'airline', port: 'ferry', station: 'train', bus: 'bus', car: 'car' };
 
 function renderPopup(s: GameState, p: { kind: PopupKind; area: string }, myTurn: boolean): HTMLElement {
   const me = currentPlayer(s);

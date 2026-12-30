@@ -134,6 +134,9 @@ export interface Player {
   // The area the player walked from on their last move; null after a trip, going home or the start
   // (step 2.4). Only the robots use it: they don't walk straight back for nothing.
   cameFrom?: string | null;
+  // The last turn was not used to move: skipped by choice, or lost to an event card (owner, 2026-12-30). The next turn can't
+  // be skipped. Missing in older saves of the same version, and after any move.
+  waited?: 'skip' | 'lost' | null;
   // Step 2.11: Kris Ann's own cards drawn in this game (none comes twice).
   ownCards: string[];
 }
@@ -371,6 +374,8 @@ export type Action =
   | { type: 'travel'; challenge?: true }
   // The answer to the challenge; the trip then goes on as on any travel turn.
   | { type: 'challengeAnswer'; choice: 0 | 1 }
+  // Skip Turn (owner, 2026-12-30): the player stays and does nothing. Not in legalActions (robots never skip): see skipBlock.
+  | { type: 'skip' }
   // Buy the business in the player's area. The turn goes on: the player still moves.
   | { type: 'buy'; business: BusinessKind }
   // Offer one of the player's businesses to another player at the price it was bought for.

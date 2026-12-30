@@ -7,7 +7,7 @@ import {
   continentRewardFor,
   GO_HOME_POINTS,
   GO_HOME_TURNS,
-  MOST_BUSINESSES_BONUS,
+  MOST_BUSINESS_POINTS_BONUS,
   MOST_WONDERS_BONUS,
   MAX_ROBOTS,
   MAX_SEATS,
@@ -240,6 +240,8 @@ export function apply(state: GameState, map: GameMap, action: Action): GameState
   // "no money" streak.
   // A turn lost to an event card leaves the count as it is.
   if (!['blocked', 'buy', 'sell', 'sellAnswer', 'lostTurn'].includes(action.type)) me.broke = 0;
+  // A real move ends the "skipped or lost the last turn" note (a blocked turn keeps it: the player still stands there).
+  if (me.waited && !['blocked', 'buy', 'buyCitizenship', 'sell', 'sellAnswer', 'lostTurn', 'skip'].includes(action.type)) me.waited = null;
 
   switch (action.type) {
     case 'chooseProfile': {
@@ -388,8 +390,13 @@ export function apply(state: GameState, map: GameMap, action: Action): GameState
       endTurn(next, map);
       return next;
     }
+    case 'skip':
+      me.waited = 'skip';
+      endTurn(next, map);
+      return next;
     case 'lostTurn':
       me.loseTurn = false;
+      me.waited = 'lost';
       endTurn(next, map);
       return next;
     case 'buy': {
@@ -596,8 +603,12 @@ export function finalScore(state: GameState, p: Player): number {
 }
 
 function scoreWith(players: Player[], businesses: Business[], p: Player): number {
-  const value = businesses.filter((b) => b.owner === p.seat).reduce((sum, b) => sum + BUSINESS_PRICE[b.kind], 0);
-  return addPoints(p.points + value + mostBusinessesBonus(businesses, p.seat) + mostWondersBonus(players, businesses, p.seat), 0);
+  return addPoints(p.points + businessPoints(businesses, p.seat) + mostBusinessPointsBonus(businesses, p.seat) + mostWondersBonus(players, businesses, p.seat), 0);
+}
+
+// A player's Business Points: the price of each business they own.
+export function businessPoints(businesses: Business[], seat: number): number {
+  return businesses.reduce((sum, b) => sum + (b.owner === seat ? BUSINESS_PRICE[b.kind] : 0), 0);
 }
 
 // How many businesses a player owns.
@@ -616,11 +627,11 @@ function soleMost(counts: number[], mine: number, bonus: number): number {
   return most > 0 && mine === most && counts.filter((n) => n === most).length === 1 ? bonus : 0;
 }
 
-// Step 2.7 (owner): the player owning the most businesses gets +1 at the end (owner, 2026-12-22: not on a tie). It is
+// The player with the most Business Points gets +1 at the end (owner, 2026-12-30; before: the most businesses), not on a tie. It is
 // counted in the final score shown during the game too ("if the game ended now").
-export function mostBusinessesBonus(businesses: Business[], seat: number): number {
+export function mostBusinessPointsBonus(businesses: Business[], seat: number): number {
   const owners = [...new Set(businesses.flatMap((b) => (b.owner === null ? [] : [b.owner])))];
-  return soleMost(owners.map((o) => businessCount(businesses, o)), businessCount(businesses, seat), MOST_BUSINESSES_BONUS);
+  return soleMost(owners.map((o) => businessPoints(businesses, o)), businessPoints(businesses, seat), MOST_BUSINESS_POINTS_BONUS);
 }
 
 // Owner (2026-12-22): the player who visited the most wonders gets +1 at the end (not on a tie).
@@ -974,8 +985,22 @@ export function addPoints(points: number, change: number): number {
 }
 
 function isLegal(state: GameState, map: GameMap, action: Action): boolean {
+  if (action.type === 'skip') return skipBlock(state, map) === null;
   const wanted = actionKey(action);
   return legalActions(state, map).some((a) => actionKey(a) === wanted);
+}
+
+// Skip Turn (owner, 2026-12-30): why the player can't skip now, or null if they can. Never two turns in a row, never right
+// after a turn lost to a card, and only when the player could move (not on a trip, in a quiz or test, or blocked).
+// It is not in legalActions, so robots, the balance lab and the stuck-state checker work as before.
+export function skipBlock(state: GameState, map: GameMap): 'twice' | 'lost' | 'now' | null {
+  if (state.phase !== 'play') return 'now';
+  const me = currentPlayer(state);
+  if (me.travel || me.loseTurn || state.visa || state.quiz || state.challenge || state.offer) return 'now';
+  if (legalActions(state, map).some((a) => a.type === 'blocked' || a.type === 'goHome')) return 'now';
+  if (me.waited === 'skip') return 'twice';
+  if (me.waited === 'lost') return 'lost';
+  return null;
 }
 
 // Compares actions whatever the order of their fields.

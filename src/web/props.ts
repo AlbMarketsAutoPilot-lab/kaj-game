@@ -180,6 +180,23 @@ export function citizenFlag(colour: string): SVGGElement {
   );
 }
 
+// A little wooden "For Sale" sign (owner-approved, 2026-12-30), swinging beside the prop of a business nobody owns. `left`: on the
+// prop's other side, where the right side is taken. Add it inside the prop (the same 40 x 40 box; it sticks out).
+export function forSale(left = false): SVGGElement {
+  const wood = (x1: number, y1: number, x2: number, y2: number) => [
+    svg('line', { x1, y1, x2, y2, stroke: INK, 'stroke-width': 3.2, 'stroke-linecap': 'round' }),
+    svg('line', { x1, y1, x2, y2, stroke: '#a9713f', 'stroke-width': 1.8, 'stroke-linecap': 'round' })];
+  const word = (y: number, text: string) => svg('text', { x: 11.2 * d, y, 'font-size': 6, 'text-anchor': 'middle', 'dominant-baseline': 'central', fill: '#a3322b', 'font-weight': 800 }, text);
+  const d = left ? -1 : 1;
+  return svg('g', { transform: `translate(${(left ? 21 : 19) * d} 0) scale(0.85)`, class: 'for-sale' },
+    ...wood(0, 19, 0, -15), ...wood(-2 * d, -12, 21 * d, -12),
+    svg('g', { class: left ? 'swing left' : 'swing' },
+      svg('line', { x1: 5 * d, y1: -11, x2: 5 * d, y2: -7, stroke: INK, 'stroke-width': 1 }),
+      svg('line', { x1: 17 * d, y1: -11, x2: 17 * d, y2: -7, stroke: INK, 'stroke-width': 1 }),
+      svg('rect', { x: left ? -21 : 1.5, y: -7, width: 19.5, height: 14, rx: 2, fill: '#fff3cf', stroke: INK, 'stroke-width': 1.2 }),
+      word(-2.6, 'FOR'), word(3.2, 'SALE')));
+}
+
 // A traveller pawn in the player's colour.
 export function pawn(colour: string, active: boolean): SVGGElement {
   return svg('g', { class: active ? 'pawn active' : 'pawn' },
