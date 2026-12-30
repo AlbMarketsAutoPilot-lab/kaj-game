@@ -30,7 +30,7 @@ export function loadGame(text: string): { state: GameState } | { error: string }
   }
   if (typeof data !== 'object' || data === null) return { error: 'The saved game is damaged.' };
   const { version, state } = data as { version?: unknown; state?: GameState };
-  if (version !== SAVE_VERSION) return { error: 'The saved game is from another version of KAJ.' };
+  if (version !== SAVE_VERSION) return { error: 'The saved game is from another version of the game.' };
   if (typeof state !== 'object' || state === null || !Array.isArray(state.players) || typeof state.round !== 'number') {
     return { error: 'The saved game is damaged.' };
   }

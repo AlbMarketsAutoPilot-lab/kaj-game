@@ -1440,3 +1440,10 @@ Screen and texts only; no rules, points or saves change. Still 15 slides.
   (Sydney Harbour Bridge). Code names (`neighbour`, `colours`) are unchanged.
 - The language corrections of `docs/audit-language.md`, batch 1, are in. 58 facts have a new question or right answer, so a new id in
   `src/facts/tags.ts`; an old saved game may ask such a question once more. SAVE_VERSION stays 22.
+
+## One hitchhiking try per visit, and "Travel Points" in the texts (owner, 2026-12-30)
+
+- **Hitchhiking:** a car stops or not by the arrival round, so a second try on the same visit always failed. Now `hitchTried` (engine.ts) keeps
+  the button off for the rest of the visit; `arrive` clears `Player.hitchFailedRound`. No new field, saves stay version 22.
+- **Words:** "Travel Points" in sentences about what a player pays, has, wins or loses; "points" alone for the total; short signs ("+1 point")
+  stay. The full list: `docs/audit-texts.md`.

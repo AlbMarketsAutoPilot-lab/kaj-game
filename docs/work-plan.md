@@ -1017,7 +1017,7 @@ news cards, the country list, the player chips. Details: `docs/engine.md`, "End 
 Next: wait for the Teacher Approved result.
 **For the next app version (owner, 2026-12-25):** continent buttons in the apps (in `main`), 4 event cards for all ages and the
 11 wonder stories, and Skip Turn, the action buttons, For Sale signs, Business Points and the shorter guide (2026-12-30) (all done;
-`docs/engine.md`, last two sections). Still to decide: hitchhiking in Mexico. Also done (2026-12-30): the new last five turns, "What I learned" and the postcards. Secret missions: dropped by the owner.
+`docs/engine.md`, last two sections). Hitchhiking in Mexico stays (owner, 2026-12-30). Also done (2026-12-30): the new last five turns, "What I learned" and the postcards. Secret missions: dropped by the owner.
 Also done (2026-12-30): Travel Points, "No visa!", the few-points warning, pictures for the big countries' postcards, the walk's view,
 and the world map's country popup and zoom
 (`docs/engine.md`, last section).

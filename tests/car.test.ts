@@ -127,7 +127,9 @@ test('the Backpacker hitchhikes: free, and a car stops after arriving on an even
 });
 
 test('no car stops after an odd round: nothing happens, no second try, the player must move', () => {
-  let s = go(game('backpacker', 'mexico', 3, 3), { type: 'hitchhike', to: 'usa-east' });
+  const start = game('backpacker', 'mexico', 3, 3);
+  start.round = 4; // arrived in round 3, first try in round 4
+  let s = go(start, { type: 'hitchhike', to: 'usa-east' });
   assert.deepEqual(s.hitchhiked, { seat: me(s).seat, to: 'usa-east', stopped: false });
   assert.equal(me(s).area, 'mexico');
   assert.equal(me(s).travel, null);
@@ -137,8 +139,13 @@ test('no car stops after an odd round: nothing happens, no second try, the playe
   const moves = legalActions(s, map30).filter((a) => a.type === 'walk').map((a) => (a as { to: string }).to).sort();
   assert.ok(moves.length > 0);
   assert.ok(!legalActions(s, map30).some((a) => a.type === 'blocked'));
+  // The rest of the visit too (owner, 2026-12-30): no car would stop, so the button doesn't come back.
+  const later = structuredClone(s);
+  later.round = 7;
+  assert.deepEqual(cars(later), []);
   s = go(s, { type: 'walk', to: moves[0] });
   assert.notEqual(me(s).area, 'mexico');
+  assert.equal(me(s).hitchFailedRound, null); // a new visit gives a new try
 });
 
 test('the arrival round: walking in sets it, the start area counts as round 1', () => {

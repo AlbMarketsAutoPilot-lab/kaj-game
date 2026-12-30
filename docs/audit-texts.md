@@ -1,6 +1,7 @@
 # Texts audit (Part B, number 3)
 
-Report only: nothing here is changed in the game until the owner approves it. Checked on 2026-12-30.
+**Done (owner, 2026-12-30):** lists A, B and C are fixed. Hitchhiking stays as it is (owner's decision); only its button is fixed (see D).
+The line numbers are those before the fixes.
 
 **Read:** every line with a text in `src/web/tutorial.ts`, `main.ts`, `passport.ts`, `records.ts`, the visible texts of `web/index.html`, `privacy.html` and
 `copyright.html`, the save messages (`src/engine/save.ts`), and the app names and messages for Android and Windows. The texts were taken out of the code by a script and compared with
@@ -72,6 +73,9 @@ Everything is friendly, except one thing: **hitchhiking**.
 
 **The rule now (the Backpacker, in Mexico):** a car stops only if the player arrived there on an even round; it is a secret. This never changes while the player stays, so after
 "No luck this time" every later try from the same visit also fails, but the button comes back each turn. That can mislead.
+
+**Owner's decision (2026-12-30): hitchhiking stays.** Fixed: after "No luck this time" the button stays off until the Backpacker leaves Mexico and comes
+back. The opinion and the idea below were not used.
 
 **Opinion:** replace it. A children's game should not show getting into a stranger's car as a good idea.
 **Proposed: "A free car to return".** The car rental sometimes needs a car taken back to the USA or Canada, and the Backpacker drives it there for free. Same place, same reward (+5), same time;

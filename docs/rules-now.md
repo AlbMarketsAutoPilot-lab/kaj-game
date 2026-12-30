@@ -93,7 +93,8 @@ an older one, the old one is shown ~~struck out~~.
 - **Bus and car:** the destination country's points come at once (Russia +5, China +3, USA +5,
   Canada +5). Its other parts still give +1 each when first visited.
 - **Hitchhiking** (secret, never shown): a car stops only if the Backpacker arrived in Mexico on an
-  even round. If none stops, nothing happens and the player moves another way.
+  even round. If none stops, nothing happens and the player moves another way. **[Owner, 2026-12-30]** One try per visit: the
+  button comes back only after the Backpacker has left Mexico and come back.
 - **Challenges on trips:** on each travel turn a player may play one challenge (flags, capitals,
   continents, neighbours, bigger country, currency): right +1, wrong −1. Never obligatory, and not
   offered with 0 points. The Nomad gets none, except on its boss's turns (section 5).
