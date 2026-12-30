@@ -4,7 +4,7 @@ import type { GameMap } from './types.ts';
 //
 // A visa area is everything one citizenship covers: one area, or every part of a
 // big country. A player who can't pay a visa can't enter it, but can always walk,
-// and can always fly or sail for free with the airline quiz (unlimited tries).
+// and can always try to fly or sail for free with the airline quiz (the 3rd wrong answer: pay, or go home).
 // So a player is never trapped by one visa area if the map stays connected
 // (walking + airports + ports) after that visa area is taken out.
 // Every single area is checked this way, so this also covers a guided-tours area whose 1-point

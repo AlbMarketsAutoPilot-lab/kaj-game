@@ -259,3 +259,22 @@ test('the card mix by map, profile and number of players; only Kris Ann draws he
   // 48%, Luxury 42%, Nomad 36%.
   assert.ok(share('backpacker') > share('business') && share('business') > share('luxury') && share('luxury') > share('nomad'), JSON.stringify(drawn));
 });
+
+// Audit B4 (owner, 2026-12-30): in real games the countries of an area take turns in the news (before: always the first one).
+test('news in an area with several countries: not always about the first one', () => {
+  const about = new Set<string>();
+  for (let seed = 1; seed <= 60; seed++) {
+    let s = createGame({ seats: seats(3), seed }, map30);
+    let r = seed;
+    while (s.phase !== 'finished') {
+      const [a, n] = randomRobotAction(s, map30, r);
+      r = n;
+      s = apply(s, map30, a);
+      for (const c of s.drawn) {
+        if (s.players[c.seat].area !== 'middle-east') continue;
+        for (const name of ['Syria', 'Jordan', 'Iraq']) if (c.card.text.includes(name)) about.add(name);
+      }
+    }
+  }
+  assert.deepEqual([...about].sort(), ['Iraq', 'Jordan', 'Syria']);
+});

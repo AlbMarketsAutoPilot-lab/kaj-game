@@ -1447,3 +1447,14 @@ Screen and texts only; no rules, points or saves change. Still 15 slides.
   the button off for the rest of the visit; `arrive` clears `Player.hitchFailedRound`. No new field, saves stay version 22.
 - **Words:** "Travel Points" in sentences about what a player pays, has, wins or loses; "points" alone for the total; short signs ("+1 point")
   stay. The full list: `docs/audit-texts.md`.
+
+## Rules and engine audit: fixes (owner-approved 2026-12-30)
+
+The report: `docs/audit-engine.md`. Saves stay version 22, no new field; points, card draws and robot games are unchanged.
+
+- **Skip Turn and "go home":** a hitchhike that finds no car is not a move (`noCar` in `apply`), so it no longer allows a second Skip Turn in a
+  row, or one right after a turn lost to a card. It and the free 2nd citizenship also keep the count towards "go home".
+- **News cards:** the countries of an area really take turns now, by the card turns of all players so far (`cardsSoFar`). Before, the news
+  was always about the first country of the area.
+- **Removed, unused:** `src/index.ts`, the Nomad's rush to a 3rd continent (`ROBOT_NOMAD_ROUND`, `robotRound`), `businessValue` (use `businessPoints`).
+- **Not fixed, for the next fairness test:** what robots expect from the car and the bus (`docs/work-plan.md`).

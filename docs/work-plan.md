@@ -1029,8 +1029,17 @@ and the world map's country popup and zoom
 | B1 | Language of the facts, questions, cards, stories; US English | ✅ done | `docs/audit-language.md` |
 | B2 | Capitals | ✅ done | `docs/audit-capitals.md` |
 | B3 | All other texts; one hitchhiking try per visit | ✅ done | `docs/audit-texts.md` |
-| B4 | Rules and engine (**high** effort) | report done (2026-12-30); fixes wait for the owner's OK | `docs/audit-engine.md` |
-| B5 | Screens and app code (medium effort) | after B4 | `docs/audit-screens.md` (to write) |
+| B4 | Rules and engine (**high** effort) | ✅ done; A3 and A6 open for the fairness test (below) | `docs/audit-engine.md` |
+| B5 | Screens and app code (medium effort) | next | `docs/audit-screens.md` (to write) |
+
+**For the next fairness test (owner, 2026-12-30):** two gaps of the robots, left out of the audit because they change how robots
+play. Measure them in the lab in that session, each alone against the game without it; keep a fix only if the owner agrees.
+- **A3, normal and hard robots:** the planner (`arrive` in `src/engine/planner.ts`, the same in `scripts/balance-lab/planner.ts`) gives 0 for
+  the car (Mexico) or the bus (Mongolia) to a part already visited of a country not finished yet; the game gives the country's points at
+  once (+5 or +3, Kris Ann +3 more). In 684 games of robot players, the paid ride was on offer on 175 turns and was taken 0 times.
+- **A6, easy robots:** `busArrivalValue` in `src/engine/normal-robot.ts` gives 0 for the bus or the car to a new part of a country already
+  finished; the game gives +1.
+- **Never measured so far:** the +1 for the most wonders and the most Business Points, and Skip Turn (robots never skip).
 
 After the audit: more languages, all in the one app (idea, not planned yet).
 (`docs/engine.md`, last section).

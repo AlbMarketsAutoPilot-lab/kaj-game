@@ -4,7 +4,7 @@
 
 import { BUSINESS_PRICE, cardEvery, CHALLENGE_POINTS, SETUP_LENGTHS, CONTINENT_BONUS, VISA_TEST_FACTS, VISA_TEST_PASS, POINTS_NOMAD_BONUS, POINTS_NOMAD_TRIP, POINTS_NEW_AREA, POINTS_NEW_CONTINENT, POINTS_WONDER, WELCOME_BONUS, GO_HOME_POINTS, GO_HOME_TURNS, MOST_BUSINESS_POINTS_BONUS, MOST_WONDERS_BONUS, QUIZ_TRIES, ROUTE_KINDS, bigCountryReward, ownsNoBusiness, KRISANN_BIG_COUNTRY_EXTRA, KRISANN_PLANE_PRICE, canRide, TICKET_BUSINESS, TICKET_PRICE, ticketPrice, TOUR_FEE, travelTurns, VISA_PRICE } from '../engine/constants.ts';
 import {
-  apply, blockedByMoney, continentReward, citizenAreas, citizenshipOf, needsVisaTest, visaOwner, bookedBy, businessAt, canPayAfterQuiz, destinations, businessValue, businessCount, mostBusinessPointsBonus, mostWondersBonus, wonderCount, createGame, currentPlayer, entryFees, feeTotal, finalScore, homeFor, hitchTried, landTurnsToCard, legalActions, nomadAlert, skipBlock } from '../engine/engine.ts';
+  apply, blockedByMoney, continentReward, citizenAreas, citizenshipOf, needsVisaTest, visaOwner, bookedBy, businessAt, canPayAfterQuiz, destinations, businessPoints, businessCount, mostBusinessPointsBonus, mostWondersBonus, wonderCount, createGame, currentPlayer, entryFees, feeTotal, finalScore, homeFor, hitchTried, landTurnsToCard, legalActions, nomadAlert, skipBlock } from '../engine/engine.ts';
 import { robotAction } from '../engine/normal-robot.ts';
 import { loadGame, saveGame } from '../engine/save.ts';
 import type { Action, Area, BusinessKind, Reward, Challenge, ChallengeResult, ChallengeType, Continent, Deck, DrawnCard, GameState, NomadAlert, Payment, Player, Profile, RobotLevel, RouteKind, SeatKind } from '../engine/types.ts';
@@ -892,7 +892,7 @@ function scoreDetail(s: GameState, seat: number): string {
   const owned = businessCount(s.businesses, seat);
   const most = mostBusinessPointsBonus(s.businesses, seat);
   const wonders = mostWondersBonus(s.players, s.businesses, seat);
-  return [plural(p.points, 'Travel Point'), plural(businessValue(s, seat), 'Business Point'),
+  return [plural(p.points, 'Travel Point'), plural(businessPoints(s.businesses, seat), 'Business Point'),
     ...(most ? [`${most} for the most Business Points`] : []), ...(wonders ? [`${wonders} for the most wonders`] : [])].join(' + ')
     + `; ${owned === 1 ? '1 business' : `${owned} businesses`}, ${plural(wonderCount(s.businesses, p), 'wonder')}`;
 }
@@ -1408,7 +1408,7 @@ function renderChips(s: GameState): HTMLElement {
     const chip = el('button', { className: 'chip' + (p === me && s.phase !== 'finished' ? ' active' : '') + (shownPlayer === seat ? ' open' : ''), title: 'Show details' },
       dot(seat), ` ${shortOf(seat)} `, s.phase === 'finished' ? '' : '🚶', el('b', { textContent: String(points) }),
       // Owner (step 2.12 J6): points + businesses = their total; the most-businesses bonus only in the final ranking.
-      businessValue(s, seat) && s.phase !== 'finished' ? pointsWithBusiness(p.points, businessValue(s, seat)).slice(String(p.points).length) : '');
+      businessPoints(s.businesses, seat) && s.phase !== 'finished' ? pointsWithBusiness(p.points, businessPoints(s.businesses, seat)).slice(String(p.points).length) : '');
     chip.style.borderColor = colourOf(seat);
     chip.addEventListener('click', () => { shownPlayer = shownPlayer === seat ? null : seat; render(); });
     return chip;
@@ -1424,7 +1424,7 @@ function playerCard(s: GameState, seat: number): HTMLElement {
       button('✕', () => { shownPlayer = null; render(); })),
     el('div', { className: 'points', textContent: s.phase === 'finished'
       ? plural(finalScore(s, p), 'point')
-      : `🚶 ${plural(p.points, 'Travel Point')}${businessValue(s, seat) ? ` + 🏢 ${plural(businessValue(s, seat), 'Business Point')}` : ''}` }),
+      : `🚶 ${plural(p.points, 'Travel Point')}${businessPoints(s.businesses, seat) ? ` + 🏢 ${plural(businessPoints(s.businesses, seat), 'Business Point')}` : ''}` }),
     el('div', { className: 'small', textContent: `📍 ${area}${p.home ? ` · 🏠 Home: ${areaById.get(p.home)!.name}` : ''}` }),
     el('div', { className: 'small', textContent: p.citizenship
       ? `🛂 Citizen of ${citizenshipName(p.citizenship)}${p.bought ? ` and ${citizenshipName(p.bought)}` : ''}`

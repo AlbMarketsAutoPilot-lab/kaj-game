@@ -38,14 +38,6 @@ function levelSettings(level: RobotLevel, totalRounds: number): LevelSettings {
   return level === 'easy' && totalRounds >= 50 ? { ...s, accuracy: EASY_ACCURACY_LONG_GAME } : s;
 }
 
-// From this round the Nomad heads for a 3rd continent.
-export const ROBOT_NOMAD_ROUND = 18;
-
-// Both rounds are for the 30-turn game; a longer game scales them (owner, task M2: 17 and 30 in
-// the 50-turn game).
-export function robotRound(round30: number, totalRounds: number): number {
-  return Math.round((round30 * totalRounds) / 30);
-}
 // A new part of a big country gives 0 now, but it is progress: worth more than a visited area.
 const PART_PROGRESS = 0.5;
 // A trip uses extra turns, so it must give at least 1 point more than the best walk.
@@ -218,26 +210,16 @@ function chooseMove(state: GameState, map: GameMap, moves: Action[], me: Player,
   // legal move, so a robot is never left without one (found in step 2.5, Mexico with 2 points).
   if (options.length === 0) return plain[0];
   let chosen: Move;
-  // Step 2.7: the Nomad's +5 for 3 continents is gone, so this rush happens only while a profile has
-  // such a bonus (today none for the Nomad).
-  const nomadBonus = CONTINENT_BONUS.nomad;
-  const nomadTarget = me.profile === 'nomad' && nomadBonus !== undefined && state.round >= robotRound(ROBOT_NOMAD_ROUND, state.totalRounds) && me.visitedContinents.length < nomadBonus.continents;
-  if (nomadTarget) {
-    // Nomad from round 18 with fewer than 3 continents: the quickest way to a new continent.
-    const dist = distances(map, me, (id) => !me.visitedContinents.includes(areaById(map, id).continent));
-    chosen = rnd.best(options, (m) => [-(dist.get(m.to)! + m.turns), m.gain]);
+  const net = (m: Move) => (m.trip ? m.gain - TRIP_EXTRA : m.gain);
+  const gaining = options.filter((m) => net(m) > 0);
+  if (gaining.length > 0) {
+    // Most points now; on a tie, the step with the most unvisited areas next.
+    chosen = rnd.best(gaining, (m) => [net(m), unvisitedNext(map, me, m.to)]);
   } else {
-    const net = (m: Move) => (m.trip ? m.gain - TRIP_EXTRA : m.gain);
-    const gaining = options.filter((m) => net(m) > 0);
-    if (gaining.length > 0) {
-      // Most points now; on a tie, the step with the most unvisited areas next.
-      chosen = rnd.best(gaining, (m) => [net(m), unvisitedNext(map, me, m.to)]);
-    } else {
-      // Nothing new in reach: the quickest way towards an unvisited area (this also stops it
-      // walking back and forth), then the cheapest.
-      const dist = distances(map, me, (id) => !me.visitedAreas.includes(id));
-      chosen = rnd.best(options, (m) => [-(dist.get(m.to)! + m.turns), m.gain, unvisitedNext(map, me, m.to)]);
-    }
+    // Nothing new in reach: the quickest way towards an unvisited area (this also stops it
+    // walking back and forth), then the cheapest.
+    const dist = distances(map, me, (id) => !me.visitedAreas.includes(id));
+    chosen = rnd.best(options, (m) => [-(dist.get(m.to)! + m.turns), m.gain, unvisitedNext(map, me, m.to)]);
   }
   return chosen.action;
 }
@@ -275,7 +257,8 @@ function wholeContinentValue(map: GameMap, me: Player, to: string): number {
 }
 
 // Arriving by bus (owner's rule, M5): the country's points at once (if not had yet), plus the
-// continent's points as for any arrival; the destination part itself gives nothing more.
+// continent's points as for any arrival. Known gap (docs/work-plan.md, "For the next fairness test", A6): a new part of a
+// country already had gives +1 in the game, which is not counted here.
 function busArrivalValue(map: GameMap, me: Player, to: string): number {
   const area = areaById(map, to);
   if (!area.bigCountry) return arrivalValue(map, me, to);

@@ -238,10 +238,12 @@ export function apply(state: GameState, map: GameMap, action: Action): GameState
   if (next.card && (next.card.seat !== me.seat || next.card.round !== next.round)) next.card = null;
   // Any move except waiting (or buying and selling, which don't end the turn) ends a
   // "no money" streak.
-  // A turn lost to an event card leaves the count as it is.
-  if (!['blocked', 'buy', 'sell', 'sellAnswer', 'lostTurn'].includes(action.type)) me.broke = 0;
+  // A turn lost to an event card leaves the count as it is. A hitchhike that finds no car is no move either
+  // (owner, 2026-12-30): the turn goes on, and it must not allow a second Skip Turn in a row.
+  const noCar = action.type === 'hitchhike' && !hitchhikeStops(me);
+  if (!noCar && !['blocked', 'buy', 'buyCitizenship', 'sell', 'sellAnswer', 'lostTurn'].includes(action.type)) me.broke = 0;
   // A real move ends the "skipped or lost the last turn" note (a blocked turn keeps it: the player still stands there).
-  if (me.waited && !['blocked', 'buy', 'buyCitizenship', 'sell', 'sellAnswer', 'lostTurn', 'skip'].includes(action.type)) me.waited = null;
+  if (me.waited && !noCar && !['blocked', 'buy', 'buyCitizenship', 'sell', 'sellAnswer', 'lostTurn', 'skip'].includes(action.type)) me.waited = null;
 
   switch (action.type) {
     case 'chooseProfile': {
@@ -438,7 +440,7 @@ export function apply(state: GameState, map: GameMap, action: Action): GameState
 
 // Where a plane (airport), ship (port), train (station) or bus can go from an area: its fixed
 // routes (a one-way route only from a to b). Luxury: any other airport (by plane) or any other
-// port (by ship), and never the train (task 17). The bus: only the Nomad and the Backpacker (task 18).
+// port (by ship), and never the train (task 17). The bus: only the Nomad, the Backpacker and Kris Ann.
 export function destinations(map: GameMap, from: string, kind: RouteKind, profile: Profile): string[] {
   if (!canRide(profile, kind)) return [];
   const routes = (map.routes ?? []).filter((r) => r.kind === kind);
@@ -596,11 +598,6 @@ export function businessAt(state: GameState, area: string, kind: BusinessKind): 
   return state.businesses.find((b) => b.area === area && b.kind === kind);
 }
 
-// What a player's businesses are worth: the price of each (counted in the final score).
-export function businessValue(state: GameState, seat: number): number {
-  return state.businesses.filter((b) => b.owner === seat).reduce((sum, b) => sum + BUSINESS_PRICE[b.kind], 0);
-}
-
 // Final score: points plus the price of every business owned (owner's rule, task 9), never below 0.
 // (The Nomad's −5 for fewer than 3 continents was replaced by +5 for 3 continents, owner 2026-10-11.)
 export function finalScore(state: GameState, p: Player): number {
@@ -611,7 +608,7 @@ function scoreWith(players: Player[], businesses: Business[], p: Player): number
   return addPoints(p.points + businessPoints(businesses, p.seat) + mostBusinessPointsBonus(businesses, p.seat) + mostWondersBonus(players, businesses, p.seat), 0);
 }
 
-// A player's Business Points: the price of each business they own.
+// A player's Business Points: the price of each business they own (counted in the final score).
 export function businessPoints(businesses: Business[], seat: number): number {
   return businesses.reduce((sum, b) => sum + (b.owner === seat ? BUSINESS_PRICE[b.kind] : 0), 0);
 }
@@ -700,8 +697,8 @@ function payFees(state: GameState, me: Player, fees: Fee[], area: string): void 
   }
 }
 
-// The player has no move, and at least one way out is closed only by money (a visa, tour fee
-// or ticket they can't pay), not just by other players standing in the way.
+// The player has no move, and at least one way out is closed only by money (a visa or tour fee
+// they can't pay), not just by other players standing in the way. A car ticket they can't pay doesn't count.
 export function blockedByMoney(state: GameState, map: GameMap, me: Player): boolean {
   if (me.area === null) return false;
   const occupied = closedAreas(state, me.seat);
@@ -773,7 +770,7 @@ function startTurn(state: GameState, map: GameMap): void {
 // bus in a part of a big country (Siberia, China West) gives the country's points at once
 // (Russia +5, China +3), once, also when some parts were visited before; only the destination
 // is marked visited. After that every other part still gives +1 when first visited (owner: this
-// rewards the Nomad and the Backpacker, who alone can take the bus). A country whose points were
+// rewards the Nomad, the Backpacker and Kris Ann, who alone can take the bus). A country whose points were
 // already given gives nothing more by bus.
 // The car (task 19) works like the bus: from Mexico, the USA's or (step 2.5) Canada's points at once.
 function arrive(state: GameState, map: GameMap, me: Player, area: Area, byBus = false): void {
@@ -908,7 +905,7 @@ function scheduledCard(state: GameState, map: GameMap, me: Player): void {
     (me.ownCards ??= []).push(card.id);
     if (state.totalRounds >= 50 && card.points50 !== undefined) card = { ...card, points: card.points50 };
   }
-  state.card = applyCard(state, me, newsCard(card, areaById(map, me.area!), state.drawn.length));
+  state.card = applyCard(state, me, newsCard(card, areaById(map, me.area!), cardsSoFar(state)));
   if (card.loseTurn) me.loseTurn = true;
 }
 
@@ -927,6 +924,11 @@ export function withCatchUp(state: GameState, me: Player, mix: CardMix): CardMix
     good: mine === worst && only(worst) ? mix.good * (1 + up) : mix.good,
     bad: mine === best && only(best) ? mix.bad * (1 + up) : mix.bad,
   };
+}
+
+// The card turns of all players so far in this game: areas with several countries take turns by it (newsCard).
+function cardsSoFar(state: GameState): number {
+  return state.players.reduce((sum, p) => sum + Math.floor(p.landTurns / cardEvery(state.totalRounds)), 0);
 }
 
 // The cards that can be drawn: the decks' cards, with area cards only in their own area.

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { apply, businessAt, destinations, hitchhikeStops, legalActions, mapBusinesses } from '../src/engine/engine.ts';
+import { apply, businessAt, destinations, hitchhikeStops, legalActions, mapBusinesses, skipBlock } from '../src/engine/engine.ts';
 import { CAR_TICKET_PRICE, PROFILES } from '../src/engine/constants.ts';
 import type { Action, GameState, Profile } from '../src/engine/types.ts';
 import { map30 } from '../src/maps/map30.ts';
@@ -172,5 +172,22 @@ test('robots in Mexico: a car or a walk, never stuck after a failed hitchhike', 
       }
       assert.notEqual(s.turnOrder[s.current], me(s).seat, `${profile} arrived ${arrived}`);
     }
+  }
+});
+
+// Audit B4 (owner, 2026-12-30): a hitchhike that finds no car is not a move.
+test('a failed hitchhike allows no second Skip Turn in a row, and keeps the "go home" count', () => {
+  for (const waited of ['skip', 'lost'] as const) {
+    const s = game('backpacker', 'mexico', 10, 1);
+    me(s).waited = waited;
+    me(s).broke = 1;
+    const after = go(s, { type: 'hitchhike', to: 'usa-east' });
+    assert.equal(after.hitchhiked!.stopped, false);
+    assert.equal(skipBlock(after, map30), waited === 'skip' ? 'twice' : 'lost');
+    assert.equal(me(after).broke, 1);
+    // Walking away is a move: both start again.
+    const walked = go(after, { type: 'walk', to: 'central-america' });
+    assert.equal(me(walked).waited, null);
+    assert.equal(me(walked).broke, 0);
   }
 });

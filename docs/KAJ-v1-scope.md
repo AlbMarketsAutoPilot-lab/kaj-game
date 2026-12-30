@@ -1,5 +1,7 @@
 # KAJ v1 — scope and decisions
 
+**`docs/rules-now.md` has the rules of today's game and wins over this file (owner, 2026-12-30).** This file is kept as the history of v1.
+
 Status: **approved by the owner**. This file sets what v1 contains.
 Where it differs from the rulebook (`KAJ-rules-v7.md`), **this file wins for v1**.
 Target: a complete, playable v1 within about 15 days of work.

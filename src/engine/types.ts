@@ -127,7 +127,7 @@ export interface Player {
   // The round the player last arrived in an area (the starting area counts as round 1). The
   // Backpacker's hitchhike works only after arriving on an even round (task 19, a secret).
   arrivedRound: number;
-  // The round of a hitchhike that failed: no second try in the same turn (task 19).
+  // The round of a hitchhike that failed: no second try on the same visit (hitchTried in engine.ts); null on arrival.
   hitchFailedRound: number | null;
   // The Nomad's ship trips to new areas so far (step 2.5): its boss alerts alternate.
   nomadShips: number;

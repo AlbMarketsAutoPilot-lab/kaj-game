@@ -1,7 +1,8 @@
 # Rules and engine audit (Part B, number 4)
 
-**Status (2026-12-30): report only. Nothing in the game is changed; waiting for the owner's OK.**
-Line numbers are of `src/engine/engine.ts` unless another file is named.
+**Done (owner, 2026-12-30):** A1, A2, A4 and A5 are fixed, B is agreed (it stays, now written in `rules-now.md`), and C and D are done.
+**Open:** A3 and A6 (robots), for the session with the last fairness test: see `docs/work-plan.md`, "For the next fairness test".
+Line numbers are of `src/engine/engine.ts` before the fixes, unless another file is named.
 
 **Read line by line:** all 11 files of `src/engine/`, and in `src/maps/`: `index.ts`, `map30.ts`, `map50.ts`, `map100.ts`, `shapes.ts`; `docs/rules-now.md`
 and `docs/KAJ-v1-scope.md`. **Not read line by line:** the files made by scripts (`shapes30/50/100.ts`, `centres.ts`, `colours.ts`: only their start),
