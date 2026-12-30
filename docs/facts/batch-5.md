@@ -5,39 +5,39 @@
 To report a problem, give the area and the number (for example "France 7: wrong year").
 The right answer is in **bold**.
 
-## Central America & Caribbean
+## Central America
 
 | # | Fact | Question | Answers |
 |---|---|---|---|
-| 1 | The Panama Canal, opened in 1914, lets ships cross between the Atlantic and the Pacific Ocean. | The Panama Canal links the Atlantic Ocean and the… | **Pacific Ocean** / Indian Ocean |
+| 1 | The Panama Canal, opened in 1914, lets ships cross between the Atlantic and Pacific Oceans. | The Panama Canal links the Atlantic Ocean and the… | **Pacific Ocean** / Indian Ocean |
 | 2 | Tikal, in the jungle of Guatemala, was a great Maya city with tall temple pyramids. | Tikal was a city of the… | **Maya** / Incas |
-| 3 | Costa Rica got rid of its army in 1948. | Since 1948, Costa Rica has had no… | **army** / schools |
+| 3 | About a quarter of Costa Rica's land is protected as national parks and nature reserves. | About a quarter of Costa Rica's land is protected… | **nature** / desert |
 | 4 | The Great Blue Hole, off the coast of Belize, is a giant round sinkhole under the sea. | The Great Blue Hole is a giant… | **underwater sinkhole** / volcano |
 | 5 | Reggae music comes from Jamaica. Its most famous singer was Bob Marley. | Bob Marley sang which kind of music? | **Reggae** / Opera |
 | 6 | Cuba is the largest island in the Caribbean Sea. | Which is the largest island in the Caribbean? | **Cuba** / Jamaica |
 | 7 | In 1492, Christopher Columbus first landed on an island in the Bahamas. | Columbus's first landing in 1492 was in… | **the Bahamas** / Florida |
-| 8 | In 1804, after a revolt of enslaved people, Haiti became the first independent Black republic. | Haiti became independent in… | **1804** / 1904 |
+| 8 | In 1804, Haiti became the first independent Black republic in the world. | Haiti became independent in… | **1804** / 1904 |
 | 9 | The bee hummingbird of Cuba is the smallest bird in the world. | The bee hummingbird is the world's smallest… | **bird** / fish |
 | 10 | The quetzal, a bird with very long green tail feathers, was sacred to the Maya. | The quetzal is a… | **bird** / snake |
 | 11 | Lake Nicaragua is a freshwater lake where bull sharks swim, coming up the river from the sea. | Lake Nicaragua is famous for its… | **sharks** / penguins |
 | 12 | Santo Domingo, in the Dominican Republic, is the oldest city built by Europeans in the Americas where people still live today. | Santo Domingo is the oldest European-built city in the… | **Americas** / Pacific islands |
 
-## Colombia, Venezuela & Guianas
+## Gran Colombia
 
 | # | Fact | Question | Answers |
 |---|---|---|---|
-| 1 | Angel Falls in Venezuela is the highest waterfall in the world, about 979 metres high. | Angel Falls is in… | **Venezuela** / Canada |
+| 1 | Angel Falls in Venezuela is the highest waterfall in the world, about 979 meters high. | Angel Falls is in… | **Venezuela** / Canada |
 | 2 | On the Galápagos Islands of Ecuador, Charles Darwin studied finches and giant tortoises. | Darwin studied finches and giant tortoises on the… | **Galápagos Islands** / Canary Islands |
 | 3 | The equator runs through Ecuador, and "Ecuador" is the Spanish word for equator. | The name "Ecuador" means… | **equator** / mountain |
 | 4 | Colombia is famous for its emeralds, bright green gemstones. | Colombia is famous for which green gemstones? | **Emeralds** / Rubies |
-| 5 | Caño Cristales in Colombia is called the "river of five colours" because of its red water plants, yellow sand, green algae, blue water and black rocks. | Caño Cristales is called the river of… | **five colours** / no water |
+| 5 | Caño Cristales in Colombia is called the "river of five colors" because of its red water plants, yellow sand, green algae, blue water and black rocks. | Caño Cristales is called the river of… | **five colors** / no water |
 | 6 | Colombia is one of the biggest coffee growers in the world. | Colombia is famous for growing… | **coffee** / apples |
-| 7 | Gabriel García Márquez, a writer from Colombia, won the Nobel Prize in Literature in 1982. | Gabriel García Márquez was a famous… | **writer** / footballer |
+| 7 | Gabriel García Márquez, a writer from Colombia, won the Nobel Prize in Literature in 1982. | Gabriel García Márquez was a famous… | **writer** / soccer player |
 | 8 | "Panama hats" are actually made in Ecuador, from woven palm leaves. | Panama hats are actually made in… | **Ecuador** / Panama |
 | 9 | Suriname is the smallest country in South America, and its official language is Dutch. | Suriname's official language is… | **Dutch** / Italian |
 | 10 | Kaieteur Falls in Guyana is one of the most powerful single-drop waterfalls in the world. | Kaieteur, in Guyana, is a… | **waterfall** / mountain |
 | 11 | Over Lake Maracaibo in Venezuela, lightning flashes on many nights of the year: the "Catatumbo lightning". | The Catatumbo is famous for nearly constant… | **lightning** / snow |
-| 12 | Because the Earth bulges at the equator, the top of Chimborazo in Ecuador is the point farthest from the centre of the Earth. | The top of Chimborazo is the point farthest from… | **the centre of the Earth** / the North Pole |
+| 12 | Because the Earth bulges at the equator, the top of Chimborazo in Ecuador is the point farthest from the center of the Earth. | The top of Chimborazo is the point farthest from… | **the center of the Earth** / the North Pole |
 
 ## Peru & Bolivia
 
@@ -53,7 +53,7 @@ The right answer is in **bold**.
 | 8 | In La Paz, Bolivia, many people travel to work by cable car. | In La Paz, many people travel by… | **cable car** / submarine |
 | 9 | The Amazon River begins in the mountains of Peru. | The Amazon River begins in… | **Peru** / Brazil |
 | 10 | The Incas had no writing; they kept records with quipus, cords with knots tied in them. | Quipus are… | **knotted cords** / clay tablets |
-| 11 | Vinicunca in Peru is called "Rainbow Mountain" because of its coloured stripes. | Vinicunca is called… | **Rainbow Mountain** / Fire Mountain |
+| 11 | Vinicunca in Peru is called "Rainbow Mountain" because of its colored stripes. | Vinicunca is called… | **Rainbow Mountain** / Fire Mountain |
 | 12 | Cerro Rico in Potosí, Bolivia, was a mountain full of silver that made Spain rich. | The mountain of Potosí was famous for its… | **silver** / diamonds |
 
 ## Chile
@@ -79,7 +79,7 @@ The right answer is in **bold**.
 |---|---|---|---|
 | 1 | The Amazon is the largest rainforest in the world, and most of it is in Brazil. | Which is the largest rainforest in the world? | **The Amazon** / The Congo |
 | 2 | The Amazon River carries more water than any other river on Earth. | Which river carries the most water? | **The Amazon** / The Nile |
-| 3 | Near Manaus, the dark Rio Negro and the sandy-coloured Solimões flow side by side for kilometres without mixing. | At the "Meeting of the Waters", the two rivers… | **flow side by side without mixing** / freeze |
+| 3 | Near Manaus, the dark Rio Negro and the sandy-colored Solimões flow side by side for kilometers without mixing. | At the "Meeting of the Waters", the two rivers… | **flow side by side without mixing** / freeze |
 | 4 | Pink river dolphins, called botos, live in the Amazon. | The Amazon is home to pink… | **river dolphins** / elephants |
 | 5 | Piranhas, fish of the Amazon, are known for their razor-sharp teeth. | Piranhas are known for their sharp… | **teeth** / horns |
 | 6 | Manaus, in the middle of the rainforest, has a grand opera house built in 1896. | The Teatro Amazonas in Manaus is an… | **opera house** / airport |
@@ -88,7 +88,7 @@ The right answer is in **bold**.
 | 9 | Marajó, an island at the mouth of the Amazon, is about as big as Switzerland. | Marajó Island lies at the mouth of the… | **Amazon** / Mississippi |
 | 10 | The pororoca is a long wave that rolls up the Amazon from the sea, and surfers ride it. | Surfers ride the pororoca on a… | **river** / mountain |
 | 11 | Natural rubber is made from the sap of rubber trees, which come from the Amazon. | Natural rubber is made from… | **tree sap** / oil |
-| 12 | In the city of Macapá, the halfway line of the football stadium lies on the equator. | In Macapá, the stadium's halfway line lies on the… | **equator** / Arctic Circle |
+| 12 | In the city of Macapá, the halfway line of the soccer stadium lies on the equator. | In Macapá, the stadium's halfway line lies on the… | **equator** / Arctic Circle |
 
 ## Brazil South
 
@@ -100,29 +100,29 @@ The right answer is in **bold**.
 | 4 | The Pantanal is the largest tropical wetland in the world, home to jaguars and capybaras. | The Pantanal is a giant… | **wetland** / desert |
 | 5 | The capybara of South America is the largest rodent in the world. | The capybara is the world's largest… | **rodent** / cat |
 | 6 | A cable car carries visitors to the top of Sugarloaf Mountain in Rio de Janeiro. | Visitors reach the top of Sugarloaf Mountain by… | **cable car** / camel |
-| 7 | Pelé, from Brazil, was a famous footballer who won three World Cups. | Pelé was a famous… | **footballer** / singer |
+| 7 | Pelé, from Brazil, was a famous soccer player who won three World Cups. | Pelé was a famous… | **soccer player** / singer |
 | 8 | People in Brazil speak Portuguese, not Spanish. | Which language do people in Brazil speak? | **Portuguese** / Spanish |
 | 9 | São Paulo is the largest city in South America. | Which is the largest city in South America? | **São Paulo** / Buenos Aires |
 | 10 | The giant Itaipu Dam on the Paraná River is shared by Brazil and Paraguay. | The Itaipu Dam is shared by Brazil and… | **Paraguay** / Mexico |
-| 11 | Feijoada, a stew of black beans and pork, is one of Brazil's favourite dishes. | Feijoada is a stew made with… | **black beans** / fish |
+| 11 | Feijoada, a stew of black beans and pork, is one of Brazil's favorite dishes. | Feijoada is a stew made with… | **black beans** / fish |
 | 12 | Capoeira, from Brazil, mixes martial arts with dance and music. | Capoeira mixes martial arts with… | **dance** / swimming |
 
-## Argentina, Uruguay & Paraguay
+## Río de la Plata
 
 | # | Fact | Question | Answers |
 |---|---|---|---|
-| 1 | Aconcagua in Argentina, 6,961 metres high, is the highest mountain in the Americas. | Which is the highest mountain in the Americas? | **Aconcagua** / Denali |
+| 1 | Aconcagua in Argentina, 6,961 meters high, is the highest mountain in the Americas. | Which is the highest mountain in the Americas? | **Aconcagua** / Denali |
 | 2 | The tango dance was born in Buenos Aires and Montevideo. | Tango is a… | **dance** / dessert |
-| 3 | Uruguay hosted and won the first football World Cup, in 1930. | In which year was the first football World Cup? | **1930** / 1966 |
+| 3 | Uruguay hosted and won the first soccer World Cup, in 1930. | In which year was the first soccer World Cup? | **1930** / 1966 |
 | 4 | Huge pieces of ice break off the Perito Moreno Glacier in Argentina and crash into the lake below. | Perito Moreno is a… | **glacier** / volcano |
-| 5 | Gauchos are the cowboys of the grasslands, called the pampas, of Argentina and Uruguay. | Gauchos are… | **cowboys** / fishermen |
+| 5 | Gauchos are the cowboys of the grasslands, called the Pampas, of Argentina and Uruguay. | Gauchos are… | **cowboys** / fishermen |
 | 6 | Ushuaia, at the southern tip of Argentina, calls itself the "End of the World". | Ushuaia calls itself the End of the… | **World** / Rainbow |
 | 7 | Most people in Paraguay speak both Spanish and Guaraní, an Indigenous language. | Guaraní is spoken by most people in… | **Paraguay** / Spain |
-| 8 | Mate is a herbal drink sipped through a metal straw from a hollow gourd. | Mate is drunk through a metal… | **straw** / spoon |
+| 8 | Mate is an herbal drink sipped through a metal straw from a hollow gourd. | Mate is drunk through a metal… | **straw** / spoon |
 | 9 | Argentinosaurus, one of the largest dinosaurs ever found, was discovered in Argentina. | Argentinosaurus was a giant… | **dinosaur** / whale |
 | 10 | At the Valdés Peninsula in Argentina, orcas swim up onto the beach to catch sea lions. | Orcas at the Valdés Peninsula hunt… | **sea lions** / camels |
-| 11 | The footballer Lionel Messi was born in Rosario, Argentina. | Lionel Messi was born in… | **Argentina** / Portugal |
-| 12 | In 2007, Uruguay began giving a laptop to every child in its state schools. | Uruguay gave every state-school child a… | **laptop** / pony |
+| 11 | The soccer player Lionel Messi was born in Rosario, Argentina. | Lionel Messi was born in… | **Argentina** / Portugal |
+| 12 | In 2007, Uruguay began giving a laptop to every child in its public schools. | Uruguay gave every public-school child a… | **laptop** / pony |
 
 ## Australia West
 
@@ -155,7 +155,7 @@ The right answer is in **bold**.
 | 8 | Australia is the only country that covers a whole continent. | Australia is the only country that covers a whole… | **continent** / ocean |
 | 9 | Some boomerangs, made by Aboriginal Australians, are shaped to come back when thrown. | A returning boomerang is shaped to… | **come back when thrown** / float on water |
 | 10 | Aboriginal Australians have cultures more than 50,000 years old, among the oldest in the world. | Aboriginal Australian cultures are more than… | **50,000 years old** / 500 years old |
-| 11 | Wombats make poo shaped like little cubes. | Wombat poo is shaped like… | **cubes** / stars |
+| 11 | Wombats make poop shaped like little cubes. | Wombat poop is shaped like… | **cubes** / stars |
 | 12 | The call of the kookaburra, an Australian bird, sounds like loud laughing. | The kookaburra's call sounds like… | **laughing** / barking |
 
 ## New Zealand
@@ -173,4 +173,4 @@ The right answer is in **bold**.
 | 9 | New Zealand has two main islands: the North Island and the South Island. | What are New Zealand's two main islands called? | **North Island and South Island** / East Island and West Island |
 | 10 | Rotorua is famous for its geysers and bubbling mud pools. | Rotorua is famous for its bubbling… | **mud pools** / chocolate fountains |
 | 11 | The kea, a parrot from New Zealand's mountains, is very clever and likes to pull things off cars. | The kea is a clever… | **parrot** / dog |
-| 12 | Moas were giant birds that could not fly. Some were 3.6 metres tall. They died out about 600 years ago. | Moas were giant… | **birds** / lizards |
+| 12 | Moas were giant birds that could not fly. Some were 3.6 meters tall. They died out about 600 years ago. | Moas were giant… | **birds** / lizards |

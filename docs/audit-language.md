@@ -3,13 +3,16 @@
 Only grammar, spelling, punctuation and phrase formation. The facts themselves are not checked (the owner did that).
 Nothing here is changed in the game until the owner approves it.
 
+**Batch 1 and US English: approved and done (owner, 2026-12-30).** The tables of batch 1 show the old text and the approved text
+(before US spelling). **Batches 2 and 3: read, waiting for the owner.**
+
 ## Progress
 
 | Batch | Files | Read | Found |
 |---|---|---|---|
-| 1 | `src/facts` (all 1,685 facts and questions, every line) | done | 36 + 1 group |
-| 2 | `src/challenges/challenges.ts` | not started | |
-| 3 | `src/cards`, wonder stories in `src/web/countries.ts`, `src/web/postcards.ts` | not started | |
+| 1 | `src/facts` (all 1,685 facts and questions, every line) | done, fixed | 36 + 1 group |
+| 2 | `src/challenges/challenges.ts` (995 questions: every question sentence and every answer word) | done | 4 |
+| 3 | `src/cards`, wonder stories in `src/web/countries.ts`, `src/web/postcards.ts` | done | 7 |
 
 In `src/facts`, `tags.ts`, `sort50.ts` and `sort100.ts` hold no text that players see, so they are not part of this check.
 
@@ -67,9 +70,35 @@ line in `src/facts/tags.ts` needs the new id. Saved games keep working, but a pl
 River names have a small "river" in some lines ("the Tigris river") and a capital in others ("the Congo River").
 Proposed: "River" when it is part of a name. Lines: geo-exam.ts:11, geo-exam.ts:58, geo-exam.ts:63, geo-exam.ts:66, geo-exam.ts:111, geo-exam.ts:128, geo-exam.ts:139, geo-exam.ts:171, new50.ts:229, new100.ts:294, new100.ts:645, new100.ts:689, new100.ts:723, new100.ts:779.
 
-## US English (waiting for the owner's decision)
+## Batch 2: challenges (waiting for the owner)
 
-The texts are in British spelling now. In `src/facts`, 105 facts have a British spelling and 32 have a British word
+The questions are made by `scripts/challenges-make.ts` from 10 sentence patterns, so each fix is one place. The pairs of question and
+right answer are data, not language: they were not checked.
+
+| File and line | Now | Proposed | How serious |
+|---|---|---|---|
+| src/engine/quiz.ts:129 | The capital of the United States is Washington D.C.. | one period at the end | medium (visa test note) |
+| scripts/challenges-make.ts:35 | What is the capital of Dominican Republic? | What is the capital of the Dominican Republic? (also in the "Where is", "borders" and "money" questions and the visa test notes) | medium |
+| scripts/challenges-make.ts | The money of Spain is the Euro. | The money of Spain is the euro. (all money names with a small letter inside this sentence) | low |
+| data/countries.json name | Washington D.C. | Washington, D.C. (US style) | low |
+
+## Batch 3: cards, wonder stories, postcards (waiting for the owner)
+
+The postcards have no text of their own: they show facts from batch 1.
+
+| File and line | Now | Proposed | How serious |
+|---|---|---|---|
+| src/cards/cards.ts, k6 | Travel Points come from new countries | Travel Points come from new areas | medium (the rule is one point for each new area) |
+| src/cards/cards.ts, k5 | Answer correctly 2 of 3 questions about the country | Answer 2 of 3 questions about the country correctly | medium |
+| scripts/card-countries.ts:12 | in DR Congo; in Gambia | in the DR Congo; in the Gambia (as in the questions) | medium |
+| src/cards/countries.ts | The Euro falls against other currencies. | The euro falls against other currencies. | low |
+| src/cards/cards.ts, k7 | On a long trip Kris Ann accepts a challenge! | On a long trip, Kris Ann accepts a challenge! | low |
+| src/cards/cards.ts, k2 | gives 1 point more | gives 1 extra point | low |
+| src/web/countries.ts, Milford Sound | A deep sea inlet, carved by glaciers | A deep inlet of the sea, carved by glaciers | low ("deep sea" reads as the deep ocean) |
+
+## US English (approved and done, 2026-12-30)
+
+The texts were in British spelling. In `src/facts`, 105 facts have a British spelling and 32 have a British word
 (some have both). Where the question or the right answer changes, the tag id changes too.
 
 - **Spelling:** metres, kilometres, colour, favourite, centre, theatre, harbour, neighbour, travelling, traveller,
@@ -79,3 +108,5 @@ The texts are in British spelling now. In `src/facts`, 105 facts have a British 
   furniture shop (furniture store), St (St.).
 - **Keep:** names such as Sydney Harbour Bridge; "underground railway" in London (in the USA, "Underground Railroad" is
   something else); metres and kilometres stay the units, only the spelling changes.
+- **Also changed:** sweets (candy), beetroot (beets), mobile phones (cell phones), 60 tonnes (60 metric tons), 17 March (March 17), power cut
+  (power outage), roadworks (road work), cash machines (ATMs), check-up (checkup), licence (license), the date on the privacy page.

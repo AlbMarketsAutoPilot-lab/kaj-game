@@ -9,7 +9,7 @@ The right answer is in **bold**.
 
 | # | Fact | Question | Answers |
 |---|---|---|---|
-| 1 | The Tibetan Plateau is the highest and largest high plateau on Earth, mostly more than 4,000 metres high. | The Tibetan Plateau is the… | **highest plateau on Earth** / lowest desert on Earth |
+| 1 | The Tibetan Plateau is the highest and largest plateau on Earth, mostly more than 4,000 meters high. | The Tibetan Plateau is the… | **highest plateau on Earth** / lowest desert on Earth |
 | 2 | The Potala Palace in Lhasa, Tibet, has more than 1,000 rooms and was the home of the Dalai Lama. | The Potala Palace is in which city? | **Lhasa** / Beijing |
 | 3 | The Taklamakan in western China is one of the largest sand deserts in the world. | The Taklamakan is a… | **desert** / forest |
 | 4 | Wild giant pandas live in the mountain forests of Sichuan and nearby provinces, and eat mostly bamboo. | Giant pandas eat mostly… | **bamboo** / fish |
@@ -26,9 +26,9 @@ The right answer is in **bold**.
 
 | # | Fact | Question | Answers |
 |---|---|---|---|
-| 1 | The Great Wall of China was built over many centuries to protect China from invaders. | The Great Wall was built to protect China from… | **invaders** / floods |
+| 1 | The Great Wall of China is made of many walls built over many centuries, stretching for thousands of kilometers. | The Great Wall of China stretches for thousands of… | **kilometers** / centimeters |
 | 2 | The Forbidden City in Beijing was the palace of China's emperors for about 500 years. | The Forbidden City was the home of… | **emperors** / monks |
-| 3 | The Terracotta Army near Xi'an is thousands of life-size clay soldiers buried with China's first emperor. | The Terracotta Army soldiers are made of… | **clay** / gold |
+| 3 | Chinese New Year, also called the Spring Festival, is celebrated with red lanterns and dragon dances. | Chinese New Year is also called the… | **Spring Festival** / Snow Festival |
 | 4 | Paper was invented in China about 2,000 years ago. | Which of these was invented in China? | **Paper** / The telescope |
 | 5 | In the Chinese calendar, each year is named after one of 12 animals, such as the rat, the dragon and the pig. | How many animals are in the Chinese zodiac? | **12** / 7 |
 | 6 | The Three Gorges Dam on the Yangtze River is the world's largest power station. | The Three Gorges Dam is on which river? | **The Yangtze** / The Nile |
@@ -37,7 +37,7 @@ The right answer is in **bold**.
 | 9 | People in China have been drinking tea for thousands of years. | Tea drinking began in… | **China** / England |
 | 10 | The magnetic compass was first made in China. | The magnetic compass was first made in… | **China** / Egypt |
 | 11 | The Grand Canal, from Beijing to Hangzhou, is the longest canal in the world. Parts of it are 2,500 years old. | The Grand Canal is a man-made… | **waterway** / mountain |
-| 12 | Confucius was a Chinese teacher, about 2,500 years ago, whose ideas about respect and family are still followed. | Confucius was a famous… | **teacher** / emperor |
+| 12 | Confucius was a Chinese teacher who lived about 2,500 years ago. His ideas about respect and family are still followed. | Confucius was a famous… | **teacher** / emperor |
 
 ## Mongolia
 
@@ -46,7 +46,7 @@ The right answer is in **bold**.
 | 1 | Genghis Khan founded the Mongol Empire in 1206. It became the largest connected land empire in history. | Who founded the Mongol Empire? | **Genghis Khan** / Alexander the Great |
 | 2 | Many Mongolians still live in gers: round tents made of felt that can be moved. | A ger is a… | **round felt tent** / horse saddle |
 | 3 | In the 1920s, explorers found the first known dinosaur eggs in the Gobi Desert. | The Gobi Desert is famous for the discovery of… | **dinosaur eggs** / gold mines |
-| 4 | Mongolia is the country with the fewest people for its size in the world. | For its size, Mongolia has the… | **fewest people per square kilometre** / most people per square kilometre |
+| 4 | Mongolia is the country with the fewest people for its size in the world. | For its size, Mongolia has the… | **fewest people per square kilometer** / most people per square kilometer |
 | 5 | The Naadam festival has three games: wrestling, horse racing and archery. | Naadam includes wrestling, horse racing and… | **archery** / swimming |
 | 6 | In Mongolian throat singing, one singer can make two notes at the same time. | In throat singing, one person sings… | **two notes at once** / without making a sound |
 | 7 | In the horse races of the Naadam festival, the riders are children. | In Naadam horse races, the riders are… | **children** / grandparents |
@@ -65,32 +65,32 @@ The right answer is in **bold**.
 | 3 | Taekwondo is a Korean martial art and an Olympic sport. | Taekwondo is a… | **martial art** / dance |
 | 4 | The Demilitarized Zone, about 4 km wide, separates North and South Korea. Few people enter it, so wildlife thrives there. | About how wide is the zone between North and South Korea? | **About 4 km** / About 400 km |
 | 5 | On Jeju Island, women divers called haenyeo collect seafood from the sea floor without oxygen tanks. | The haenyeo divers of Jeju are… | **women** / children |
-| 6 | In the 1590s, Admiral Yi Sun-sin used armoured "turtle ships" to defend Korea. | The Korean "turtle ship" was a… | **warship** / temple |
+| 6 | In the 1590s, Admiral Yi Sun-sin used armored "turtle ships" to defend Korea. | The Korean "turtle ship" was a… | **warship** / temple |
 | 7 | Gyeongju was the capital of the Silla kingdom for about 1,000 years and is full of royal tombs and temples. | Gyeongju was the capital of which kingdom? | **Silla** / Joseon |
 | 8 | K-pop, Korean pop music with big dance routines, has fans all over the world. | K-pop is a style of… | **music** / food |
-| 9 | The hanbok is traditional Korean clothing with bright colours and simple lines. | A hanbok is traditional Korean… | **clothing** / soup |
-| 10 | Gyeongbokgung, in Seoul, is a royal palace first built in 1395. | Gyeongbokgung is a royal… | **palace** / harbour |
+| 9 | The hanbok is traditional Korean clothing with bright colors and simple lines. | A hanbok is traditional Korean… | **clothing** / soup |
+| 10 | Gyeongbokgung, in Seoul, is a royal palace first built in 1395. | Gyeongbokgung is a royal… | **palace** / harbor |
 | 11 | Mount Paektu, on the border of North Korea and China, is the highest mountain in Korea and has a lake in its crater. | Mount Paektu has a… | **crater lake** / glacier |
-| 12 | Bibimbap is a Korean bowl of rice mixed with vegetables, egg and chilli paste. | Bibimbap is a bowl of… | **rice and vegetables** / noodles and soup |
+| 12 | Bibimbap is a Korean bowl of rice mixed with vegetables, egg and chili paste. | Bibimbap is a bowl of… | **rice and vegetables** / noodles and soup |
 
 ## Japan
 
 | # | Fact | Question | Answers |
 |---|---|---|---|
-| 1 | Mount Fuji, Japan's highest mountain at 3,776 metres, is a volcano. | Mount Fuji is a… | **volcano** / glacier |
+| 1 | Mount Fuji, Japan's highest mountain at 3,776 meters, is a volcano. | Mount Fuji is a… | **volcano** / glacier |
 | 2 | Japan's high-speed "bullet train", the shinkansen, started running in 1964. | Japan's bullet train is called the… | **shinkansen** / sushi |
 | 3 | Japan is made of four main islands and thousands of smaller ones. | How many main islands does Japan have? | **Four** / Ten |
 | 4 | In spring, Japanese people enjoy hanami: picnics under the cherry blossoms. | At hanami, people look at… | **cherry blossoms** / falling snow |
 | 5 | Sumo is a very old Japanese style of wrestling. | Sumo is a kind of… | **wrestling** / swimming |
 | 6 | Origami is the Japanese art of folding paper into shapes, like cranes. | Origami is the art of folding… | **paper** / cloth |
 | 7 | Japan has many earthquakes because it lies on the Pacific "Ring of Fire". | Japan lies on the Pacific… | **Ring of Fire** / Ice Belt |
-| 8 | The Fushimi Inari shrine in Kyoto has thousands of bright orange-red torii gates. | What colour are the gates of Fushimi Inari? | **Orange-red** / Blue |
+| 8 | The Fushimi Inari shrine in Kyoto has thousands of bright orange-red torii gates. | What color are the gates of Fushimi Inari? | **Orange-red** / Blue |
 | 9 | Japanese "snow monkeys" warm themselves in hot springs in winter. | Japan's snow monkeys warm up in… | **hot springs** / caves |
 | 10 | Himeji Castle is called the "White Heron Castle" because of its white walls. | Himeji Castle is nicknamed the… | **White Heron Castle** / Black Dragon Castle |
 | 11 | The word "emoji" comes from Japanese: "e" means picture and "moji" means character. | The word "emoji" comes from… | **Japanese** / English |
 | 12 | Sushi is made with rice seasoned with vinegar, often with raw fish or vegetables. | Sushi is made with… | **vinegared rice** / bread |
 
-## Mainland Southeast Asia
+## Indochina
 
 | # | Fact | Question | Answers |
 |---|---|---|---|
@@ -107,7 +107,7 @@ The right answer is in **bold**.
 | 11 | Brunei is a small country on the island of Borneo, which it shares with Malaysia and Indonesia. | Brunei is on which island? | **Borneo** / Sumatra |
 | 12 | Muay Thai, Thailand's national sport, is called "the art of eight limbs". | Muay Thai is a… | **martial art** / rice dish |
 
-## Maritime Southeast Asia
+## Malay Islands
 
 | # | Fact | Question | Answers |
 |---|---|---|---|
@@ -121,7 +121,7 @@ The right answer is in **bold**.
 | 8 | The Banaue Rice Terraces in the Philippines were carved into the mountains by hand by the Ifugao people, and farmers still grow rice on them today. | The Banaue terraces are used to grow… | **rice** / grapes |
 | 9 | The Chocolate Hills on Bohol, in the Philippines, are more than 1,000 hills that turn brown in the dry season. | The Chocolate Hills turn brown in the… | **dry season** / winter snow |
 | 10 | Papua New Guinea has more than 800 languages, more than any other country. | About how many languages are spoken in Papua New Guinea? | **More than 800** / About 8 |
-| 11 | Timor-Leste became independent in 2002, one of the newest countries in the world. | Timor-Leste became independent in… | **2002** / 1802 |
+| 11 | Timor-Leste became independent in 2002 and is one of the newest countries in the world. | Timor-Leste became independent in… | **2002** / 1802 |
 | 12 | Bali, in Indonesia, is called the "Island of the Gods". | Which island is called the "Island of the Gods"? | **Bali** / Borneo |
 
 ## North Africa
@@ -131,12 +131,12 @@ The right answer is in **bold**.
 | 1 | The Sahara is the largest hot desert in the world. | Which is the largest hot desert in the world? | **The Sahara** / The Gobi |
 | 2 | Al-Qarawiyyin in Fes, Morocco, founded in 859, is one of the oldest universities still open. | The old university of Al-Qarawiyyin is in which city? | **Fes** / Tunis |
 | 3 | Chefchaouen in Morocco is famous for its streets and houses painted blue. | Chefchaouen is famous for its… | **blue streets** / red sand |
-| 4 | Hannibal, a general of ancient Carthage in today's Tunisia, crossed the Alps with war elephants. | Hannibal crossed the Alps with… | **elephants** / camels |
+| 4 | Chott el Djerid in Tunisia is a huge salt lake that is dry for most of the year. | Chott el Djerid in Tunisia is a huge… | **salt lake** / forest |
 | 5 | Desert scenes of Luke Skywalker's home planet in Star Wars were filmed in Tunisia. | Star Wars desert scenes were filmed in… | **Tunisia** / Iceland |
 | 6 | Algeria is the largest country in Africa. | Which is the largest country in Africa? | **Algeria** / Libya |
 | 7 | The Atlas Mountains stretch across Morocco, Algeria and Tunisia. | The Atlas Mountains are in… | **North Africa** / South America |
 | 8 | Couscous, tiny steamed balls of semolina wheat, is a traditional North African dish. | Couscous is made from… | **semolina wheat** / rice |
-| 9 | Leptis Magna in Libya is one of the best-kept ruins of an ancient Roman city. | Leptis Magna is an ancient… | **Roman city** / Egyptian pyramid |
+| 9 | Leptis Magna in Libya is one of the best-preserved ruins of an ancient Roman city. | Leptis Magna is an ancient… | **Roman city** / Egyptian pyramid |
 | 10 | Argan trees grow mainly in Morocco, and goats climb into them to eat the fruit. | Which animals climb argan trees in Morocco? | **Goats** / Cows |
 | 11 | The Tuareg people of the Sahara are called the "blue people" because of their indigo-dyed clothes. | The Tuareg are called the "blue people" because of their… | **indigo clothes** / blue eyes |
 | 12 | Every evening, Jemaa el-Fnaa square in Marrakesh fills with storytellers, musicians and food stalls. | Jemaa el-Fnaa is a famous… | **market square** / mountain |
@@ -162,7 +162,7 @@ The right answer is in **bold**.
 
 | # | Fact | Question | Answers |
 |---|---|---|---|
-| 1 | Timbuktu in Mali was a great centre of learning. Its families kept thousands of old handwritten books. | Timbuktu is famous for its old… | **handwritten books** / castles |
+| 1 | Timbuktu in Mali was a great center of learning. Its families kept thousands of old handwritten books. | Timbuktu is famous for its old… | **handwritten books** / castles |
 | 2 | The Great Mosque of Djenné in Mali is the largest mud-brick building in the world. | The Great Mosque of Djenné is made of… | **mud bricks** / marble |
 | 3 | Mansa Musa, a king of Mali in the 1300s, was so rich in gold that he is called one of the richest people ever. | Mansa Musa was a rich king of… | **Mali** / Egypt |
 | 4 | The Sahel is a strip of dry grassland south of the Sahara. "Sahel" means "shore" in Arabic. | The word "Sahel" means… | **shore** / sand |
@@ -170,7 +170,7 @@ The right answer is in **bold**.
 | 6 | The Niger River flows in a big curve through Mali and Niger. | Which river flows through Mali and Niger? | **The Niger** / The Congo |
 | 7 | Thousands of years ago the Sahara was green. Rock paintings in Chad show cattle and giraffes. | Old rock paintings show that the Sahara was once… | **green** / covered in ice |
 | 8 | The Richat Structure in Mauritania is a giant set of rock rings, 40 km wide, called the "Eye of the Sahara". | The Richat Structure is called the Eye of the… | **Sahara** / Ocean |
-| 9 | Mauritania's iron ore trains are among the longest in the world, about 2.5 km long. | Mauritania's iron ore trains are about… | **2.5 km long** / 20 metres long |
-| 10 | Burkina Faso hosts FESPACO, the biggest film festival in Africa. | FESPACO is a… | **film festival** / football cup |
+| 9 | Mauritania's iron ore trains are among the longest in the world, about 2.5 km long. | Mauritania's iron ore trains are about… | **2.5 km long** / 20 meters long |
+| 10 | Burkina Faso hosts FESPACO, the biggest film festival in Africa. | FESPACO is a… | **film festival** / soccer cup |
 | 11 | The last West African giraffes live in the wild only in Niger. | The last wild West African giraffes live in… | **Niger** / Morocco |
 | 12 | Baobab trees store water in their huge trunks to survive the dry season. | Baobab trees store water in their… | **trunks** / leaves |

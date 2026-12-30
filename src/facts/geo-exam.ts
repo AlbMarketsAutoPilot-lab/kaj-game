@@ -8,7 +8,7 @@ export const GEO_EXAM_50: FactBatch = {
   // ---------- Europe ----------
   spain: [
     f('The Meseta, a high, flat plateau, covers most of the middle of Spain. Madrid stands on it.', 'What covers most of the middle of Spain?', 'A high, flat plateau', 'A rainforest'),
-    f('The Ebro, the longest river that flows only through Spain, reaches the Mediterranean Sea.', 'The Ebro river flows into which sea?', 'The Mediterranean Sea', 'The North Sea'),
+    f('The Ebro, the longest river that flows only through Spain, reaches the Mediterranean Sea.', 'The Ebro River flows into which sea?', 'The Mediterranean Sea', 'The North Sea'),
   ],
   portugal: [
     f('The Tagus, the longest river of Spain and Portugal, reaches the Atlantic Ocean at Lisbon.', 'Which river reaches the sea at Lisbon?', 'The Tagus', 'The Rhine'),
@@ -28,7 +28,7 @@ export const GEO_EXAM_50: FactBatch = {
   ],
   benelux: [
     f('The Dutch have pumped water out of lakes and the sea to make new land, called polders.', 'Land the Dutch have taken from the water is called…', 'polders', 'fjords'),
-    f('The highest hill in the European part of the Netherlands, the Vaalserberg, is only about 320 metres high.', 'About how high is the highest hill in the European Netherlands?', 'About 320 metres', 'About 3,200 metres'),
+    f('The highest hill in the European part of the Netherlands, the Vaalserberg, is only about 320 meters high.', 'About how high is the highest hill in the European Netherlands?', 'About 320 meters', 'About 3,200 meters'),
   ],
   alps: [
     f('Both the Rhine and the Rhône rivers begin high in the Swiss Alps.', 'The Rhine and the Rhône both begin in…', 'the Swiss Alps', 'the Pyrenees'),
@@ -48,22 +48,22 @@ export const GEO_EXAM_50: FactBatch = {
   ],
   iceland: [
     f('Gullfoss is one of the most famous waterfalls in Iceland.', 'Gullfoss in Iceland is a famous…', 'waterfall', 'volcano'),
-    f('Surtsey, an island off the south coast of Iceland, was born from a volcano under the sea in 1963.', 'The island of Surtsey was made by…', 'a volcano eruption', 'people'),
+    f('Surtsey, an island off the south coast of Iceland, was born from a volcano under the sea in 1963.', 'The island of Surtsey was made by…', 'a volcanic eruption', 'people'),
   ],
   poland: [
     f("Poland's northern coast lies on the Baltic Sea.", "Poland's coast is on which sea?", 'The Baltic Sea', 'The Black Sea'),
     f('The Błędów Desert in southern Poland is an area of sand sometimes called the "Polish Sahara".', 'The Błędów Desert in Poland is made of…', 'sand', 'ice'),
   ],
   'czechia-slovakia-hungary': [
-    f('The Vltava river flows through Prague, the capital of Czechia.', 'Which river flows through Prague?', 'The Vltava', 'The Thames'),
+    f('The Vltava River flows through Prague, the capital of Czechia.', 'Which river flows through Prague?', 'The Vltava', 'The Thames'),
     f('The Great Hungarian Plain, flat grassland called the puszta, covers about half of Hungary.', 'The puszta in Hungary is…', 'flat grassland', 'a mountain range'),
   ],
   baltics: [
     f("Estonia has more than 2,000 islands. Saaremaa is the biggest.", "Which is Estonia's biggest island?", 'Saaremaa', 'Sicily'),
-    f('The Daugava river flows through Riga, the capital of Latvia, into the Baltic Sea.', 'Which river flows through Riga?', 'The Daugava', 'The Volga'),
+    f('The Daugava River flows through Riga, the capital of Latvia, into the Baltic Sea.', 'Which river flows through Riga?', 'The Daugava', 'The Volga'),
   ],
   'belarus-ukraine-moldova': [
-    f('The Dnieper river flows through Kyiv, the capital of Ukraine, and into the Black Sea.', 'Which river flows through Kyiv?', 'The Dnieper', 'The Rhine'),
+    f('The Dnieper River flows through Kyiv, the capital of Ukraine, and into the Black Sea.', 'Which river flows through Kyiv?', 'The Dnieper', 'The Rhine'),
     f('Moldova lies mostly between two rivers, the Prut and the Dniester.', 'Moldova lies mostly between the Prut and the…', 'Dniester', 'Loire'),
   ],
   'western-balkans': [
@@ -108,7 +108,7 @@ export const GEO_EXAM_50: FactBatch = {
     f('The Jordan Valley lies in a rift, a long crack in the Earth\'s crust that continues south to East Africa.', 'The rift of the Jordan Valley continues south to…', 'East Africa', 'Greenland'),
   ],
   iraq: [
-    f('Baghdad, the capital of Iraq, lies on the Tigris river.', 'Baghdad lies on which river?', 'The Tigris', 'The Nile'),
+    f('Baghdad, the capital of Iraq, lies on the Tigris River.', 'Baghdad lies on which river?', 'The Tigris', 'The Nile'),
     f('Summers in Iraq are very hot: in Baghdad the afternoon temperature is often about 45 °C.', 'Summers in Baghdad are…', 'very hot', 'cold and rainy'),
   ],
   'saudi-yemen': [
@@ -125,7 +125,7 @@ export const GEO_EXAM_50: FactBatch = {
   ],
   kazakhstan: [
     f('Much of Kazakhstan is steppe: huge, dry, flat grassland.', 'The steppe of Kazakhstan is…', 'dry grassland', 'rainforest'),
-    f('The Irtysh river flows from China through Kazakhstan into Russia.', 'The Irtysh flows from China through Kazakhstan into…', 'Russia', 'India'),
+    f('The Irtysh River flows from China through Kazakhstan into Russia.', 'The Irtysh flows from China through Kazakhstan into…', 'Russia', 'India'),
   ],
   'central-asia': [
     f('The Karakum Desert covers most of Turkmenistan.', 'Most of Turkmenistan is covered by…', 'the Karakum Desert', 'rainforest'),
@@ -133,11 +133,11 @@ export const GEO_EXAM_50: FactBatch = {
   ],
   'pakistan-afghanistan': [
     f('The Hindu Kush mountains cover much of Afghanistan.', 'The Hindu Kush mountains are mostly in…', 'Afghanistan', 'Peru'),
-    f('Near Gilgit in Pakistan, three great mountain ranges meet: the Himalaya, the Karakoram and the Hindu Kush.', 'How many great mountain ranges meet near Gilgit in Pakistan?', 'Three', 'Ten'),
+    f('Near Gilgit in Pakistan, three great mountain ranges meet: the Himalayas, the Karakoram and the Hindu Kush.', 'How many great mountain ranges meet near Gilgit in Pakistan?', 'Three', 'Ten'),
   ],
   india: [
-    f('The Ganges river begins in the Himalayas and flows into the Bay of Bengal.', 'The Ganges flows into the…', 'Bay of Bengal', 'Red Sea'),
-    f('The Thar Desert lies in north-west India, on the border with Pakistan.', 'The Thar Desert lies in India and…', 'Pakistan', 'Japan'),
+    f('The Ganges River begins in the Himalayas and flows into the Bay of Bengal.', 'The Ganges flows into the…', 'Bay of Bengal', 'Red Sea'),
+    f('The Thar Desert lies in northwest India, on the border with Pakistan.', 'The Thar Desert lies in India and…', 'Pakistan', 'Japan'),
   ],
   'nepal-bhutan-bangladesh': [
     f("Eight of the world's ten highest mountains are in Nepal or on its borders.", "How many of the world's ten highest mountains are in Nepal or on its borders?", 'Eight', 'One'),
@@ -156,7 +156,7 @@ export const GEO_EXAM_50: FactBatch = {
     f("Lake Khövsgöl holds most of Mongolia's fresh water.", "Lake Khövsgöl holds most of Mongolia's…", 'fresh water', 'oil'),
   ],
   korea: [
-    f('About 70% of the Korean Peninsula is mountains.', 'Most of the Korean Peninsula is…', 'mountains', 'desert'),
+    f('About 70% of the Korean Peninsula is covered by mountains.', 'Most of the Korean Peninsula is covered by…', 'mountains', 'desert'),
     f("South Korea's highest mountain, Hallasan, is a volcano on Jeju Island.", "South Korea's highest mountain, Hallasan, is on which island?", 'Jeju', 'Hawaii'),
   ],
   japan: [
@@ -168,7 +168,7 @@ export const GEO_EXAM_50: FactBatch = {
     f("Myanmar's coast faces the Bay of Bengal and the Andaman Sea.", "Myanmar's coast faces the Bay of…", 'Bengal', 'Biscay'),
   ],
   thailand: [
-    f('The Chao Phraya river flows through Bangkok into the Gulf of Thailand.', 'Which river flows through Bangkok?', 'The Chao Phraya', 'The Amazon'),
+    f('The Chao Phraya River flows through Bangkok into the Gulf of Thailand.', 'Which river flows through Bangkok?', 'The Chao Phraya', 'The Amazon'),
     f("Thailand's rainy season, from about May to October, comes with the monsoon winds.", "Thailand's rainy season comes with the…", 'monsoon', 'midnight sun'),
   ],
   'cambodia-laos-vietnam': [
@@ -209,12 +209,12 @@ export const GEO_EXAM_50: FactBatch = {
     f('The Ténéré, a sandy desert in Niger and Chad, is part of the Sahara.', 'The Ténéré is part of which desert?', 'The Sahara', 'The Gobi'),
   ],
   'west-coast': [
-    f('Mount Fogo, on the islands of Cabo Verde, is an active volcano.', 'Mount Fogo on Cabo Verde is an active…', 'volcano', 'glacier'),
+    f('Mount Fogo, on the islands of Cabo Verde, is an active volcano.', 'Mount Fogo in Cabo Verde is an active…', 'volcano', 'glacier'),
     f("Monrovia, the capital of Liberia, is one of the world's wettest capital cities.", 'Monrovia is one of the world\'s…', 'wettest capitals', 'driest capitals'),
   ],
   'gulf-of-guinea': [
     f('Togo is a long, narrow country: it is about 50 km wide at the coast and more than 500 km long.', 'What shape is Togo?', 'Long and narrow', 'Round'),
-    f('The equator and the line of 0° longitude cross in the sea of the Gulf of Guinea.', 'The equator and 0° longitude cross in the…', 'Gulf of Guinea', 'Indian Ocean'),
+    f('The equator and the line of 0° longitude cross in the Gulf of Guinea.', 'The equator and 0° longitude cross in the…', 'Gulf of Guinea', 'Indian Ocean'),
   ],
   nigeria: [
     f('The Niger River and the Benue River meet at Lokoja, in the middle of Nigeria.', 'At Lokoja, the Niger meets which river?', 'The Benue', 'The Thames'),
@@ -222,7 +222,7 @@ export const GEO_EXAM_50: FactBatch = {
   ],
   sudan: [
     f('The Blue Nile and the White Nile meet at Khartoum, the capital of Sudan.', 'Which two rivers meet at Khartoum?', 'The Blue Nile and the White Nile', 'The Congo and the Niger'),
-    f('The Nubian Desert lies in north-east Sudan.', 'The Nubian Desert is in…', 'Sudan', 'Mongolia'),
+    f('The Nubian Desert lies in northeast Sudan.', 'The Nubian Desert is in…', 'Sudan', 'Mongolia'),
   ],
   'horn-of-africa': [
     f('The high Ethiopian Highlands are often called the "Roof of Africa".', 'The Ethiopian Highlands are called the…', 'Roof of Africa', 'Heart of Asia'),
@@ -245,7 +245,7 @@ export const GEO_EXAM_50: FactBatch = {
     f('Burundi lies on the shore of Lake Tanganyika.', 'Burundi lies on which lake?', 'Lake Tanganyika', 'Lake Titicaca'),
   ],
   madagascar: [
-    f("Madagascar's east coast gets far more rain than its dry south-west.", 'Which side of Madagascar gets the most rain?', 'The east coast', 'The south-west'),
+    f("Madagascar's east coast gets far more rain than its dry southwest.", 'Which side of Madagascar gets the most rain?', 'The east coast', 'The southwest'),
     f('The Seychelles are more than 100 islands in the Indian Ocean.', 'The Seychelles lie in which ocean?', 'The Indian Ocean', 'The Arctic Ocean'),
   ],
   'angola-namibia': [
@@ -258,7 +258,7 @@ export const GEO_EXAM_50: FactBatch = {
   ],
   'south-africa': [
     f('The Kalahari Desert covers most of Botswana.', 'The Kalahari Desert covers most of…', 'Botswana', 'Kenya'),
-    f('Every part of Lesotho lies more than 1,000 metres above sea level.', "Lesotho's lowest point is…", 'above 1,000 metres', 'below sea level'),
+    f('Every part of Lesotho lies more than 1,000 meters above sea level.', "Lesotho's lowest point is…", 'above 1,000 meters', 'below sea level'),
   ],
   // ---------- North America ----------
   'canada-west': [
@@ -332,7 +332,7 @@ export const GEO_EXAM_50: FactBatch = {
   ],
   'uruguay-paraguay': [
     f('The Paraguay River splits Paraguay in two: the dry Chaco in the west and the greener east.', 'The Paraguay River splits the country into how many parts?', 'Two', 'Five'),
-    f("Uruguay is low and gently hilly: its highest point is only about 500 metres high.", "About how high is Uruguay's highest point?", 'About 500 metres', 'About 5,000 metres'),
+    f("Uruguay is low and gently hilly: its highest point is only about 500 meters high.", "About how high is Uruguay's highest point?", 'About 500 meters', 'About 5,000 meters'),
   ],
   // ---------- Oceania ----------
   'australia-west': [

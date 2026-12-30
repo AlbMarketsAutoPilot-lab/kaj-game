@@ -1429,7 +1429,14 @@ Screen and texts only; no rules, points or saves change. Still 15 slides.
 - The map's note ("No land border…") is removed when a popup or the country popup opens; it used to cover it.
 - Wonder postcards: a night sky (`.pcard-front.night`), and the drawing fills the card (`preserveAspectRatio` slice).
 - The owner's flag at an airport stands beside the plane, not on its nose (`airport` in `props.ts`).
-- "Traveller" everywhere on screen (it was also "Traveler"). The older documents keep their spelling.
+- One spelling of "Traveler" everywhere on screen (US English, see below). The older documents keep their spelling.
 - "Travel Points" in the turn popup and at the guide's airline price; "visiting new areas" (not countries) in the guide
   and the business popup; "+1 point" under the map; the repeated first sentence of "Own a business" is gone.
 - The other 141 postcards (map and emojis) stay as they are (owner).
+
+## US English (owner, 2026-12-30)
+
+- All texts players see are in US English (color, meters, traveler, soccer, fall). Units stay metric; names keep their own spelling
+  (Sydney Harbour Bridge). Code names (`neighbour`, `colours`) are unchanged.
+- The language corrections of `docs/audit-language.md`, batch 1, are in. 58 facts have a new question or right answer, so a new id in
+  `src/facts/tags.ts`; an old saved game may ask such a question once more. SAVE_VERSION stays 22.

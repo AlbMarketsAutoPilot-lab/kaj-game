@@ -5,7 +5,7 @@
 To report a problem, give the area and the number (for example "France 7: wrong year").
 The right answer is in **bold**.
 
-## Spain & Portugal
+## Iberia
 
 | # | Fact | Question | Answers |
 |---|---|---|---|
@@ -56,7 +56,7 @@ The right answer is in **bold**.
 | 11 | The Beatles were a famous band from the city of Liverpool, England. | The Beatles came from which city? | **Liverpool** / Dublin |
 | 12 | The harp is a national symbol of Ireland and appears on its euro coins. | Which instrument is a symbol of Ireland? | **The harp** / The trumpet |
 
-## Germany, Alps & Benelux
+## Germanic Europe
 
 | # | Fact | Question | Answers |
 |---|---|---|---|
@@ -68,7 +68,7 @@ The right answer is in **bold**.
 | 6 | Belgium is famous for its chocolate and its waffles. | Belgium is famous for waffles and… | **chocolate** / rice |
 | 7 | The Berlin Wall divided the city of Berlin from 1961 until it fell in 1989. | In which year did the Berlin Wall fall? | **1989** / 1945 |
 | 8 | Liechtenstein is a tiny country between Switzerland and Austria, and it has no airport. | Liechtenstein lies between Switzerland and… | **Austria** / Portugal |
-| 9 | Some stretches of Germany's motorways, the Autobahn, have no speed limit. | Some parts of the Autobahn have… | **no speed limit** / no cars allowed |
+| 9 | Some stretches of Germany's highways, the Autobahn, have no speed limit. | Some parts of the Autobahn have… | **no speed limit** / no cars allowed |
 | 10 | The Matterhorn, a pyramid-shaped mountain, stands on the border of Switzerland and Italy. | The Matterhorn is a… | **mountain** / lake |
 | 11 | Around 1450, Johannes Gutenberg in Mainz, Germany, started printing books with movable metal letters. | Gutenberg is famous for… | **the printing press** / the telephone |
 | 12 | Luxembourg is the only Grand Duchy in the world: its head of state is a Grand Duke. | Luxembourg's head of state is a… | **Grand Duke** / Sultan |
@@ -77,7 +77,7 @@ The right answer is in **bold**.
 
 | # | Fact | Question | Answers |
 |---|---|---|---|
-| 1 | The Colosseum in Rome held about 50,000 people who came to watch gladiator fights. | The Colosseum was used for… | **gladiator fights** / car races |
+| 1 | The Colosseum in Rome, built almost 2,000 years ago, could hold about 50,000 people. | The Colosseum is in which city? | **Rome** / Milan |
 | 2 | The Leaning Tower of Pisa started to lean while it was being built, because the ground is soft. | Why does the Tower of Pisa lean? | **Soft ground** / An earthquake |
 | 3 | Venice is built on more than 100 small islands, with canals instead of roads for cars. | In Venice, people get around on… | **canals** / underground trains |
 | 4 | Vatican City, inside Rome, is the smallest country in the world. | Which is the smallest country in the world? | **Vatican City** / Monaco |
@@ -116,7 +116,7 @@ The right answer is in **bold**.
 | 3 | Iceland's parliament, the Althing, was founded in the year 930. It is one of the oldest in the world. | The Althing is Iceland's… | **parliament** / biggest volcano |
 | 4 | Iceland sits on the line where the North American and Eurasian tectonic plates are pulling apart. | Iceland sits between the Eurasian plate and the… | **North American plate** / African plate |
 | 5 | Most homes in Iceland are heated with natural hot water from underground. | Most homes in Iceland are heated with… | **hot water from underground** / coal |
-| 6 | There are no snakes living in the wild in Iceland. | Which animal does not live in the wild in Iceland? | **Snakes** / The Arctic fox |
+| 6 | There are no snakes living in the wild in Iceland. | Which animals do not live in the wild in Iceland? | **Snakes** / Arctic foxes |
 | 7 | Icelandic horses are small and strong. No horses from other countries may be brought into Iceland. | Can horses from other countries be brought into Iceland? | **No** / Yes |
 | 8 | Vatnajökull is the biggest glacier in Iceland and covers about 8% of the country. | Vatnajökull is a… | **glacier** / waterfall |
 | 9 | In 2010, ash from the Icelandic volcano Eyjafjallajökull stopped flights across Europe for days. | In 2010, ash from an Icelandic volcano stopped… | **flights across Europe** / trains in Asia |
@@ -124,7 +124,7 @@ The right answer is in **bold**.
 | 11 | Icelandic last names usually come from a parent's first name: "Jónsdóttir" means "Jón's daughter". | The name "Jónsdóttir" means… | **Jón's daughter** / Jón's house |
 | 12 | Millions of Atlantic puffins nest on Iceland's cliffs every summer. | Which seabird nests in Iceland by the millions? | **The Atlantic puffin** / The penguin |
 
-## Poland, Czechia, Slovakia & Hungary
+## Central Europe
 
 | # | Fact | Question | Answers |
 |---|---|---|---|
@@ -141,7 +141,7 @@ The right answer is in **bold**.
 | 11 | The High Tatras, on the border of Slovakia and Poland, are the highest part of the Carpathian Mountains. | The Tatras are part of which mountains? | **The Carpathians** / The Pyrenees |
 | 12 | Białowieża Forest, on the border of Poland and Belarus, is home to the European bison, Europe's heaviest land animal. | Białowieża Forest is home to the European… | **bison** / tiger |
 
-## Baltics, Belarus & Ukraine
+## Eastern Europe
 
 | # | Fact | Question | Answers |
 |---|---|---|---|
@@ -152,8 +152,8 @@ The right answer is in **bold**.
 | 5 | The Curonian Spit, shared by Lithuania and Russia, is a long, thin strip of tall sand dunes. | The Curonian Spit is a long strip of… | **sand dunes** / ice |
 | 6 | Riga, in Latvia, is famous for its many buildings in the Art Nouveau style. | Riga is famous for buildings in which style? | **Art Nouveau** / Aztec |
 | 7 | In 1989, about 2 million people held hands in a chain across Estonia, Latvia and Lithuania: the "Baltic Way". | In the "Baltic Way", people… | **held hands in a long chain** / ran a race |
-| 8 | Moldova's Mileștii Mici is a huge underground wine cellar with about 200 km of tunnels. | Mileștii Mici is a huge underground… | **wine cellar** / train station |
-| 9 | Amber, which is fossilised tree resin, often washes up on the beaches of the Baltic Sea. | Amber is made from old tree… | **resin** / leaves |
+| 8 | Moldova lies between Romania and Ukraine and has no coast on the sea. | Moldova is a country with no… | **sea coast** / rivers |
+| 9 | Amber, which is fossilized tree resin, often washes up on the beaches of the Baltic Sea. | Amber is made from old tree… | **resin** / leaves |
 | 10 | The Antonov An-225, built in Ukraine, was the heaviest airplane ever built. | The Antonov An-225 was a giant… | **airplane** / ship |
 | 11 | Belarus has about 10,000 lakes. | Belarus is known for its many… | **lakes** / volcanoes |
 | 12 | Lithuanian is one of the oldest living languages in Europe, often compared with ancient Sanskrit. | Lithuanian is often compared with which ancient language? | **Sanskrit** / Chinese |
@@ -163,7 +163,7 @@ The right answer is in **bold**.
 | # | Fact | Question | Answers |
 |---|---|---|---|
 | 1 | Dubrovnik in Croatia is surrounded by old stone city walls almost 2 km long. | Dubrovnik is famous for its old… | **city walls** / skyscrapers |
-| 2 | Plitvice Lakes in Croatia are 16 lakes linked by waterfalls. | Plitvice Lakes are linked by… | **waterfalls** / bridges |
+| 2 | The Plitvice Lakes in Croatia are 16 lakes linked by waterfalls. | The Plitvice Lakes are linked by… | **waterfalls** / bridges |
 | 3 | Dalmatian dogs are named after Dalmatia, a region on the coast of Croatia. | Dalmatian dogs are named after a region of… | **Croatia** / Scotland |
 | 4 | Bran Castle in Romania is linked to the legend of Dracula. | Bran Castle is linked to the story of… | **Dracula** / Robin Hood |
 | 5 | The inventor Nikola Tesla, famous for his work with electricity, was born in what is now Croatia. | Nikola Tesla is famous for his work with… | **electricity** / dinosaurs |
@@ -173,4 +173,4 @@ The right answer is in **bold**.
 | 9 | In Mostar, Bosnia and Herzegovina, divers jump from the Old Bridge into the river below. | In Mostar, people dive into the river from an old… | **bridge** / tower |
 | 10 | The name Montenegro means "Black Mountain". | What does the name Montenegro mean? | **Black Mountain** / White River |
 | 11 | Mother Teresa was born in Skopje, in today's North Macedonia, to an Albanian family. | In which city was Mother Teresa born? | **Skopje** / Athens |
-| 12 | Slovenia's Postojna Cave is home to the olm, a blind cave salamander that can live 100 years. | The olm is a blind… | **salamander** / bat |
+| 12 | Slovenia's Postojna Cave is home to the olm, a blind cave salamander that can live for 100 years. | The olm is a blind… | **salamander** / bat |

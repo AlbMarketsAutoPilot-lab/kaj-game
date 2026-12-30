@@ -13,8 +13,8 @@ export const FACTS_100_NEW: FactBatch = {
   ],
   ireland: [
     f('Dublin, the capital of Ireland, lies on the River Liffey.', 'Which river flows through Dublin?', 'The Liffey', 'The Thames'),
-    f("The Cliffs of Moher, on Ireland's west coast, rise more than 200 metres above the Atlantic Ocean.", 'The Cliffs of Moher face which ocean?', 'The Atlantic Ocean', 'The Indian Ocean'),
-    f('Saint Patrick is the patron saint of Ireland. His day, 17 March, is celebrated around the world.', 'Saint Patrick is the patron saint of which country?', 'Ireland', 'Greece'),
+    f("The Cliffs of Moher, on Ireland's west coast, rise more than 200 meters above the Atlantic Ocean.", 'The Cliffs of Moher face which ocean?', 'The Atlantic Ocean', 'The Indian Ocean'),
+    f('Saint Patrick is the patron saint of Ireland. His day, March 17, is celebrated around the world.', 'Saint Patrick is the patron saint of which country?', 'Ireland', 'Greece'),
     f('No wild snakes live in Ireland.', 'Which animals do not live wild in Ireland?', 'Snakes', 'Birds'),
     f('The Book of Kells, a beautifully painted book of the Gospels, was made by monks about 1,200 years ago.', 'The Book of Kells was made by…', 'monks', 'Roman soldiers'),
     f('Irish, a Celtic language, is an official language of Ireland, along with English.', 'Besides English, which language is official in Ireland?', 'Irish', 'Dutch'),
@@ -25,7 +25,7 @@ export const FACTS_100_NEW: FactBatch = {
   netherlands: [
     f('Amsterdam is the capital of the Netherlands, but the government meets in The Hague.', 'In which city does the Dutch government meet?', 'The Hague', 'Rotterdam'),
     f('Amsterdam has more than 100 km of canals.', 'Amsterdam is famous for its…', 'canals', 'mountains'),
-    f('Dutch people wear orange on King\'s Day and at football games, because the royal family is the House of Orange.', 'Which colour do Dutch people wear on King\'s Day?', 'Orange', 'Purple'),
+    f('Dutch people wear orange on King\'s Day and at soccer games, because the royal family is the House of Orange.', 'Which color do Dutch people wear on King\'s Day?', 'Orange', 'Purple'),
     f('The Wadden Sea, off the north coast of the Netherlands, is so shallow that at low tide people can walk across the sea floor.', 'At low tide on the Wadden Sea, people can…', 'walk on the sea floor', 'ski on the ice'),
   ],
   'belgium-luxembourg': [
@@ -36,7 +36,7 @@ export const FACTS_100_NEW: FactBatch = {
     f('Luxembourg City, the capital of Luxembourg, is built on cliffs above deep river valleys.', 'Luxembourg City is built above deep…', 'river valleys', 'sand dunes'),
     f('Luxembourg is one of the smallest countries in Europe, and it has no sea coast.', 'Luxembourg has no…', 'sea coast', 'roads'),
     f('In 2020, Luxembourg became the first country to make all its buses, trams and trains free for everyone.', 'What did Luxembourg make free for everyone in 2020?', 'Buses, trams and trains', 'Ice cream'),
-    f('The city of Antwerp, in Belgium, is a world centre of the diamond trade.', 'The city of Antwerp is famous for trading…', 'diamonds', 'bananas'),
+    f('The city of Antwerp, in Belgium, is a world center of the diamond trade.', 'The city of Antwerp is famous for trading…', 'diamonds', 'bananas'),
   ],
   switzerland: [
     f('Bern is the capital of Switzerland, but Zurich is its biggest city.', 'What is the capital of Switzerland?', 'Bern', 'Zurich'),
@@ -48,7 +48,7 @@ export const FACTS_100_NEW: FactBatch = {
     f('Vienna, the capital of Austria, lies on the Danube River.', 'Which river flows through Vienna?', 'The Danube', 'The Thames'),
     f('The Alps cover about two thirds of Austria.', 'Which mountains cover most of Austria?', 'The Alps', 'The Andes'),
     f('Vienna is famous for its grand balls, where people dance the waltz.', 'Which dance is Vienna famous for?', 'The waltz', 'The tango'),
-    f('The Vienna Boys\' Choir, started more than 500 years ago, is one of the most famous children\'s choirs in the world.', 'The Vienna Boys\' Choir is famous for…', 'singing', 'football'),
+    f('The Vienna Boys\' Choir, started more than 500 years ago, is one of the most famous children\'s choirs in the world.', 'The Vienna Boys\' Choir is famous for…', 'singing', 'soccer'),
     f('Schönbrunn Palace in Vienna was the summer home of the Habsburg emperors.', 'Schönbrunn Palace was the summer home of…', 'the Habsburg emperors', 'the kings of France'),
     f('Austria has no sea coast. It borders eight countries.', 'How many countries border Austria?', 'Eight', 'Two'),
     f('The edelweiss, a white star-shaped flower of the high Alps, is a symbol of Austria.', 'The edelweiss is a white…', 'flower', 'bird'),
@@ -65,7 +65,7 @@ export const FACTS_100_NEW: FactBatch = {
   ],
   sweden: [
     f('Stockholm, the capital of Sweden, is built on 14 islands.', 'Stockholm is built on…', '14 islands', 'a volcano'),
-    f('IKEA, the furniture shop known around the world, was started in Sweden.', 'In which country was IKEA started?', 'Sweden', 'Italy'),
+    f('IKEA, the furniture store known around the world, was started in Sweden.', 'In which country was IKEA started?', 'Sweden', 'Italy'),
     f('Pippi Longstocking, the strongest girl in the world, was created by the Swedish writer Astrid Lindgren.', 'Who created Pippi Longstocking?', 'Astrid Lindgren', 'Roald Dahl'),
     f('At Midsummer, Swedes dance around a tall pole decorated with flowers and leaves.', 'At Midsummer, Swedes dance around…', 'a decorated pole', 'a snowman'),
     f('Sweden has almost 100,000 lakes.', 'About how many lakes does Sweden have?', 'Almost 100,000', 'About 10'),
@@ -109,7 +109,7 @@ export const FACTS_100_NEW: FactBatch = {
     f('The magician Harry Houdini, famous for escaping from chains and locks, was born in Budapest.', 'Harry Houdini was famous for…', 'escaping from chains', 'painting'),
     f('The Danube flows from north to south through the whole of Hungary.', 'Which river crosses Hungary from north to south?', 'The Danube', 'The Thames'),
     f('The puli, a Hungarian sheepdog, has a coat of long cords that look like dreadlocks.', 'The puli is a Hungarian…', 'dog', 'horse'),
-    f('Kékes, in the Mátra Mountains, is the highest mountain in Hungary, about 1,000 metres high.', 'Hungary\'s highest mountain is about…', '1,000 metres high', '5,000 metres high'),
+    f('Kékes, in the Mátra Mountains, is the highest mountain in Hungary, about 1,000 meters high.', 'Hungary\'s highest mountain is about…', '1,000 meters high', '5,000 meters high'),
   ],
   belarus: [
     f('Minsk is the capital of Belarus.', 'What is the capital of Belarus?', 'Minsk', 'Prague'),
@@ -117,8 +117,8 @@ export const FACTS_100_NEW: FactBatch = {
     f('The Białowieża Forest, shared by Belarus and Poland, is home to the European bison, the heaviest land animal in Europe.', 'Which large animals live in the Białowieża Forest?', 'European bison', 'Camels'),
     f('About 40% of Belarus is covered by forests.', 'About how much of Belarus is forest?', 'About 40%', 'About 1%'),
     f('The Pripyat Marshes, in the south of Belarus, are among the largest wetlands in Europe.', 'The Pripyat Marshes are a huge…', 'wetland', 'desert'),
-    f('Draniki, pancakes made from grated potatoes, are a favourite food in Belarus.', 'Draniki are pancakes made from…', 'potatoes', 'bananas'),
-    f('The painter Marc Chagall, famous for his dreamy pictures of people floating in the sky, was born in Vitebsk, in today\'s Belarus.', 'Marc Chagall was a famous…', 'painter', 'footballer'),
+    f('Draniki, pancakes made from grated potatoes, are a favorite food in Belarus.', 'Draniki are pancakes made from…', 'potatoes', 'bananas'),
+    f('The painter Marc Chagall, famous for his dreamy pictures of people floating in the sky, was born in Vitebsk, in today\'s Belarus.', 'Marc Chagall was a famous…', 'painter', 'soccer player'),
     f('Belarus has two official languages: Belarusian and Russian.', 'Besides Belarusian, which language is official in Belarus?', 'Russian', 'Italian'),
     f('The Dnieper River starts in Russia and flows south through Belarus into Ukraine.', 'From Belarus, the Dnieper River flows south into…', 'Ukraine', 'Spain'),
     f('Belarus makes BelAZ dump trucks, among the largest trucks in the world.', 'BelAZ dump trucks, made in Belarus, are among the world\'s…', 'largest trucks', 'smallest cars'),
@@ -131,10 +131,10 @@ export const FACTS_100_NEW: FactBatch = {
   ],
   moldova: [
     f('Chișinău is the capital of Moldova.', 'What is the capital of Moldova?', 'Chișinău', 'Budapest'),
-    f('Mămăligă, a thick porridge made from maize flour, is a traditional dish of Moldova.', 'Mămăligă is made from…', 'maize flour', 'rice'),
+    f('Mămăligă, a thick porridge made from corn flour, is a traditional dish of Moldova.', 'Mămăligă is made from…', 'corn flour', 'rice'),
     f('Most of Moldova is gentle hills and plains with very rich black soil.', 'Most of Moldova is…', 'gentle hills and plains', 'high mountains'),
     f('The old monastery of Orheiul Vechi, in Moldova, is carved into a limestone cliff above a river.', 'The old monastery of Orheiul Vechi is carved into…', 'a cliff', 'a tree'),
-    f('On 1 March, people in Moldova give each other mărțișor, small red-and-white tokens, to welcome spring.', 'Mărțișor tokens are which colours?', 'Red and white', 'Blue and yellow'),
+    f('On March 1, people in Moldova give each other mărțișor, small red-and-white tokens, to welcome spring.', 'Which colors are mărțișor tokens?', 'Red and white', 'Blue and yellow'),
     f('Moldova touches the Danube River for less than 1 km, where it has its only port, Giurgiulești.', 'Moldova\'s only port, Giurgiulești, is on which river?', 'The Danube', 'The Nile'),
     f('The hora, a circle dance where people hold hands, is danced at weddings and festivals in Moldova.', 'The hora is a…', 'circle dance', 'card game'),
     f('About three quarters of Moldova\'s land is farmland.', 'About how much of Moldova is farmland?', 'About three quarters', 'Almost none'),
@@ -155,8 +155,8 @@ export const FACTS_100_NEW: FactBatch = {
     f('The Bay of Kotor in Montenegro is a winding bay surrounded by high mountains.', 'The Bay of Kotor is surrounded by…', 'high mountains', 'a flat desert'),
     f('Bosnia and Herzegovina has a very short coast, only about 20 km long, at the town of Neum.', 'The coast of Bosnia and Herzegovina is about…', '20 km long', '2,000 km long'),
     f('Sarajevo hosted the Winter Olympic Games in 1984.', 'Which city hosted the Winter Olympic Games in 1984?', 'Sarajevo', 'Rio de Janeiro'),
-    f('The Tara River Canyon in Montenegro is one of the deepest canyons in Europe, about 1,300 metres deep.', 'The Tara River Canyon is one of the deepest… in Europe.', 'canyons', 'lakes'),
-    f('Ćevapi, small grilled meat rolls served in flatbread, are a favourite food in Bosnia and Herzegovina.', 'Ćevapi are small grilled…', 'meat rolls', 'fish'),
+    f('The Tara River Canyon in Montenegro is one of the deepest canyons in Europe, about 1,300 meters deep.', 'The Tara River Canyon is one of the deepest… in Europe.', 'canyons', 'lakes'),
+    f('Ćevapi, small grilled meat rolls served in flatbread, are a favorite food in Bosnia and Herzegovina.', 'Ćevapi are small grilled…', 'meat rolls', 'fish'),
     f('Montenegro uses the euro as its money, although it is not in the European Union.', 'What money does Montenegro use?', 'The euro', 'The dollar'),
     f('Skadar Lake, shared by Montenegro and Albania, is the largest lake in the Balkans.', 'Skadar Lake is shared by Montenegro and…', 'Albania', 'Spain'),
     f('Perućica, in Bosnia and Herzegovina, is one of the last old forests in Europe that people have never cut down.', 'Perućica is one of Europe\'s last…', 'old forests', 'glaciers'),
@@ -188,7 +188,7 @@ export const FACTS_100_NEW: FactBatch = {
   romania: [
     f('Bucharest is the capital of Romania.', 'What is the capital of Romania?', 'Bucharest', 'Warsaw'),
     f('The Carpathian Mountains curve through the middle of Romania like an arch.', 'Which mountains curve through Romania?', 'The Carpathians', 'The Andes'),
-    f('Romania\'s forests are home to more brown bears than any other country in Europe except Russia.', 'Romania\'s forests are home to many…', 'brown bears', 'kangaroos'),
+    f('Romania\'s forests are home to more brown bears than the forests of any other country in Europe except Russia.', 'Romania\'s forests are home to many…', 'brown bears', 'kangaroos'),
     f('Scărișoara Cave in Romania holds a huge block of ice that is thousands of years old.', 'Scărișoara Cave holds a huge block of…', 'ice', 'gold'),
     f('Peleș Castle in Romania was one of the first castles in Europe to have electric light.', 'Peleș Castle was one of the first castles with…', 'electric light', 'a swimming pool'),
   ],
@@ -196,7 +196,7 @@ export const FACTS_100_NEW: FactBatch = {
     f('Sofia is the capital of Bulgaria.', 'What is the capital of Bulgaria?', 'Sofia', 'Bucharest'),
     f('Bulgaria\'s east coast lies on the Black Sea.', 'Bulgaria\'s coast is on the…', 'Black Sea', 'North Sea'),
     f('The Danube forms most of the border between Bulgaria and Romania.', 'Which river forms most of the border between Bulgaria and Romania?', 'The Danube', 'The Thames'),
-    f('The gold treasure found at Varna, in Bulgaria, is about 6,000 years old: some of the oldest gold jewellery ever found.', 'The Varna gold treasure is about…', '6,000 years old', '60 years old'),
+    f('The gold treasure found at Varna, in Bulgaria, is about 6,000 years old: some of the oldest gold jewelry ever found.', 'The Varna gold treasure is about…', '6,000 years old', '60 years old'),
     f('Kukeri are dancers in big furry costumes and bells who chase away evil spirits at Bulgarian winter festivals.', 'Kukeri dancers wear…', 'furry costumes and bells', 'swimsuits'),
     f('The Seven Rila Lakes, high in the Rila Mountains of Bulgaria, were made by glaciers.', 'The Seven Rila Lakes were made by…', 'glaciers', 'meteorites'),
     f('The Thracian Tomb of Kazanlak in Bulgaria, about 2,300 years old, has beautiful wall paintings.', 'The Thracian Tomb of Kazanlak is famous for its…', 'wall paintings', 'gold coins'),
@@ -210,7 +210,7 @@ export const FACTS_100_NEW: FactBatch = {
     f('AlUla, in Saudi Arabia, is a desert valley with giant sandstone rocks, such as Elephant Rock.', 'Elephant Rock in AlUla is a giant…', 'sandstone rock', 'statue of an elephant'),
   ],
   yemen: [
-    f('Sana\'a, the capital of Yemen, lies high in the mountains, about 2,200 metres above the sea.', 'Sana\'a lies high in the…', 'mountains', 'clouds of a volcano'),
+    f('Sana\'a, the capital of Yemen, lies high in the mountains, about 2,200 meters above the sea.', 'Sana\'a lies high in the…', 'mountains', 'clouds of a volcano'),
     f('Yemen lies at the southern tip of the Arabian Peninsula, on the Red Sea and the Gulf of Aden.', 'Yemen lies at the… of the Arabian Peninsula.', 'southern tip', 'northern tip'),
     f('The Bab-el-Mandeb, a narrow strait between Yemen and Africa, joins the Red Sea to the Gulf of Aden.', 'The Bab-el-Mandeb strait lies between Yemen and…', 'Africa', 'Australia'),
     f('Honey from the sidr trees of Yemen is one of the most expensive kinds of honey in the world.', 'Yemen is famous for its expensive…', 'honey', 'chocolate'),
@@ -257,12 +257,12 @@ export const FACTS_100_NEW: FactBatch = {
     f('The kalpak, a tall white felt hat, is a symbol of Kyrgyzstan.', 'The kalpak is a tall…', 'felt hat', 'tower'),
     f('The World Nomad Games, with horse sports and hunting with eagles, were first held in Kyrgyzstan in 2014.', 'Where were the World Nomad Games first held?', 'Kyrgyzstan', 'Brazil'),
     f('Snow leopards live high in the mountains of Kyrgyzstan and Tajikistan.', 'Which big cat lives high in the mountains of Kyrgyzstan and Tajikistan?', 'The snow leopard', 'The lion'),
-    f('The Nurek Dam in Tajikistan, about 300 metres high, is one of the tallest dams in the world.', 'The Nurek Dam in Tajikistan is one of the world\'s…', 'tallest dams', 'longest bridges'),
+    f('The Nurek Dam in Tajikistan, about 300 meters high, is one of the tallest dams in the world.', 'The Nurek Dam in Tajikistan is one of the world\'s…', 'tallest dams', 'longest bridges'),
   ],
   pakistan: [
     f('Islamabad is the capital of Pakistan, but Karachi is its biggest city.', 'What is the capital of Pakistan?', 'Islamabad', 'Karachi'),
     f('The Badshahi Mosque in Lahore, Pakistan, built in 1673, is one of the largest mosques in the world.', 'In which city is the Badshahi Mosque?', 'Lahore', 'Cairo'),
-    f('The Deosai Plains, in the north of Pakistan, are one of the highest plateaus in the world, about 4,000 metres high.', 'The Deosai Plains are a high…', 'plateau', 'beach'),
+    f('The Deosai Plains, in the north of Pakistan, are one of the highest plateaus in the world, about 4,000 meters high.', 'The Deosai Plains are a high…', 'plateau', 'beach'),
   ],
   afghanistan: [
     f('Kabul is the capital of Afghanistan.', 'What is the capital of Afghanistan?', 'Kabul', 'Tehran'),
@@ -270,7 +270,7 @@ export const FACTS_100_NEW: FactBatch = {
     f('The Wakhan Corridor, a long, thin strip of Afghanistan, reaches all the way to China.', 'The Wakhan Corridor links Afghanistan to…', 'China', 'Egypt'),
     f('Band-e-Amir, in Afghanistan, is a chain of deep blue lakes held back by natural walls of rock.', 'Band-e-Amir is a chain of…', 'blue lakes', 'volcanoes'),
     f('The Minaret of Jam, a tall tower of decorated bricks about 800 years old, stands in a remote valley of Afghanistan.', 'The Minaret of Jam is a tall…', 'tower', 'bridge'),
-    f('Flying kites, and kite fighting, are popular in Afghanistan.', 'Which game is popular in Afghanistan?', 'Kite fighting', 'Ice hockey'),
+    f('Kite flying and kite fighting are popular in Afghanistan.', 'Which game is popular in Afghanistan?', 'Kite fighting', 'Ice hockey'),
     f('Kandahar, in Afghanistan, is famous for its big, juicy pomegranates.', 'Kandahar is famous for which fruit?', 'Pomegranates', 'Bananas'),
     f('Herat, in western Afghanistan, has been a stop on trade routes for more than 2,000 years.', 'Herat has been a stop on trade routes for more than…', '2,000 years', '20 years'),
   ],
@@ -281,7 +281,7 @@ export const FACTS_100_NEW: FactBatch = {
   'sri-lanka': [
     f('Sri Lanka is a teardrop-shaped island just south of India.', 'Sri Lanka is an island just south of…', 'India', 'Japan'),
     f('Malé is the capital of the Maldives.', 'What is the capital of the Maldives?', 'Malé', 'Manila'),
-    f('The Maldives is the lowest country in the world: most of its land is only a metre or two above the sea.', 'The Maldives is the world\'s…', 'lowest country', 'highest country'),
+    f('The Maldives is the lowest country in the world: most of its land is only a meter or two above the sea.', 'The Maldives is the world\'s…', 'lowest country', 'highest country'),
     f('Sigiriya, the "Lion Rock" in Sri Lanka, is a giant rock with the ruins of a palace on top, built about 1,500 years ago.', 'Sigiriya is a giant rock with…', 'an old palace on top', 'a lighthouse on top'),
     f('Every year, hundreds of wild elephants gather around the lake of Minneriya, in Sri Lanka.', 'Which animals gather in hundreds at Minneriya?', 'Elephants', 'Penguins'),
     f('The flag of Sri Lanka shows a golden lion holding a sword.', 'Which animal is on the flag of Sri Lanka?', 'A lion', 'An eagle'),
@@ -291,12 +291,12 @@ export const FACTS_100_NEW: FactBatch = {
     f('Colombo is the biggest city of Sri Lanka.', 'What is the biggest city of Sri Lanka?', 'Colombo', 'Kandy'),
   ],
   cambodia: [
-    f('Phnom Penh, the capital of Cambodia, lies where the Tonlé Sap river meets the Mekong.', 'Phnom Penh lies on which big river?', 'The Mekong', 'The Ganges'),
+    f('Phnom Penh, the capital of Cambodia, lies where the Tonlé Sap River meets the Mekong.', 'Phnom Penh lies on which big river?', 'The Mekong', 'The Ganges'),
     f('Apsara dancers of Cambodia perform with slow, graceful hand movements, like the dancers carved on the walls of Angkor.', 'Apsara dancers are known for their graceful…', 'hand movements', 'jumps on roller skates'),
     f('Fish amok, a famous Cambodian dish, is fish cooked in coconut milk inside banana leaves.', 'Fish amok is cooked inside…', 'banana leaves', 'a tin can'),
     f('Angkor was built by the Khmer Empire, which ruled much of Southeast Asia about 900 years ago.', 'Angkor was built by the…', 'Khmer Empire', 'Roman Empire'),
     f('Cambodia has a short coast on the Gulf of Thailand.', 'Cambodia\'s coast is on the…', 'Gulf of Thailand', 'Red Sea'),
-    f('The Cardamom Mountains, in the south-west of Cambodia, are covered in rainforest.', 'The Cardamom Mountains are covered in…', 'rainforest', 'ice'),
+    f('The Cardamom Mountains, in the southwest of Cambodia, are covered in rainforest.', 'The Cardamom Mountains are covered in…', 'rainforest', 'ice'),
     f('Rare Irrawaddy dolphins live in the Mekong River in Cambodia.', 'Which animals live in the Mekong River in Cambodia?', 'River dolphins', 'Penguins'),
     f('Khmer, the language of Cambodia, has one of the longest alphabets in the world.', 'The Khmer alphabet is one of the world\'s…', 'longest', 'shortest'),
   ],
@@ -313,9 +313,9 @@ export const FACTS_100_NEW: FactBatch = {
   vietnam: [
     f('Hanoi is the capital of Vietnam, but Ho Chi Minh City is its biggest city.', 'What is the capital of Vietnam?', 'Hanoi', 'Ho Chi Minh City'),
     f('The nón lá, a cone-shaped hat made of palm leaves, protects people in Vietnam from the sun and the rain.', 'The Vietnamese nón lá is a…', 'cone-shaped hat', 'boat'),
-    f('Fansipan, in the north of Vietnam, is the highest mountain of Indochina, about 3,100 metres high.', 'Fansipan is the highest mountain of…', 'Indochina', 'Africa'),
+    f('Fansipan, in the north of Vietnam, is the highest mountain of Indochina, about 3,100 meters high.', 'Fansipan is the highest mountain of…', 'Indochina', 'Africa'),
     f('Around Sa Pa, in the north of Vietnam, rice grows on terraces carved into steep hills.', 'Around Sa Pa, rice grows on…', 'terraces', 'glaciers'),
-    f('At night, the old town of Hội An, in Vietnam, glows with colourful silk lanterns.', 'Hội An is famous for its…', 'lanterns', 'ski slopes'),
+    f('At night, the old town of Hội An, in Vietnam, glows with colorful silk lanterns.', 'Hội An is famous for its…', 'lanterns', 'ski slopes'),
     f('Vietnam is one of the world\'s biggest sellers of rice.', 'Vietnam is one of the biggest sellers of…', 'rice', 'cheese'),
   ],
   indonesia: [
@@ -327,7 +327,7 @@ export const FACTS_100_NEW: FactBatch = {
   'papua-new-guinea': [
     f('Port Moresby is the capital of Papua New Guinea.', 'What is the capital of Papua New Guinea?', 'Port Moresby', 'Port Louis'),
     f('Papua New Guinea lies just north of Australia.', 'Papua New Guinea lies just north of…', 'Australia', 'Brazil'),
-    f('Birds of paradise, with amazing colourful feathers, live in the forests of Papua New Guinea. One is on its flag.', 'Which bird is on the flag of Papua New Guinea?', 'A bird of paradise', 'A penguin'),
+    f('Birds of paradise, with amazing colorful feathers, live in the forests of Papua New Guinea. One is on its flag.', 'Which bird is on the flag of Papua New Guinea?', 'A bird of paradise', 'A penguin'),
     f('The Sepik River winds through the rainforest of northern Papua New Guinea.', 'The Sepik is a long…', 'river', 'mountain'),
     f('Queen Alexandra\'s birdwing, the largest butterfly in the world, lives only in Papua New Guinea.', 'The largest butterfly in the world lives in…', 'Papua New Guinea', 'Iceland'),
     f('At sing-sing festivals in Papua New Guinea, people dance and sing wearing feathers and face paint.', 'At a sing-sing, people dance wearing…', 'feathers and face paint', 'ski suits'),
@@ -341,7 +341,7 @@ export const FACTS_100_NEW: FactBatch = {
     f('Manila is the capital of the Philippines.', 'What is the capital of the Philippines?', 'Manila', 'Jakarta'),
     f('Mayon, a volcano in the Philippines, is famous for its almost perfect cone shape.', 'Mayon Volcano is famous for its…', 'perfect cone shape', 'square shape'),
     f('The Philippine tarsier, a tiny animal with huge eyes, lives on the island of Bohol.', 'The tarsier has…', 'huge eyes', 'a long trunk'),
-    f('Jeepneys, colourful buses first made from old army jeeps, are a famous way to travel in the Philippines.', 'Jeepneys are colourful…', 'buses', 'boats'),
+    f('Jeepneys, colorful buses first made from old army jeeps, are a famous way to travel in the Philippines.', 'Jeepneys are colorful…', 'buses', 'boats'),
     f('Ferdinand Magellan\'s voyage around the world reached the Philippines in 1521.', 'In which year did Magellan\'s voyage reach the Philippines?', '1521', '1921'),
     f('The Puerto Princesa Underground River, on the island of Palawan, flows through a long cave into the sea.', 'The Puerto Princesa river flows…', 'through a cave', 'over a glacier'),
     f('Basketball is the most popular sport in the Philippines.', 'Which is the most popular sport in the Philippines?', 'Basketball', 'Ice hockey'),
@@ -387,7 +387,7 @@ export const FACTS_100_NEW: FactBatch = {
     f('Conakry is the capital of Guinea.', 'What is the capital of Guinea?', 'Conakry', 'Cairo'),
     f('Freetown is the capital of Sierra Leone.', 'What is the capital of Sierra Leone?', 'Freetown', 'Cape Town'),
     f('The flag of Liberia has red and white stripes and one white star on blue.', 'The flag of Liberia has red and white stripes and…', 'one star', 'a moon'),
-    f('Guinea has some of the world\'s biggest reserves of bauxite, the rock used to make aluminium.', 'Bauxite, found in Guinea, is used to make…', 'aluminium', 'glass'),
+    f('Guinea has some of the world\'s biggest reserves of bauxite, the rock used to make aluminum.', 'Bauxite, found in Guinea, is used to make…', 'aluminum', 'glass'),
     f('Sapo National Park in Liberia protects a big rainforest where rare pygmy hippos live.', 'Which rare animals live in Sapo National Park?', 'Pygmy hippos', 'Polar bears'),
     f('Mount Nimba rises where Guinea, Liberia and Côte d\'Ivoire meet.', 'Mount Nimba rises where Guinea, Liberia and… meet.', 'Côte d\'Ivoire', 'Egypt'),
   ],
@@ -395,10 +395,10 @@ export const FACTS_100_NEW: FactBatch = {
     f('Abidjan, the biggest city of Côte d\'Ivoire, is built around a large lagoon.', 'Abidjan is built around a…', 'lagoon', 'volcano'),
     f('Côte d\'Ivoire means "Ivory Coast" in French.', 'What does Côte d\'Ivoire mean?', 'Ivory Coast', 'Gold Coast'),
     f('French is the official language of Côte d\'Ivoire.', 'What is the official language of Côte d\'Ivoire?', 'French', 'Spanish'),
-    f('Attiéké, made from grated cassava, is a favourite food in Côte d\'Ivoire.', 'Attiéké is made from…', 'cassava', 'apples'),
+    f('Attiéké, made from grated cassava, is a favorite food in Côte d\'Ivoire.', 'Attiéké is made from…', 'cassava', 'apples'),
     f('Taï National Park, in the west of Côte d\'Ivoire, protects one of the last big rainforests of West Africa.', 'Taï National Park protects a big…', 'rainforest', 'desert'),
     f('In Taï National Park, chimpanzees use stones as hammers to crack nuts.', 'In Taï National Park, chimpanzees use stones to…', 'crack nuts', 'build houses'),
-    f('The famous footballer Didier Drogba comes from Côte d\'Ivoire.', 'Didier Drogba is a famous…', 'footballer', 'painter'),
+    f('The famous soccer player Didier Drogba comes from Côte d\'Ivoire.', 'Didier Drogba is a famous…', 'soccer player', 'painter'),
     f('The coast of Côte d\'Ivoire lies on the Gulf of Guinea.', 'The coast of Côte d\'Ivoire is on the…', 'Gulf of Guinea', 'Gulf of Mexico'),
   ],
   'ghana-togo-benin': [
@@ -424,7 +424,7 @@ export const FACTS_100_NEW: FactBatch = {
     f('Much of South Sudan is flat grassland and swamp that floods in the rainy season.', 'Much of South Sudan is…', 'flat grassland and swamp', 'snowy mountains'),
   ],
   ethiopia: [
-    f('Addis Ababa, the capital of Ethiopia, lies more than 2,300 metres high, one of the highest capitals in Africa.', 'Addis Ababa is one of Africa\'s… capitals.', 'highest', 'lowest'),
+    f('Addis Ababa, the capital of Ethiopia, lies more than 2,300 meters high and is one of the highest capitals in Africa.', 'Addis Ababa is one of Africa\'s… capitals.', 'highest', 'lowest'),
     f('Ethiopia has no sea coast.', 'Ethiopia has no…', 'sea coast', 'mountains'),
     f('Ethiopia has its own ancient script, called Ge\'ez.', 'What is Ethiopia\'s own script called?', 'Ge\'ez', 'Latin'),
   ],
@@ -459,7 +459,7 @@ export const FACTS_100_NEW: FactBatch = {
     f('Cameroon has a coast on the Gulf of Guinea, where West and Central Africa meet.', 'Cameroon\'s coast is on the…', 'Gulf of Guinea', 'Red Sea'),
     f('Goliath frogs, the largest frogs in the world, live in the rivers of Cameroon.', 'The largest frogs in the world are called…', 'Goliath frogs', 'tree frogs'),
     f('Makossa is a popular style of dance music from Douala, in Cameroon.', 'Makossa is a style of…', 'music', 'cooking'),
-    f('Cameroon\'s national football team is called the "Indomitable Lions".', 'Cameroon\'s football team is called the Indomitable…', 'Lions', 'Eagles'),
+    f('Cameroon\'s national soccer team is called the "Indomitable Lions".', 'Cameroon\'s soccer team is called the Indomitable…', 'Lions', 'Eagles'),
     f('Waza National Park, in the north of Cameroon, is a savanna with elephants and giraffes.', 'Waza National Park is a…', 'savanna', 'glacier'),
     f('At Kribi, in Cameroon, the Lobé Falls drop straight into the sea.', 'The Lobé Falls drop straight into…', 'the sea', 'a volcano'),
   ],
@@ -467,13 +467,13 @@ export const FACTS_100_NEW: FactBatch = {
     f('Bangui, the capital of the Central African Republic, lies on the Ubangi River.', 'Bangui lies on which river?', 'The Ubangi', 'The Thames'),
     f('The Central African Republic has no sea coast.', 'The Central African Republic has no…', 'sea coast', 'rivers'),
     f('The Central African Republic lies near the middle of Africa, as its name says.', 'The Central African Republic lies near the… of Africa.', 'middle', 'southern tip'),
-    f('Western lowland gorillas live in the rainforests of the south-west of the Central African Republic.', 'Which apes live in the south-west of the Central African Republic?', 'Gorillas', 'Orangutans'),
+    f('Western lowland gorillas live in the rainforests of the southwest of the Central African Republic.', 'Which apes live in the southwest of the Central African Republic?', 'Gorillas', 'Orangutans'),
     f('Sango and French are the official languages of the Central African Republic.', 'Which language is official in the Central African Republic?', 'Sango', 'Dutch'),
     f('Most of the Central African Republic is a high, flat plateau of savanna.', 'Most of the Central African Republic is…', 'a plateau of savanna', 'a sandy desert'),
     f('The Ubangi River forms much of the border between the Central African Republic and DR Congo.', 'Which river forms much of the border with DR Congo?', 'The Ubangi', 'The Danube'),
-    f('Some pictures made in the Central African Republic are made from butterfly wings.', 'Some pictures from the Central African Republic are made from…', 'butterfly wings', 'gold coins'),
-    f('Near Bouar, in the Central African Republic, stand hundreds of ancient standing stones.', 'Near Bouar stand hundreds of ancient…', 'standing stones', 'pyramids'),
-    f('The Boali Falls, near Bangui, are about 50 metres high.', 'The Boali Falls are a…', 'waterfall', 'mountain'),
+    f('Some artists in the Central African Republic make pictures from butterfly wings.', 'Some pictures from the Central African Republic are made from…', 'butterfly wings', 'gold coins'),
+    f('Near Bouar, in the Central African Republic, there are hundreds of ancient standing stones.', 'Near Bouar there are hundreds of ancient…', 'standing stones', 'pyramids'),
+    f('The Boali Falls, near Bangui, are about 50 meters high.', 'The Boali Falls are a…', 'waterfall', 'mountain'),
     f('The Aka people of the forest are famous for their singing in many voices at once.', 'The Aka people are famous for their…', 'singing', 'skiing'),
   ],
   gabon: [
@@ -492,12 +492,12 @@ export const FACTS_100_NEW: FactBatch = {
     f('Western lowland gorillas live in Odzala-Kokoua National Park, in the Republic of the Congo.', 'Which apes live in Odzala-Kokoua National Park?', 'Gorillas', 'Orangutans'),
     f('Much of the Republic of the Congo is covered by rainforest.', 'Much of the Republic of the Congo is covered by…', 'rainforest', 'ice'),
     f('Congolese rumba, music from both Congos, is protected by UNESCO.', 'Congolese rumba is a kind of…', 'music', 'boat'),
-    f('In Brazzaville, the "sapeurs" are men famous for dressing in very stylish, colourful suits.', 'The sapeurs of Brazzaville are famous for their…', 'stylish suits', 'fast cars'),
-    f('The Republic of the Congo is much smaller than its neighbour, DR Congo.', 'Which is bigger?', 'DR Congo', 'The Republic of the Congo'),
+    f('In Brazzaville, the "sapeurs" are men famous for dressing in very stylish, colorful suits.', 'The sapeurs of Brazzaville are famous for their…', 'stylish suits', 'fast cars'),
+    f('The Republic of the Congo is much smaller than its neighbor, DR Congo.', 'Which is bigger?', 'DR Congo', 'The Republic of the Congo'),
   ],
   kenya: [
     f('Kenya\'s coast lies on the Indian Ocean. Mombasa is its main port.', 'Kenya\'s coast is on the…', 'Indian Ocean', 'Atlantic Ocean'),
-    f('Ugali, a thick porridge of maize flour, is eaten all over Kenya.', 'Ugali is made from…', 'maize flour', 'potatoes'),
+    f('Ugali, a thick porridge of corn flour, is eaten all over Kenya.', 'Ugali is made from…', 'corn flour', 'potatoes'),
     f('Kenya is one of the world\'s biggest sellers of tea.', 'Kenya is one of the biggest sellers of…', 'tea', 'cheese'),
   ],
   'uganda-rwanda-burundi': [
@@ -513,7 +513,7 @@ export const FACTS_100_NEW: FactBatch = {
   angola: [
     f('Angola\'s coast lies on the Atlantic Ocean.', 'Angola\'s coast is on the…', 'Atlantic Ocean', 'Indian Ocean'),
     f('Cabinda, a part of Angola, is separated from the rest of the country by a strip of DR Congo.', 'Cabinda is a part of…', 'Angola', 'Kenya'),
-    f('At the Tundavala Gap, in the south of Angola, the high plateau ends in cliffs more than 1,000 metres high.', 'The Tundavala Gap is a…', 'high cliff', 'river delta'),
+    f('At the Tundavala Gap, in the south of Angola, the high plateau ends in cliffs more than 1,000 meters high.', 'The Tundavala Gap is a…', 'high cliff', 'river delta'),
     f('Kizomba and semba are popular dances from Angola.', 'Kizomba is a…', 'dance', 'boat'),
     f('Angola is one of the biggest oil producers in Africa.', 'Angola is one of Africa\'s biggest producers of…', 'oil', 'apples'),
     f('The Okavango River begins in the highlands of Angola.', 'The Okavango River begins in the highlands of…', 'Angola', 'Egypt'),
@@ -539,7 +539,7 @@ export const FACTS_100_NEW: FactBatch = {
     f('Gorongosa National Park, in Mozambique, has brought back many of its lions, elephants and other animals.', 'Gorongosa, in Mozambique, is a…', 'national park', 'desert'),
     f('The Cahora Bassa dam on the Zambezi, in Mozambique, made one of the biggest man-made lakes in Africa.', 'The Cahora Bassa dam is on which river?', 'The Zambezi', 'The Nile'),
     f('The Quirimbas islands lie off the north coast of Mozambique.', 'The Quirimbas islands lie off the coast of…', 'Mozambique', 'Iceland'),
-    f('Peri-peri sauce, made with small hot chillies, is popular in Mozambique.', 'Peri-peri sauce is made with hot…', 'chillies', 'chocolate'),
+    f('Peri-peri sauce, made with small hot chilies, is popular in Mozambique.', 'Peri-peri sauce is made with hot…', 'chilies', 'chocolate'),
   ],
   'south-africa': [
     f('South Africa has coasts on two oceans: the Atlantic Ocean and the Indian Ocean.', 'South Africa has coasts on the Atlantic Ocean and the…', 'Indian Ocean', 'Pacific Ocean'),
@@ -561,7 +561,7 @@ export const FACTS_100_NEW: FactBatch = {
   'guatemala-belize': [
     f('Guatemala City is the capital of Guatemala.', 'What is the capital of Guatemala?', 'Guatemala City', 'Havana'),
     f('Belmopan is the capital of Belize.', 'What is the capital of Belize?', 'Belmopan', 'Belgrade'),
-    f('English is the official language of Belize, the only country in Central America where it is.', 'What is the official language of Belize?', 'English', 'French'),
+    f('Belize is the only country in Central America where English is the official language.', 'What is the official language of Belize?', 'English', 'French'),
     f('Lake Atitlán, in Guatemala, is surrounded by three volcanoes.', 'Lake Atitlán is surrounded by…', 'volcanoes', 'glaciers'),
     f('The Belize Barrier Reef is the second-largest barrier reef in the world.', 'The Belize Barrier Reef is the world\'s… barrier reef.', 'second-largest', 'smallest'),
     f('Many people in Guatemala speak Maya languages.', 'Many people in Guatemala speak… languages.', 'Maya', 'Celtic'),
@@ -588,18 +588,18 @@ export const FACTS_100_NEW: FactBatch = {
     f('Nicaragua is the largest country in Central America.', 'Which is the largest country in Central America?', 'Nicaragua', 'El Salvador'),
     f('Ometepe, an island in Lake Nicaragua, is made of two volcanoes.', 'The island of Ometepe is made of two…', 'volcanoes', 'glaciers'),
     f('At Masaya Volcano, in Nicaragua, visitors can drive up and look into the smoking crater.', 'At Masaya, visitors look into a smoking…', 'crater', 'chimney'),
-    f('Gallo pinto, rice cooked with beans, is a favourite food in Nicaragua.', 'Gallo pinto is rice cooked with…', 'beans', 'chocolate'),
+    f('Gallo pinto, rice cooked with beans, is a favorite food in Nicaragua.', 'Gallo pinto is rice cooked with…', 'beans', 'chocolate'),
     f('Granada, on Lake Nicaragua, built in 1524, is one of the oldest cities built by Europeans in the Americas.', 'Granada in Nicaragua lies on…', 'Lake Nicaragua', 'Lake Geneva'),
     f('Nicaragua has coasts on both the Pacific Ocean and the Caribbean Sea.', 'Nicaragua has coasts on the Pacific Ocean and the…', 'Caribbean Sea', 'Mediterranean Sea'),
     f('The Corn Islands lie in the Caribbean Sea, off the coast of Nicaragua.', 'The Corn Islands lie in the…', 'Caribbean Sea', 'Arctic Ocean'),
-    f('Rubén Darío, from Nicaragua, is one of the most famous poets of the Spanish language.', 'Rubén Darío was a famous…', 'poet', 'footballer'),
+    f('Rubén Darío, from Nicaragua, is one of the most famous poets of the Spanish language.', 'Rubén Darío was a famous…', 'poet', 'soccer player'),
     f('At La Flor beach, in Nicaragua, thousands of sea turtles come ashore together to lay their eggs.', 'At La Flor beach, thousands of… lay their eggs.', 'sea turtles', 'penguins'),
     f('Nicaragua has two big lakes: Lake Nicaragua and Lake Managua.', 'Besides Lake Nicaragua, which big lake is in Nicaragua?', 'Lake Managua', 'Lake Titicaca'),
   ],
   'costa-rica-panama': [
     f('San José is the capital of Costa Rica.', 'What is the capital of Costa Rica?', 'San José', 'Santiago'),
     f('Panama City is the capital of Panama.', 'What is the capital of Panama?', 'Panama City', 'Mexico City'),
-    f('"Pura vida", meaning "pure life", is a favourite saying in Costa Rica.', 'What does "pura vida" mean?', 'Pure life', 'Good night'),
+    f('"Pura vida", meaning "pure life", is a favorite saying in Costa Rica.', 'What does "pura vida" mean?', 'Pure life', 'Good night'),
     f('Sloths, which move very slowly, live in the rainforests of Costa Rica.', 'Which slow animals live in Costa Rica\'s rainforests?', 'Sloths', 'Penguins'),
     f('Arenal, in Costa Rica, is a volcano with an almost perfect cone shape.', 'Arenal, in Costa Rica, is a…', 'volcano', 'lake'),
     f('At its narrowest, Panama is only about 50 km wide.', 'At its narrowest, Panama is about…', '50 km wide', '5,000 km wide'),
@@ -621,16 +621,16 @@ export const FACTS_100_NEW: FactBatch = {
     f('Uruguay lies on the Río de la Plata, across from Buenos Aires.', 'Uruguay lies on the…', 'Río de la Plata', 'Amazon River'),
     f('Uruguay is one of the smallest countries of South America.', 'Uruguay is one of South America\'s… countries.', 'smallest', 'largest'),
     f('Candombe, drum music of Afro-Uruguayans, fills the streets of Montevideo at carnival.', 'Candombe is music played on…', 'drums', 'pianos'),
-    f('Asado, beef grilled over a wood fire, is a favourite meal in Uruguay.', 'Asado is meat cooked…', 'over a wood fire', 'in ice'),
+    f('Asado, beef grilled over a wood fire, is a favorite meal in Uruguay.', 'Asado is meat cooked…', 'over a wood fire', 'in ice'),
     f('At Punta del Este, in Uruguay, a giant sculpture of a hand comes out of the sand.', 'At Punta del Este, a giant… comes out of the sand.', 'hand', 'ship'),
   ],
   paraguay: [
     f('Asunción is the capital of Paraguay.', 'What is the capital of Paraguay?', 'Asunción', 'Quito'),
     f('Paraguay has no sea coast.', 'Paraguay has no…', 'sea coast', 'rivers'),
     f('Paraguay lies between Argentina, Brazil and Bolivia.', 'Paraguay lies between Argentina, Brazil and…', 'Bolivia', 'Mexico'),
-    f('Chipa, a cheesy bread made with cassava flour, is a favourite snack in Paraguay.', 'Chipa is a cheesy…', 'bread', 'soup'),
+    f('Chipa, a cheesy bread made with cassava flour, is a favorite snack in Paraguay.', 'Chipa is a cheesy…', 'bread', 'soup'),
     f('The money of Paraguay is called the guaraní.', 'What is the money of Paraguay called?', 'The guaraní', 'The euro'),
-    f('In Paraguay, children of the Recycled Orchestra play instruments made from rubbish.', 'The Recycled Orchestra plays instruments made from…', 'rubbish', 'gold'),
+    f('In Paraguay, children of the Recycled Orchestra play instruments made from trash.', 'The Recycled Orchestra plays instruments made from…', 'trash', 'gold'),
   ],
 };
 
@@ -642,7 +642,7 @@ export const GEO_EXAM_100_NEW: FactBatch = {
     f('The Severn is the longest river in the United Kingdom.', 'Which is the longest river in the United Kingdom?', 'The Severn', 'The Danube'),
   ],
   'belgium-luxembourg': [
-    f('The Scheldt river flows past the port of Antwerp, in Belgium, to the North Sea.', 'Which river flows past Antwerp to the sea?', 'The Scheldt', 'The Volga'),
+    f('The Scheldt River flows past the port of Antwerp, in Belgium, to the North Sea.', 'Which river flows past Antwerp to the sea?', 'The Scheldt', 'The Volga'),
     f('Belgium\'s coast on the North Sea is only about 65 km long.', 'Belgium\'s short coast is on the…', 'North Sea', 'Black Sea'),
   ],
   switzerland: [
@@ -659,7 +659,7 @@ export const GEO_EXAM_100_NEW: FactBatch = {
     f('Vänern, in Sweden, is the largest lake in the European Union.', 'The largest lake in the European Union, Vänern, is in…', 'Sweden', 'Spain'),
   ],
   denmark: [
-    f('Denmark is very flat: its highest point is only about 170 metres above the sea.', 'Denmark\'s highest point is about…', '170 metres high', '3,000 metres high'),
+    f('Denmark is very flat: its highest point is only about 170 meters above the sea.', 'Denmark\'s highest point is about…', '170 meters high', '3,000 meters high'),
   ],
   czechia: [
     f('Sněžka, in the Giant Mountains on the border with Poland, is the highest mountain in Czechia.', 'Czechia\'s highest mountain is in the…', 'Giant Mountains', 'Alps'),
@@ -673,20 +673,20 @@ export const GEO_EXAM_100_NEW: FactBatch = {
   ],
   belarus: [
     f('Lake Narach is the largest lake in Belarus.', 'What is the largest lake in Belarus?', 'Lake Narach', 'Lake Victoria'),
-    f('Belarus is very flat: its highest point is only about 345 metres high.', 'The highest point of Belarus is about…', '345 metres high', '3,000 metres high'),
+    f('Belarus is very flat: its highest point is only about 345 meters high.', 'The highest point of Belarus is about…', '345 meters high', '3,000 meters high'),
   ],
   ukraine: [
-    f('The Sea of Azov, on the south-east coast of Ukraine, is called the shallowest sea in the world.', 'The Sea of Azov is called the world\'s…', 'shallowest sea', 'deepest sea'),
+    f('The Sea of Azov, on the southeast coast of Ukraine, is called the shallowest sea in the world.', 'The Sea of Azov is called the world\'s…', 'shallowest sea', 'deepest sea'),
   ],
   moldova: [
-    f('Moldova\'s highest point, Bălănești Hill, is only about 430 metres high.', 'Moldova\'s highest point is about…', '430 metres high', '4,000 metres high'),
+    f('Moldova\'s highest point, Bălănești Hill, is only about 430 meters high.', 'Moldova\'s highest point is about…', '430 meters high', '4,000 meters high'),
   ],
   'bosnia-montenegro': [
     f('The Durmitor mountains in Montenegro have 18 glacial lakes, called "mountain eyes".', 'The glacial lakes of Durmitor are called mountain…', 'eyes', 'teeth'),
   ],
   'serbia-kosovo-macedonia': [
     f('Lake Prespa is shared by three countries: North Macedonia, Albania and Greece.', 'Lake Prespa is shared by North Macedonia, Albania and…', 'Greece', 'Italy'),
-    f('The Great Morava river flows north through the middle of Serbia into the Danube.', 'The Great Morava flows into which river?', 'The Danube', 'The Rhine'),
+    f('The Great Morava River flows north through the middle of Serbia into the Danube.', 'The Great Morava flows into which river?', 'The Danube', 'The Rhine'),
   ],
   albania: [
     f('Korab, on the border with North Macedonia, is the highest mountain in Albania.', 'Albania\'s highest mountain, Korab, is on the border with…', 'North Macedonia', 'Spain'),
@@ -699,7 +699,7 @@ export const GEO_EXAM_100_NEW: FactBatch = {
   ],
   // ---------- Asia (17) ----------
   'saudi-arabia': [
-    f('The Asir Mountains, in the south-west of Saudi Arabia, get the most rain and are the greenest part of the country.', 'The greenest part of Saudi Arabia is in the…', 'Asir Mountains', 'Empty Quarter'),
+    f('The Asir Mountains, in the southwest of Saudi Arabia, get the most rain and are the greenest part of the country.', 'The greenest part of Saudi Arabia is in the…', 'Asir Mountains', 'Empty Quarter'),
   ],
   yemen: [
     f('Wadi Hadramaut is a long, deep valley in the desert of eastern Yemen.', 'Wadi Hadramaut is a long…', 'valley', 'glacier'),
@@ -714,13 +714,13 @@ export const GEO_EXAM_100_NEW: FactBatch = {
     f('The Kopet Dag mountains run along Turkmenistan\'s border with Iran.', 'The Kopet Dag mountains lie on Turkmenistan\'s border with…', 'Iran', 'China'),
   ],
   'kyrgyzstan-tajikistan': [
-    f('Ismoil Somoni Peak, in the Pamir Mountains, is the highest mountain in Tajikistan, about 7,500 metres high.', 'Tajikistan\'s highest mountain is about…', '7,500 metres high', '1,500 metres high'),
+    f('Ismoil Somoni Peak, in the Pamir Mountains, is the highest mountain in Tajikistan, about 7,500 meters high.', 'Tajikistan\'s highest mountain is about…', '7,500 meters high', '1,500 meters high'),
   ],
   pakistan: [
     f('The Baltoro Glacier, in the Karakoram mountains of Pakistan, is one of the longest glaciers outside the polar regions.', 'Baltoro, in Pakistan, is a long…', 'glacier', 'river delta'),
   ],
   afghanistan: [
-    f('The Amu Darya river forms much of Afghanistan\'s northern border.', 'Which river forms much of Afghanistan\'s northern border?', 'The Amu Darya', 'The Nile'),
+    f('The Amu Darya River forms much of Afghanistan\'s northern border.', 'Which river forms much of Afghanistan\'s northern border?', 'The Amu Darya', 'The Nile'),
   ],
   'sri-lanka': [
     f('Tea grows in the cool, rainy hills in the middle of Sri Lanka.', 'Sri Lanka\'s tea grows in the…', 'cool central hills', 'hot desert'),
@@ -776,7 +776,7 @@ export const GEO_EXAM_100_NEW: FactBatch = {
     f('The north of Cameroon is dry savanna; the south is rainforest.', 'The south of Cameroon is mostly…', 'rainforest', 'desert'),
   ],
   'central-african-republic': [
-    f('The Chari river, which flows into Lake Chad, begins in the north of the Central African Republic.', 'The Chari river flows into…', 'Lake Chad', 'the Red Sea'),
+    f('The Chari River, which flows into Lake Chad, begins in the north of the Central African Republic.', 'The Chari River flows into…', 'Lake Chad', 'the Red Sea'),
     f('Chad lies north of the Central African Republic.', 'Which country lies north of the Central African Republic?', 'Chad', 'South Africa'),
   ],
   congo: [

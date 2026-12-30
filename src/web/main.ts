@@ -35,8 +35,8 @@ import { play, setMusic, setMusicSpeed, soundOn, startTimer, stopTimer, toggleSo
 // before the profiles are chosen they are "Player 1", "Player 2"…
 const PROFILE_LABEL: Record<Profile, string> = {
   backpacker: 'Backpacker',
-  business: 'Business Traveller',
-  luxury: 'Luxury Traveller',
+  business: 'Business Traveler',
+  luxury: 'Luxury Traveler',
   nomad: 'Digital Nomad',
   krisann: 'Kris Ann',
 };
@@ -61,7 +61,7 @@ const QUIZ_SECONDS = 15;
 const CHALLENGE_SECONDS = 15;
 const CHALLENGE_NAME: Record<ChallengeType, string> = {
   flag: '🏳️ Which flag?', bigger: '📏 Which is bigger?', capital: '🏙️ Which capital?',
-  continent: '🌍 Which continent?', neighbour: '🤝 Neighbours', currency: '💰 Which currency?',
+  continent: '🌍 Which continent?', neighbour: '🤝 Neighbors', currency: '💰 Which currency?',
 };
 // Flag pictures (assets/flags), put into the page by the build as data URIs.
 const FLAGS: Record<string, string> = (window as unknown as { KAJ_FLAGS?: Record<string, string> }).KAJ_FLAGS ?? {};
@@ -1264,7 +1264,7 @@ function actionRow(s: GameState, actions: Action[], isRobot: boolean): HTMLEleme
       : s.offeredThisTurn ? 'You already made an offer this turn. One offer per turn.'
       : 'No other player can buy your business now.' }), () => { selling = true; }),
     ...(me.profile === 'business' ? [one('🛂', 'Get 2nd Citizenship', actions.some((a) => a.type === 'buyCitizenship'), () => ({ title: '🚫 No 2nd citizenship here', text:
-      me.bought ? 'You already have your 2nd citizenship. It can be taken only once.' : 'Another traveller calls this country home, or it is already yours. Try in another country.' }), () => { citizenPopup = true; })] : []),
+      me.bought ? 'You already have your 2nd citizenship. It can be taken only once.' : 'Another traveler calls this country home, or it is already yours. Try in another country.' }), () => { citizenPopup = true; })] : []),
     one('😴', 'Skip Turn', block === null, () => (block === 'twice'
       ? { title: '🚫 You can’t skip two turns in a row', text: 'You skipped your last turn. This time you must travel.' }
       : { title: '🚫 You can’t skip this turn', text: 'You can’t skip during a trip or right after losing a turn.' }),
@@ -1505,7 +1505,7 @@ function renderTurn(s: GameState, actions: Action[], isRobot: boolean): HTMLElem
   }
 
   if (s.phase === 'chooseProfile') {
-    box.append(el('h2', {}, who, ', choose your traveller'),
+    box.append(el('h2', {}, who, ', choose your traveler'),
       el('div', { className: 'row' }, ...actions.map((a) =>
         a.type === 'chooseProfile' ? iconButton(a.profile, () => { pendingProfile = a.profile; render(); }) : '')));
   } else if (s.phase === 'chooseStart') {
@@ -2131,7 +2131,7 @@ function renderGuide(s: GameState, actions: Action[]): HTMLElement | string {
       kind === 'bus' ? ` The bus gives the whole country's points at once: Russia +${bigCountryReward(me.profile, 3)} or China +${bigCountryReward(me.profile, 2)}; its other parts still give +1 each when you visit them.` : ''} Tap the ${words.vehicle}.`);
   }
   if (actions.some((a) => a.type === 'buyCitizenship')) {
-    lines.push(`🛂 Business Traveller: you can take a 2nd citizenship here, for free and only once (the button above). Then the other players take a visa test and pay you ${plural(VISA_PRICE, 'point')} each time they enter (Luxury pays without a test).`);
+    lines.push(`🛂 Business Traveler: you can take a 2nd citizenship here, for free and only once (the button above). Then the other players take a visa test and pay you ${plural(VISA_PRICE, 'point')} each time they enter (Luxury pays without a test).`);
   }
 
   const off = el('input', { type: 'checkbox' });
@@ -2508,7 +2508,7 @@ function renderModal(s: GameState, actions: Action[], isRobot: boolean): Modal |
     yes.className = 'primary';
     return { turn: false, node: wrap(el('div', {},
       el('h2', { textContent: `🛂 A 2nd citizenship: ${where}` }),
-      el('p', { textContent: `Business Traveller: you may take one 2nd citizenship, for free. Then every other player takes a visa test and pays you a ${VISA_PRICE}-point visa each time they enter ${where} (Luxury pays without a test). You can do this only once in the game; it doesn't end your turn and doesn't count at the end.` }),
+      el('p', { textContent: `Business Traveler: you may take one 2nd citizenship, for free. Then every other player takes a visa test and pays you a ${VISA_PRICE}-point visa each time they enter ${where} (Luxury pays without a test). You can do this only once in the game; it doesn't end your turn and doesn't count at the end.` }),
       el('div', { className: 'row' }, yes, button('Not now', () => { citizenPopup = false; render(); })))) };
   }
   // Every call to action is a popup (owner's request): quiz, test, challenge, fees, an offer,
@@ -3026,7 +3026,7 @@ function noWalkReason(s: GameState, me: Player, here: Area, id: string): string 
   const there = s.players.find((p) => p.seat !== me.seat && p.area === id);
   if (there) return `🚫 ${nameOf(there.seat)} is in ${to.name}: two players can never share an area.`;
   const booked = bookedBy(s, id);
-  if (booked && booked.seat !== me.seat) return `🚫 ${nameOf(booked.seat)} is travelling to ${to.name}: it stays closed until they arrive.`;
+  if (booked && booked.seat !== me.seat) return `🚫 ${nameOf(booked.seat)} is traveling to ${to.name}: it stays closed until they arrive.`;
   const fees = feeTotal(entryFees(s, me, me.area, id));
   if (fees > me.points) return `🚫 Entering ${to.name} costs ${plural(fees, 'point')} (visa or tour fee), and you have ${plural(me.points, 'point')}.`;
   return `🚫 You can't walk to ${to.name} now.`;
@@ -3073,9 +3073,9 @@ function renderPopup(s: GameState, p: { kind: PopupKind; area: string }, myTurn:
     const c = s.players.find((x) => citizenAreas(x).includes(p.area))!;
     box.append(el('div', { className: 'row spread' }, el('h3', { textContent: `🛂 ${citizenshipName(citizenshipOf(c, p.area)!)}` }), close),
       el('p', { className: 'small', textContent: c === me
-        ? `You are a citizen here: every other player takes a visa test and pays you a ${VISA_PRICE}-point visa to enter (Luxury pays without a test; the Business Traveller takes the test but never pays).`
+        ? `You are a citizen here: every other player takes a visa test and pays you a ${VISA_PRICE}-point visa to enter (Luxury pays without a test; the Business Traveler takes the test but never pays).`
         : me.profile === 'luxury' ? `${nameOf(c.seat)} is a citizen here: to enter you pay ${nameOf(c.seat)} a ${VISA_PRICE}-point visa (no test for Luxury).`
-        : me.profile === 'business' ? `${nameOf(c.seat)} is a citizen here: to enter you pass a visa test (no visa to pay for the Business Traveller).`
+        : me.profile === 'business' ? `${nameOf(c.seat)} is a citizen here: to enter you pass a visa test (no visa to pay for the Business Traveler).`
         : `${nameOf(c.seat)} is a citizen here: to enter you pass a visa test and pay ${nameOf(c.seat)} a ${VISA_PRICE}-point visa.` }));
     return box;
   }

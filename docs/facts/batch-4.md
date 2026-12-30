@@ -15,14 +15,14 @@ The right answer is in **bold**.
 | 4 | Nigeria's film industry, called "Nollywood", makes a huge number of films every year. | Nigeria's film industry is called… | **Nollywood** / Bollywood |
 | 5 | Liberia was founded in the 1800s by freed enslaved people from the United States. It became independent in 1847. | Liberia was settled by freed people from… | **the United States** / Brazil |
 | 6 | The Gambia, the smallest country on mainland Africa, is a thin strip of land along the Gambia River. | The Gambia follows the line of a… | **river** / mountain range |
-| 7 | Lake Retba in Senegal is famous for its pink water, coloured by tiny algae. | Lake Retba is famous for its… | **pink water** / black sand |
-| 8 | Kente is a brightly coloured cloth woven in strips, from Ghana. | Kente is a colourful… | **cloth** / drink |
+| 7 | Lake Retba in Senegal is famous for its pink water, colored by tiny algae. | Lake Retba is famous for its… | **pink water** / black sand |
+| 8 | Kente is a brightly colored cloth woven in strips, from Ghana. | Kente is a colorful… | **cloth** / drink |
 | 9 | Cabo Verde is a group of volcanic islands in the Atlantic Ocean, off the coast of West Africa. | Cabo Verde lies in which ocean? | **The Atlantic** / The Indian Ocean |
-| 10 | The old kingdom of Dahomey, in today's Benin, had a famous army of women soldiers. | The kingdom of Dahomey had a famous army of… | **women soldiers** / elephant riders |
+| 10 | Ganvié in Benin is a village built on stilts in a lake, where people travel by boat. | In Ganvié, Benin, the houses stand on stilts in a… | **lake** / desert |
 | 11 | The Benin Bronzes are famous metal sculptures made in the old Kingdom of Benin, in today's Nigeria. | The Benin Bronzes come from a kingdom in today's… | **Nigeria** / Kenya |
-| 12 | Jollof rice, cooked in one pot with tomatoes, onions and peppers, is a favourite dish across West Africa. | Jollof is a West African dish made with… | **rice** / potatoes |
+| 12 | Jollof rice, cooked in one pot with tomatoes, onions and peppers, is a favorite dish across West Africa. | Jollof is a West African dish made with… | **rice** / potatoes |
 
-## Sudan & Horn of Africa
+## Horn of Africa
 
 | # | Fact | Question | Answers |
 |---|---|---|---|
@@ -33,17 +33,17 @@ The right answer is in **bold**.
 | 5 | "Lucy", a skeleton of a human ancestor about 3.2 million years old, was found in Ethiopia in 1974. | Lucy, found in Ethiopia, is a famous… | **ancient skeleton** / river |
 | 6 | Runners from Ethiopia have won many Olympic gold medals in long-distance races. | Ethiopia is famous for its… | **long-distance runners** / ski jumpers |
 | 7 | The Blue Nile starts at Lake Tana in Ethiopia and joins the White Nile in Sudan. | The Blue Nile starts at Lake… | **Tana** / Chad |
-| 8 | The Danakil Depression in Ethiopia is one of the hottest places on Earth, with colourful hot springs and salt flats. | The Danakil Depression is one of the… | **hottest places on Earth** / coldest places on Earth |
+| 8 | The Danakil Depression in Ethiopia is one of the hottest places on Earth, with colorful hot springs and salt flats. | The Danakil Depression is one of the… | **hottest places on Earth** / coldest places on Earth |
 | 9 | South Sudan became independent in 2011, which makes it one of the newest countries in the world. | South Sudan became independent in… | **2011** / 1911 |
 | 10 | Somalia has the longest coastline of any country on mainland Africa. | Somalia has mainland Africa's longest… | **coastline** / river |
-| 11 | Lake Assal in Djibouti is the lowest point in Africa, about 155 metres below sea level, and is very salty. | Lake Assal is the lowest point in… | **Africa** / Europe |
+| 11 | Lake Assal in Djibouti is the lowest point in Africa, about 155 meters below sea level, and is very salty. | Lake Assal is the lowest point in… | **Africa** / Europe |
 | 12 | Injera is a soft, spongy flatbread used to scoop up food in Ethiopia and Eritrea. | Injera is a… | **flatbread** / drink |
 
 ## Central Africa
 
 | # | Fact | Question | Answers |
 |---|---|---|---|
-| 1 | The Congo River is the deepest river in the world, more than 200 metres deep in places. | Which is the deepest river in the world? | **The Congo** / The Amazon |
+| 1 | The Congo River is the deepest river in the world, more than 200 meters deep in places. | Which is the deepest river in the world? | **The Congo** / The Amazon |
 | 2 | The Congo Rainforest is the second-largest rainforest in the world. | Only one rainforest is bigger than the Congo Rainforest. Which one? | **The Amazon** / Borneo's rainforest |
 | 3 | Virunga National Park in DR Congo, Africa's oldest national park, is home to mountain gorillas. | Virunga National Park is home to mountain… | **gorillas** / lions |
 | 4 | Bonobos, close relatives of chimpanzees, live in the wild only in DR Congo. | Wild bonobos live only in… | **DR Congo** / Brazil |
@@ -60,7 +60,7 @@ The right answer is in **bold**.
 
 | # | Fact | Question | Answers |
 |---|---|---|---|
-| 1 | Mount Kilimanjaro in Tanzania, 5,895 metres high, is the highest mountain in Africa. | Which is the highest mountain in Africa? | **Kilimanjaro** / Mount Cameroon |
+| 1 | Mount Kilimanjaro in Tanzania, 5,895 meters high, is the highest mountain in Africa. | Which is the highest mountain in Africa? | **Kilimanjaro** / Mount Cameroon |
 | 2 | Every year more than a million wildebeest travel in a great circle between the Serengeti in Tanzania and the Maasai Mara in Kenya. | Which animals make the Great Migration? | **Wildebeest** / Penguins |
 | 3 | Lake Victoria, shared by Uganda, Kenya and Tanzania, is the largest lake in Africa. | Which is the largest lake in Africa? | **Lake Victoria** / Lake Chad |
 | 4 | Lemurs live in the wild only on the island of Madagascar. | Wild lemurs live only on… | **Madagascar** / Iceland |
@@ -95,13 +95,13 @@ The right answer is in **bold**.
 | # | Fact | Question | Answers |
 |---|---|---|---|
 | 1 | Banff, in the Rocky Mountains of Alberta, is Canada's oldest national park. It was created in 1885. | Banff National Park is in which mountains? | **The Rockies** / The Andes |
-| 2 | Lake Louise in Banff is turquoise because of fine rock dust carried in by glaciers. | Lake Louise gets its colour from… | **rock dust from glaciers** / blue paint |
+| 2 | Lake Louise in Banff is turquoise because of fine rock dust carried in by glaciers. | Lake Louise gets its color from… | **rock dust from glaciers** / blue paint |
 | 3 | The Calgary Stampede, held every July in Alberta, is one of the biggest rodeos in the world. | The Calgary Stampede is a… | **rodeo** / ski race |
 | 4 | In the 1890s, thousands of people rushed to the Klondike in Yukon to look for gold. | The Klondike was famous for a… | **gold rush** / volcano |
 | 5 | First Nations peoples of the Pacific coast carve tall totem poles from cedar wood. | Totem poles are carved from… | **wood** / ice |
 | 6 | Drumheller, in Alberta, is famous for its dinosaur fossils and its big dinosaur museum. | Drumheller in Alberta is famous for… | **dinosaur fossils** / tea |
 | 7 | Orcas, also called killer whales, swim along the coast of British Columbia. | An orca is also called a… | **killer whale** / sea cow |
-| 8 | In 1885, the last spike of Canada's first railway across the country was hammered in, in British Columbia. | The last spike of Canada's first cross-country railway was hammered in… | **1885** / 1985 |
+| 8 | In 1885, in British Columbia, the last spike of Canada's first railway across the country was hammered in. | The last spike of Canada's first cross-country railway was hammered in… | **1885** / 1985 |
 | 9 | Mount Logan, in Yukon, is the highest mountain in Canada. | Which is the highest mountain in Canada? | **Mount Logan** / Mount Fuji |
 | 10 | Canada is the second-largest country in the world by area. | By area, Canada is the world's… | **second-largest country** / tenth-largest country |
 | 11 | Vancouver, in British Columbia, is the biggest city on Canada's Pacific coast. | Vancouver lies on which ocean? | **The Pacific** / The Atlantic |
@@ -113,9 +113,9 @@ The right answer is in **bold**.
 |---|---|---|---|
 | 1 | The prairies of western Canada grow huge amounts of wheat. | The Canadian prairies are famous for growing… | **wheat** / bananas |
 | 2 | Canada has the longest coastline of any country in the world. | Which country has the longest coastline? | **Canada** / Chile |
-| 3 | Churchill, in Manitoba, is called the polar bear capital of the world: polar bears pass through every autumn. | Churchill in Manitoba is famous for… | **polar bears** / camels |
+| 3 | Churchill, in Manitoba, is called the polar bear capital of the world: polar bears pass through every fall. | Churchill in Manitoba is famous for… | **polar bears** / camels |
 | 4 | Nunavut is Canada's largest and newest territory. It was created in 1999. | Nunavut became a territory of Canada in… | **1999** / 1867 |
-| 5 | Most people in Nunavut are Inuit, and Inuktitut is one of its official languages. | Most people in Nunavut are… | **Inuit** / Maori |
+| 5 | Most people in Nunavut are Inuit, and Inuktitut is one of its official languages. | Most people in Nunavut are… | **Inuit** / Māori |
 | 6 | Wood Buffalo, on the border of Alberta and the Northwest Territories, is the largest national park in Canada. | The largest national park in Canada is… | **Wood Buffalo** / Yellowstone |
 | 7 | Great Bear Lake, in the Northwest Territories, is the largest lake entirely inside Canada. | The largest lake entirely inside Canada is… | **Great Bear Lake** / Lake Baikal |
 | 8 | The Mackenzie River, in the Northwest Territories, is the longest river in Canada. | The longest river in Canada is the… | **Mackenzie** / Mississippi |
@@ -131,7 +131,7 @@ The right answer is in **bold**.
 | 1 | Niagara Falls lies on the border between Canada and the United States. | Niagara Falls is on the border of Canada and… | **the United States** / Mexico |
 | 2 | Most people in the province of Quebec speak French. | Most people in Quebec speak… | **French** / German |
 | 3 | Quebec makes most of the world's maple syrup, from the sap of maple trees. | Maple syrup is made from the sap of… | **maple trees** / pine trees |
-| 4 | The CN Tower in Toronto is 553 metres tall. | The CN Tower is in which city? | **Toronto** / Vancouver |
+| 4 | The CN Tower in Toronto is 553 meters tall. | The CN Tower is in which city? | **Toronto** / Vancouver |
 | 5 | The Bay of Fundy, in eastern Canada, has the highest tides in the world. | The Bay of Fundy is famous for its very high… | **tides** / mountains |
 | 6 | James Naismith, who invented basketball in 1891, was born in Ontario, Canada. | James Naismith invented… | **basketball** / golf |
 | 7 | At L'Anse aux Meadows in Newfoundland, Vikings built a settlement about 1,000 years ago. | L'Anse aux Meadows was a settlement of… | **Vikings** / Romans |
@@ -180,15 +180,15 @@ The right answer is in **bold**.
 | # | Fact | Question | Answers |
 |---|---|---|---|
 | 1 | Central Park is a huge park in the middle of New York City. | Central Park is in which city? | **New York City** / Boston |
-| 2 | The White House in Washington, D.C. is the home and office of the US president. | Who lives in the White House? | **The US president** / The king of England |
+| 2 | The White House in Washington, D.C., is the home and office of the US president. | Who lives in the White House? | **The US president** / The king of England |
 | 3 | The Mississippi River flows from north to south through the middle of the United States. | The Mississippi River flows from… | **north to south** / east to west |
 | 4 | In 1903, the Wright brothers made the first powered airplane flight at Kitty Hawk, North Carolina. | The Wright brothers flew the first… | **airplane** / rocket |
 | 5 | In 1969, Apollo 11 left from Florida and took the first astronauts to walk on the Moon. | Apollo 11 was launched from… | **Florida** / Texas |
 | 6 | The Declaration of Independence was signed in Philadelphia in 1776. | The Declaration of Independence was signed in… | **1776** / 1876 |
 | 7 | The Everglades in Florida are the only place in the world where alligators and crocodiles live side by side. | In the Everglades, alligators live side by side with… | **crocodiles** / penguins |
 | 8 | Thomas Edison, working in New Jersey, made one of the first practical electric light bulbs. | Thomas Edison is famous for the… | **light bulb** / telescope |
-| 9 | The Smithsonian museums in Washington, D.C. are free to visit. | How much does it cost to visit the Smithsonian museums? | **Nothing** / 100 dollars |
-| 10 | Walt Disney World, near Orlando, Florida, is one of the most visited holiday resorts in the world. | Walt Disney World is in… | **Florida** / Alaska |
+| 9 | The Smithsonian museums in Washington, D.C., are free to visit. | How much does it cost to visit the Smithsonian museums? | **Nothing** / 100 dollars |
+| 10 | Walt Disney World, near Orlando, Florida, is one of the most visited vacation resorts in the world. | Walt Disney World is in… | **Florida** / Alaska |
 | 11 | The Liberty Bell in Philadelphia is famous for the big crack in its side. | The Liberty Bell is famous for its… | **crack** / gold |
 | 12 | The first skyscraper, the Home Insurance Building, was built in Chicago in 1885. | The first skyscraper was built in… | **Chicago** / Paris |
 
@@ -201,10 +201,10 @@ The right answer is in **bold**.
 | 3 | On the Day of the Dead, families remember loved ones with altars, photos and orange marigold flowers. | Day of the Dead altars are decorated with… | **marigold flowers** / snowmen |
 | 4 | Mexico City was built on the ruins of Tenochtitlan, the Aztec capital, which stood on an island in a lake. | Tenochtitlan was built on an island in a… | **lake** / river delta |
 | 5 | The huge Pyramid of the Sun stands in the ancient city of Teotihuacan, near Mexico City. | Where is the Pyramid of the Sun? | **Teotihuacan** / Machu Picchu |
-| 6 | Every autumn, millions of monarch butterflies fly from Canada and the United States to spend the winter in Mexico's forests. | Monarch butterflies spend the winter in… | **Mexico** / Iceland |
+| 6 | Every fall, millions of monarch butterflies fly from Canada and the United States to spend the winter in Mexico's forests. | Monarch butterflies spend the winter in… | **Mexico** / Iceland |
 | 7 | The Yucatán has thousands of cenotes: natural sinkholes filled with clear water. | A cenote is a natural… | **sinkhole filled with water** / volcano |
 | 8 | Corn (maize) was first grown by farmers in Mexico about 9,000 years ago. | Which crop was first grown in Mexico? | **Corn** / Wheat |
-| 9 | The Chicxulub crater in Yucatán was made by the asteroid that wiped out the dinosaurs. | The Chicxulub crater is linked to the end of the… | **dinosaurs** / Ice Age |
+| 9 | The Chicxulub crater in the Yucatán was made by the asteroid that wiped out the dinosaurs. | The Chicxulub crater is linked to the end of the… | **dinosaurs** / Ice Age |
 | 10 | Mariachi bands play violins, trumpets and guitars, often wearing wide sombreros. | Mariachi is a kind of… | **music band** / hot sauce |
-| 11 | Frida Kahlo was a Mexican painter famous for her colourful self-portraits. | Frida Kahlo was a famous… | **painter** / astronaut |
+| 11 | Frida Kahlo was a Mexican painter famous for her colorful self-portraits. | Frida Kahlo was a famous… | **painter** / astronaut |
 | 12 | The axolotl, a salamander that can regrow lost legs, lives in the wild only around Mexico City. | An axolotl can regrow its… | **legs** / shell |

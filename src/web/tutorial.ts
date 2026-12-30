@@ -271,7 +271,7 @@ export function runGuide(kit: GuideKit, onDone: () => void, doneLabel = '▶ Sta
   };
 
   // Owner (J6): the five travellers, each with strengths and weaknesses.
-  const TRAVELLERS: [Parameters<typeof iconEl>[0], string][] = [['krisann', 'Kris Ann'], ['backpacker', 'Backpacker'], ['business', 'Business Traveller'], ['luxury', 'Luxury Traveller'], ['nomad', 'Digital Nomad']];
+  const TRAVELLERS: [Parameters<typeof iconEl>[0], string][] = [['krisann', 'Kris Ann'], ['backpacker', 'Backpacker'], ['business', 'Business Traveler'], ['luxury', 'Luxury Traveler'], ['nomad', 'Digital Nomad']];
   const travellers = (): Node => el('div', { className: 'guide-ways' },
     ...TRAVELLERS.map(([p, name]) => el('div', { className: 'guide-way' }, el('div', { className: 'guide-way-icon' }, iconEl(p)), el('strong', { textContent: name }))));
 
@@ -327,8 +327,8 @@ export function runGuide(kit: GuideKit, onDone: () => void, doneLabel = '▶ Sta
 
   // The owner's texts (M5), shorter for young readers (owner, 2026-12-22: the same slides and tries). **…** is bold.
   const steps: Step[] = [
-    { title: '🌍 Welcome, traveller!', task: true, picture: firstTrip,
-      lines: ['Let\'s practise! Nothing counts yet.', '**Travel more, get more points.** Your turns are limited. When they end, **most points wins**.', '**Tap Iberia on the map** 👉'],
+    { title: '🌍 Welcome, traveler!', task: true, picture: firstTrip,
+      lines: ['Let\'s practice! Nothing counts yet.', '**Travel more, get more points.** Your turns are limited. When they end, **most points wins**.', '**Tap Iberia on the map** 👉'],
       after: { title: '🎉 Your first trip!', lines: ['Every **new area: +1 point**.', 'Points also help you travel faster. You will see how!'] } },
     { title: '💡 More points, the easy way', lines: [`New continent: **+${POINTS_NEW_CONTINENT}**`, `Wonder 🏛️: **+${POINTS_WONDER} extra**`, `**Most wonders** of all players: **+${MOST_WONDERS_BONUS} at the end** (a tie gives nothing)`, `Every part of a big country: **+${bigCountryPoints(2)} or +${POINTS_BIG_COUNTRY_3_PARTS}**`, 'Every area of a continent: **a big reward!**'] },
     { title: '💡 Big countries, big bonus', task: true, picture: crossCanada,
@@ -363,7 +363,7 @@ export function runGuide(kit: GuideKit, onDone: () => void, doneLabel = '▶ Sta
         get title() { return sold ? '🤝 You sold the airline!' : '🎉 You own the airline!'; },
         get lines() {
           return sold
-            ? [`The Luxury Traveller said yes. Your ${BUSINESS_PRICE.airline} **Business Points** turned back into ${BUSINESS_PRICE.airline} ==Travel Points==.`, 'Now the flag on the airport is theirs, and so are the points from the tickets.']
+            ? [`The Luxury Traveler said yes. Your ${BUSINESS_PRICE.airline} **Business Points** turned back into ${BUSINESS_PRICE.airline} ==Travel Points==.`, 'Now the flag on the airport is theirs, and so are the points from the tickets.']
             : ['Your flag is on the airport. When others buy a plane ticket here, the points go to you.', `Your ${BUSINESS_PRICE.airline} ==Travel Points== turned into ${BUSINESS_PRICE.airline} **Business\u00a0Points**\u00a0🏢.`, '**Now try selling the same airline!**'];
         },
         picture: () => airportView(sold ? BUYER_FLAG : FLAG),
@@ -381,8 +381,8 @@ export function runGuide(kit: GuideKit, onDone: () => void, doneLabel = '▶ Sta
         },
         picture: visaResult } },
     // Owner (J6): the travellers are different; read each one's bonuses and penalties before choosing.
-    { title: '🧳 Choose your traveller', picture: travellers,
-      lines: ['Each traveller is good at some things and bad at others. **Read about them before you choose!**'] },
+    { title: '🧳 Choose your traveler', picture: travellers,
+      lines: ['Each traveler is good at some things and bad at others. **Read about them before you choose!**'] },
     { title: '🤔 Sounds too easy?', lines: ['**Everything you can own, the other players can own too.** Be smart!'] },
     { title: '⏳ Don\'t waste turns', picture: revisitView, lines: ['Going back to an old area gives **0 points** and uses your turn.', 'Sometimes waiting is smart: **😴 Skip Turn** keeps you where you are, for example to block another player. Never two turns in a row!'] },
     { title: '📱 Breaking news!', task: true, picture: sheep, cls: 'event',

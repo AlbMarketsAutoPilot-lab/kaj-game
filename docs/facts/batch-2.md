@@ -27,7 +27,7 @@ The right answer is in **bold**.
 | # | Fact | Question | Answers |
 |---|---|---|---|
 | 1 | The Kremlin, a fortress next to Red Square in Moscow, is where Russia's president works. | The Kremlin is in which city? | **Moscow** / Saint Petersburg |
-| 2 | St Basil's Cathedral on Red Square has colourful domes shaped like onions. | St Basil's Cathedral has domes shaped like… | **onions** / pyramids |
+| 2 | St. Basil's Cathedral on Red Square has colorful domes shaped like onions. | St. Basil's Cathedral has domes shaped like… | **onions** / pyramids |
 | 3 | The Hermitage in Saint Petersburg is one of the largest art museums in the world. | The Hermitage museum is in which city? | **Saint Petersburg** / Moscow |
 | 4 | Russia is the largest country in the world. It stretches across 11 time zones. | How many time zones does Russia have? | **11** / 4 |
 | 5 | The Volga is the longest river in Europe. | Which is the longest river in Europe? | **The Volga** / The Danube |
@@ -43,7 +43,7 @@ The right answer is in **bold**.
 
 | # | Fact | Question | Answers |
 |---|---|---|---|
-| 1 | Lake Baikal in Siberia is the deepest lake in the world, more than 1,600 metres deep. | Which is the deepest lake in the world? | **Lake Baikal** / Lake Victoria |
+| 1 | Lake Baikal in Siberia is the deepest lake in the world, more than 1,600 meters deep. | Which is the deepest lake in the world? | **Lake Baikal** / Lake Victoria |
 | 2 | Lake Baikal holds about one fifth of all the fresh water in the world's lakes and rivers. | Lake Baikal holds about one fifth of the world's… | **fresh surface water** / sea water |
 | 3 | The nerpa, or Baikal seal, is one of the very few seals that live only in fresh water. | The nerpa of Lake Baikal is a freshwater… | **seal** / shark |
 | 4 | Siberia covers about three quarters of Russia's land. | About how much of Russia's land is Siberia? | **Three quarters** / One tenth |
@@ -73,7 +73,7 @@ The right answer is in **bold**.
 | 11 | The Amur River forms a long part of the border between Russia and China. | The Amur River forms part of the border between Russia and… | **China** / Finland |
 | 12 | The Lena Pillars are tall rock towers along the Lena River in Yakutia. | The Lena Pillars are tall towers of… | **rock** / ice |
 
-## Turkey & Caucasus
+## Turkey
 
 | # | Fact | Question | Answers |
 |---|---|---|---|
@@ -81,14 +81,14 @@ The right answer is in **bold**.
 | 2 | Hagia Sophia in Istanbul was built in 537 as a church, with a giant dome. | Hagia Sophia is in which city? | **Istanbul** / Athens |
 | 3 | Cappadocia in Turkey has rock towers called "fairy chimneys", and hundreds of hot-air balloons fly over them. | Cappadocia is famous for rides in… | **hot-air balloons** / submarines |
 | 4 | Mount Ararat in eastern Turkey is where Noah's Ark is said to have landed. | Noah's Ark is said to have landed on… | **Mount Ararat** / Mount Olympus |
-| 5 | People in the country of Georgia have been making wine for about 8,000 years. | People in the country of Georgia have made wine for about… | **8,000 years** / 200 years |
+| 5 | Tbilisi, the capital of Georgia, is famous for its old bathhouses fed by warm sulfur springs. | The old baths of Tbilisi are fed by… | **warm springs** / melted snow |
 | 6 | The Georgian language is written in its own alphabet, used nowhere else. | Georgian is written with… | **its own alphabet** / Chinese characters |
 | 7 | In the year 301, Armenia became the first country to make Christianity its official religion. | Which was the first country with Christianity as its official religion? | **Armenia** / Spain |
 | 8 | Azerbaijan is called the "Land of Fire". At Yanar Dag, gas from the ground burns all the time. | Azerbaijan is called the Land of… | **Fire** / Ice |
-| 9 | Turkish delight, or lokum, is a soft sweet often flavoured with rose water. | Turkish delight is a… | **sweet** / dance |
+| 9 | Turkish delight, or lokum, is a soft candy often flavored with rose water. | Turkish delight is a… | **candy** / dance |
 | 10 | Pamukkale in Turkey has white terraces of mineral pools. Its name means "cotton castle". | Pamukkale means… | **cotton castle** / sand castle |
 | 11 | The Grand Bazaar in Istanbul is one of the oldest and largest covered markets in the world. | The Grand Bazaar is a… | **covered market** / mosque |
-| 12 | Troy, the city in the story of the Trojan Horse, was in what is now Turkey. | The Trojan Horse story is about which city? | **Troy** / Rome |
+| 12 | Turkey grows most of the world's hazelnuts. | Turkey grows most of the world's… | **hazelnuts** / bananas |
 
 ## Middle East
 
@@ -96,22 +96,22 @@ The right answer is in **bold**.
 |---|---|---|---|
 | 1 | Petra in Jordan is an ancient city carved into pink sandstone cliffs. | Petra is carved into… | **rock cliffs** / ice |
 | 2 | The Dead Sea, between Israel and Jordan, is so salty that people float on it easily. | In the Dead Sea you easily… | **float** / sink |
-| 3 | The shore of the Dead Sea is the lowest land on Earth, more than 400 metres below sea level. | The shore of the Dead Sea is the lowest… | **land on Earth** / mountain |
+| 3 | The shore of the Dead Sea is the lowest land on Earth, more than 400 meters below sea level. | The shore of the Dead Sea is the lowest… | **land on Earth** / mountain |
 | 4 | Mesopotamia, between the Tigris and Euphrates rivers in today's Iraq, is where some of the first cities were built. | Mesopotamia lies between the Tigris and the… | **Euphrates** / Nile |
 | 5 | Cuneiform, one of the oldest kinds of writing, was made by pressing marks into wet clay. | Cuneiform was written on… | **clay tablets** / paper |
 | 6 | Jerusalem is a holy city for Jews, Christians and Muslims. | For how many big religions is Jerusalem a holy city? | **Three** / One |
-| 7 | Damascus in Syria is one of the oldest cities in the world where people have always lived. | Damascus is one of the world's… | **oldest cities** / newest cities |
+| 7 | Damascus in Syria is one of the oldest cities in the world where people have lived without a break. | Damascus is one of the world's… | **oldest cities** / newest cities |
 | 8 | Lebanon is famous for its cedar trees, used in ancient times to build ships and temples. | Lebanon is famous for which tree? | **The cedar** / The palm |
 | 9 | The legendary Hanging Gardens of Babylon, in today's Iraq, were one of the Seven Wonders of the Ancient World. | The Hanging Gardens were in… | **Babylon** / Rome |
 | 10 | Wadi Rum, a desert in Jordan with red sand, has been used to film movies set on Mars. | The sand of Wadi Rum is famously… | **red** / white |
 | 11 | The Sea of Galilee in Israel is really a freshwater lake. | The Sea of Galilee is really a… | **lake** / ocean |
 | 12 | Hummus, a dip made from chickpeas, is popular all over the Middle East. | Hummus is made from… | **chickpeas** / potatoes |
 
-## Arabian Peninsula
+## Arabia
 
 | # | Fact | Question | Answers |
 |---|---|---|---|
-| 1 | The Burj Khalifa in Dubai, United Arab Emirates, is 828 metres tall. | The Burj Khalifa is in which city? | **Dubai** / Doha |
+| 1 | The Burj Khalifa in Dubai, United Arab Emirates, is 828 meters tall. | The Burj Khalifa is in which city? | **Dubai** / Doha |
 | 2 | The Empty Quarter, or Rub' al Khali, is the largest area of continuous sand desert in the world. | The Empty Quarter is a… | **sand desert** / sea |
 | 3 | A camel's hump stores fat, not water. Camels can go many days without drinking. | A camel's hump stores… | **fat** / water |
 | 4 | Mecca in Saudi Arabia is the holiest city of Islam. Millions of people travel there each year for the Hajj. | The Hajj is a journey to… | **Mecca** / Cairo |
@@ -130,7 +130,7 @@ The right answer is in **bold**.
 |---|---|---|---|
 | 1 | Persepolis was the grand ceremonial capital of the ancient Persian Empire, built about 2,500 years ago. | Persepolis was built by the ancient… | **Persians** / Romans |
 | 2 | Iran is famous for Persian carpets, hand-knotted rugs with detailed patterns. | Iran is famous for hand-knotted… | **carpets** / clocks |
-| 3 | Iran grows most of the world's saffron, a red spice that is the most expensive spice of all. | Saffron is a… | **spice** / gemstone |
+| 3 | Iran grows most of the world's saffron, a red spice that is the most expensive of all. | Saffron is a… | **spice** / gemstone |
 | 4 | Nowruz, the Persian New Year, is celebrated on the first day of spring. | Nowruz is celebrated on the first day of… | **spring** / winter |
 | 5 | Mount Damavand, the highest mountain in Iran, is a volcano. | Mount Damavand is a… | **volcano** / lake |
 | 6 | Qanats are ancient underground tunnels in Iran that carry water from the mountains to dry land. | Qanats carry… | **water** / oil |
@@ -158,24 +158,24 @@ The right answer is in **bold**.
 | 11 | Some Kazakh hunters train golden eagles to hunt foxes and hares. | Kazakh eagle hunters train… | **golden eagles** / owls |
 | 12 | The Registan in Samarkand is a square surrounded by three old schools covered in blue tiles. | The Registan is in which city? | **Samarkand** / Almaty |
 
-## Pakistan & Afghanistan
+## Pakistan
 
 | # | Fact | Question | Answers |
 |---|---|---|---|
 | 1 | K2, on the border of Pakistan and China, is the second-highest mountain on Earth. | Among the world's highest mountains, K2 is… | **second** / tenth |
-| 2 | Mohenjo-daro in Pakistan was a large city of the Indus Valley civilisation, built about 4,500 years ago. | Mohenjo-daro was built by the… | **Indus Valley civilisation** / Roman Empire |
+| 2 | Mohenjo-daro in Pakistan was a large city of the Indus Valley civilization, built about 4,500 years ago. | Mohenjo-daro was built by the… | **Indus Valley civilization** / Roman Empire |
 | 3 | The Karakoram Highway, one of the highest paved roads in the world, links Pakistan and China. | The Karakoram Highway links Pakistan with… | **China** / Iran |
 | 4 | Much of the pink "Himalayan" salt comes from the Khewra Salt Mine in Pakistan. | Pink Himalayan salt is mined in… | **Pakistan** / Norway |
-| 5 | Pakistan is famous for "truck art": trucks painted all over with bright colours and patterns. | Pakistan is famous for brightly decorated… | **trucks** / umbrellas |
+| 5 | Pakistan is famous for "truck art": trucks painted all over with bright colors and patterns. | Pakistan is famous for brightly decorated… | **trucks** / umbrellas |
 | 6 | Afghanistan has mined lapis lazuli, a deep blue stone, for about 6,000 years. | Lapis lazuli is a… | **blue stone** / red fruit |
 | 7 | The giant Buddhas of Bamiyan in Afghanistan were carved into a cliff about 1,500 years ago. They were destroyed in 2001. | The Bamiyan Buddhas were carved into… | **a cliff** / a tree |
 | 8 | Buzkashi is the national sport of Afghanistan: riders on horses try to grab a goat carcass and carry it to a goal. | Buzkashi is played on… | **horseback** / ice |
-| 9 | The city of Sialkot in Pakistan makes a large share of the world's hand-stitched footballs. | Sialkot is famous for making… | **footballs** / pianos |
+| 9 | The city of Sialkot in Pakistan makes a large share of the world's hand-stitched soccer balls. | Sialkot is famous for making… | **soccer balls** / pianos |
 | 10 | The Indus River flows through Pakistan into the Arabian Sea. | The Indus River flows into the… | **Arabian Sea** / Red Sea |
 | 11 | Malala Yousafzai from Pakistan won the Nobel Peace Prize in 2014, at 17, for standing up for girls' education. | Malala won the Nobel Prize for… | **peace** / physics |
 | 12 | The Khyber Pass, between Pakistan and Afghanistan, has been used by traders and armies for thousands of years. | The Khyber Pass is a… | **mountain pass** / river |
 
-## India & South Asia
+## India
 
 | # | Fact | Question | Answers |
 |---|---|---|---|
@@ -186,8 +186,8 @@ The right answer is in **bold**.
 | 5 | The Bengal tiger is the national animal of India. | What is India's national animal? | **The Bengal tiger** / The panda |
 | 6 | The Sundarbans, shared by India and Bangladesh, is the largest mangrove forest in the world. | The Sundarbans is a… | **mangrove forest** / desert |
 | 7 | Sri Lanka was once called Ceylon, and "Ceylon tea" is still famous around the world. | Ceylon is an old name for… | **Sri Lanka** / Nepal |
-| 8 | Bhutan measures how well its country is doing with "Gross National Happiness". | Bhutan measures its people's… | **happiness** / height |
+| 8 | Bhutan measures how well the country is doing with "Gross National Happiness". | Bhutan measures its people's… | **happiness** / height |
 | 9 | The Maldives are about 1,200 small coral islands in the Indian Ocean. | The Maldives are made of… | **coral islands** / volcanoes |
-| 10 | At Holi, the Hindu festival of colours, people throw coloured powder at each other. | At Holi, people throw… | **coloured powder** / snowballs |
+| 10 | At Holi, the Hindu festival of colors, people throw colored powder at each other. | At Holi, people throw… | **colored powder** / snowballs |
 | 11 | Cricket is by far the most popular sport in India. | What is the most popular sport in India? | **Cricket** / Baseball |
 | 12 | India makes more films each year than any other country. Many are made in Mumbai's "Bollywood". | Bollywood is in which city? | **Mumbai** / Delhi |

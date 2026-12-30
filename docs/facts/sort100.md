@@ -40,7 +40,7 @@ The 55 areas that are the same place on both maps keep all their facts and are n
 | 11 | The Peace Palace in The Hague, in the Netherlands, is home to the world court of the United Nations. | Netherlands |
 | 12 | Rotterdam, in the Netherlands, has the biggest seaport in Europe. | Netherlands |
 | T1 | The Dutch have pumped water out of lakes and the sea to make new land, called polders. | Netherlands |
-| T2 | The highest hill in the European part of the Netherlands, the Vaalserberg, is only about 320 metres high. | Netherlands |
+| T2 | The highest hill in the European part of the Netherlands, the Vaalserberg, is only about 320 meters high. | Netherlands |
 
 ## Alps
 
@@ -57,7 +57,7 @@ The 55 areas that are the same place on both maps keep all their facts and are n
 | 9 | The Red Cross was founded in Geneva, Switzerland, in 1863. | Switzerland & Liechtenstein |
 | 10 | The white Lipizzaner horses perform at the Spanish Riding School in Vienna. | Austria |
 | 11 | The Rhine Falls in Switzerland is the largest waterfall in Europe by the amount of water. | Switzerland & Liechtenstein |
-| 12 | Saint Bernard dogs were trained by monks to rescue travellers lost in the snow of the Swiss Alps. | Switzerland & Liechtenstein |
+| 12 | Saint Bernard dogs were trained by monks to rescue travelers lost in the snow of the Swiss Alps. | Switzerland & Liechtenstein |
 | T1 | Both the Rhine and the Rhône rivers begin high in the Swiss Alps. | Switzerland & Liechtenstein |
 | T2 | The Grossglockner is Austria's highest mountain. | Austria |
 
@@ -65,20 +65,20 @@ The 55 areas that are the same place on both maps keep all their facts and are n
 
 | # | Fact | Goes to |
 |---|---|---|
-| 1 | More than 1,000 years ago, the Vikings sailed from Scandinavia in wooden longships. | Norway + Sweden + Denmark & Greenland |
-| 2 | LEGO comes from Denmark. Its name comes from the Danish words "leg godt", meaning "play well". | Denmark & Greenland |
+| 1 | More than 1,000 years ago, the Vikings sailed from Scandinavia in wooden longships. | Norway + Sweden + Denmark |
+| 2 | LEGO comes from Denmark. Its name comes from the Danish words "leg godt", meaning "play well". | Denmark |
 | 3 | In the far north of Norway the sun does not set for weeks in summer: the "midnight sun". | Norway |
 | 4 | Norway's coast has fjords: long, deep sea inlets carved by glaciers. | Norway |
-| 5 | Greenland is the largest island in the world. It is part of the Kingdom of Denmark. | Denmark & Greenland |
+| 5 | Greenland is the largest island in the world. It is part of the Kingdom of Denmark. | Denmark |
 | 6 | The Nobel Prizes were created by the Swedish inventor Alfred Nobel, who invented dynamite. | Sweden |
-| 7 | Hans Christian Andersen, who wrote The Little Mermaid, was from Denmark. | Denmark & Greenland |
+| 7 | Hans Christian Andersen, who wrote The Little Mermaid, was from Denmark. | Denmark |
 | 8 | The northern lights, or aurora borealis, are often seen in the winter sky of northern Scandinavia. | Norway + Sweden |
 | 9 | Sweden's Icehotel is built again from ice and snow every winter. | Sweden |
 | 10 | In 1911, Roald Amundsen of Norway led the first expedition to reach the South Pole. | Norway |
 | 11 | ABBA, one of the most famous pop groups ever, comes from Sweden. | Sweden |
-| 12 | A small bronze statue of the Little Mermaid sits by the harbour in Copenhagen, Denmark. | Denmark & Greenland |
+| 12 | A small bronze statue of the Little Mermaid sits by the harbor in Copenhagen, Denmark. | Denmark |
 | T1 | The Sognefjord is Norway's longest and deepest fjord. | Norway |
-| T2 | Denmark is made of the Jutland peninsula and hundreds of islands. | Denmark & Greenland |
+| T2 | Denmark is made of the Jutland peninsula and hundreds of islands. | Denmark |
 
 ## Czechia, Slovakia & Hungary
 
@@ -96,7 +96,7 @@ The 55 areas that are the same place on both maps keep all their facts and are n
 | 10 | Budapest has more than 100 hot springs and is famous for its thermal baths. | Hungary |
 | 11 | Spiš Castle in Slovakia is one of the largest castles in Central Europe. | Slovakia |
 | 12 | The ballpoint pen was invented by László Bíró, from Hungary. | Hungary |
-| T1 | The Vltava river flows through Prague, the capital of Czechia. | Czechia |
+| T1 | The Vltava River flows through Prague, the capital of Czechia. | Czechia |
 | T2 | The Great Hungarian Plain, flat grassland called the puszta, covers about half of Hungary. | Hungary |
 
 ## Belarus, Ukraine & Moldova
@@ -109,13 +109,13 @@ The 55 areas that are the same place on both maps keep all their facts and are n
 | 4 | Moldova lies between Romania and Ukraine and has no coast on the sea. | Moldova |
 | 5 | The Antonov An-225, built in Ukraine, was the heaviest airplane ever built. | Ukraine |
 | 6 | Belarus has about 10,000 lakes. | Belarus |
-| 7 | Borscht is a bright red soup made with beetroot, popular in Ukraine. | Ukraine |
+| 7 | Borscht is a bright red soup made with beets, popular in Ukraine. | Ukraine |
 | 8 | Saint Sophia's Cathedral in Kyiv, Ukraine, is about 1,000 years old. | Ukraine |
 | 9 | Ukraine is one of the world's biggest growers of sunflowers, used to make sunflower oil. | Ukraine |
-| 10 | Mir Castle in Belarus, with its red brick towers, is a World Heritage Site. | Belarus |
+| 10 | Mir Castle in Belarus, with its red-brick towers, is a World Heritage Site. | Belarus |
 | 11 | Hoverla, the highest mountain in Ukraine, is in the Carpathian Mountains. | Ukraine |
 | 12 | The official language of Moldova is Romanian. | Moldova |
-| T1 | The Dnieper river flows through Kyiv, the capital of Ukraine, and into the Black Sea. | Ukraine |
+| T1 | The Dnieper River flows through Kyiv, the capital of Ukraine, and into the Black Sea. | Ukraine |
 | T2 | Moldova lies mostly between two rivers, the Prut and the Dniester. | Moldova |
 
 ## Western Balkans
@@ -123,14 +123,14 @@ The 55 areas that are the same place on both maps keep all their facts and are n
 | # | Fact | Goes to |
 |---|---|---|
 | 1 | Dubrovnik in Croatia is surrounded by old stone city walls almost 2 km long. | Slovenia & Croatia |
-| 2 | Plitvice Lakes in Croatia are 16 lakes linked by waterfalls. | Slovenia & Croatia |
+| 2 | The Plitvice Lakes in Croatia are 16 lakes linked by waterfalls. | Slovenia & Croatia |
 | 3 | Dalmatian dogs are named after Dalmatia, a region on the coast of Croatia. | Slovenia & Croatia |
 | 4 | The inventor Nikola Tesla, famous for his work with electricity, was born in what is now Croatia. | Slovenia & Croatia |
 | 5 | Lake Ohrid, shared by North Macedonia and Albania, is more than a million years old. | Serbia, Kosovo & North Macedonia |
 | 6 | In Mostar, Bosnia and Herzegovina, divers jump from the Old Bridge into the river below. | Bosnia & Montenegro |
 | 7 | The name Montenegro means "Black Mountain". | Bosnia & Montenegro |
 | 8 | Mother Teresa was born in Skopje, in today's North Macedonia, to an Albanian family. | Serbia, Kosovo & North Macedonia |
-| 9 | Slovenia's Postojna Cave is home to the olm, a blind cave salamander that can live 100 years. | Slovenia & Croatia |
+| 9 | Slovenia's Postojna Cave is home to the olm, a blind cave salamander that can live for 100 years. | Slovenia & Croatia |
 | 10 | Lake Bled in Slovenia has a tiny island with a church on it. | Slovenia & Croatia |
 | 11 | The tennis champion Novak Djokovic comes from Serbia. | Serbia, Kosovo & North Macedonia |
 | 12 | Lake Ohrid, shared by Albania and North Macedonia, is one of the oldest lakes in Europe. | Albania |
@@ -147,12 +147,12 @@ The 55 areas that are the same place on both maps keep all their facts and are n
 | 4 | The Cyrillic alphabet was developed in medieval Bulgaria, more than 1,000 years ago. | Bulgaria |
 | 5 | One of the bacteria used to make yogurt is named after Bulgaria: Lactobacillus bulgaricus. | Bulgaria |
 | 6 | The Palace of the Parliament in Bucharest, Romania, is one of the heaviest buildings in the world. | Romania |
-| 7 | The monasteries of Bucovina in Romania have colourful pictures painted on their outside walls. | Romania |
+| 7 | The monasteries of Bucovina in Romania have colorful pictures painted on their outside walls. | Romania |
 | 8 | The Transfăgărășan is a famous winding road high in Romania's Carpathian Mountains. | Romania |
 | 9 | In Bulgaria, nodding your head usually means "no", and shaking it means "yes". | Bulgaria |
 | 10 | The Rila Monastery, the largest monastery in Bulgaria, lies in the Rila Mountains. | Bulgaria |
 | 11 | In 1976 the Romanian gymnast Nadia Comăneci scored the first perfect 10 at the Olympic Games. | Romania |
-| 12 | Romanian comes from Latin, the language of ancient Rome, like Italian and Spanish. | Romania |
+| 12 | Like Italian and Spanish, Romanian comes from Latin, the language of ancient Rome. | Romania |
 | T1 | Where the Danube meets the Black Sea in Romania, it forms the Danube Delta, one of the largest wetlands in Europe. | Romania |
 | T2 | The Balkan Mountains cross Bulgaria from west to east. The whole Balkan Peninsula is named after them. | Bulgaria |
 
@@ -179,7 +179,7 @@ The 55 areas that are the same place on both maps keep all their facts and are n
 
 | # | Fact | Goes to |
 |---|---|---|
-| 1 | The Burj Khalifa in Dubai, United Arab Emirates, is 828 metres tall. | Gulf States |
+| 1 | The Burj Khalifa in Dubai, United Arab Emirates, is 828 meters tall. | Gulf States |
 | 2 | The Empty Quarter, or Rub' al Khali, is the largest area of continuous sand desert in the world. | Gulf States + Oman |
 | 3 | A camel's hump stores fat, not water. Camels can go many days without drinking. | Gulf States + Oman |
 | 4 | Oman is famous for frankincense, a sweet-smelling tree resin traded for thousands of years. | Oman |
@@ -187,10 +187,10 @@ The 55 areas that are the same place on both maps keep all their facts and are n
 | 6 | Before oil was found, many people around the Gulf worked as pearl divers. | Gulf States |
 | 7 | Falconry is a traditional sport in the United Arab Emirates, and falcons can have their own passports. | Gulf States |
 | 8 | Palm Jumeirah in Dubai is an artificial island shaped like a palm tree. | Gulf States |
-| 9 | Qatar hosted the football World Cup in 2022, the first one held in the Middle East. | Gulf States |
+| 9 | Qatar hosted the soccer World Cup in 2022, the first one held in the Middle East. | Gulf States |
 | 10 | The Sheikh Zayed Grand Mosque in Abu Dhabi has one of the largest hand-made carpets in the world. | Gulf States |
 | 11 | The Kuwait Towers, decorated with big blue-green spheres, are a symbol of Kuwait City. | Gulf States |
-| 12 | In camel races in the Gulf, the riders are often small robots controlled by remote. | Gulf States |
+| 12 | In camel races in the Gulf, the riders are often small robots worked by remote control. | Gulf States |
 | T1 | The Strait of Hormuz, next to Oman, is the narrow way out of the Persian Gulf to the ocean. | Oman |
 | T2 | The Hajar Mountains, the highest mountains in eastern Arabia, are in Oman and the United Arab Emirates. | Gulf States + Oman |
 
@@ -218,19 +218,19 @@ The 55 areas that are the same place on both maps keep all their facts and are n
 | # | Fact | Goes to |
 |---|---|---|
 | 1 | K2, on the border of Pakistan and China, is the second-highest mountain on Earth. | Pakistan |
-| 2 | Mohenjo-daro in Pakistan was a large city of the Indus Valley civilisation, built about 4,500 years ago. | Pakistan |
+| 2 | Mohenjo-daro in Pakistan was a large city of the Indus Valley civilization, built about 4,500 years ago. | Pakistan |
 | 3 | The Karakoram Highway, one of the highest paved roads in the world, links Pakistan and China. | Pakistan |
 | 4 | Much of the pink "Himalayan" salt comes from the Khewra Salt Mine in Pakistan. | Pakistan |
-| 5 | Pakistan is famous for "truck art": trucks painted all over with bright colours and patterns. | Pakistan |
+| 5 | Pakistan is famous for "truck art": trucks painted all over with bright colors and patterns. | Pakistan |
 | 6 | Afghanistan has mined lapis lazuli, a deep blue stone, for about 6,000 years. | Afghanistan |
 | 7 | The giant Buddhas of Bamiyan in Afghanistan were carved into a cliff about 1,500 years ago. They were destroyed in 2001. | Afghanistan |
 | 8 | Buzkashi is the national sport of Afghanistan: riders on horses try to grab a goat carcass and carry it to a goal. | Afghanistan |
-| 9 | The city of Sialkot in Pakistan makes a large share of the world's hand-stitched footballs. | Pakistan |
+| 9 | The city of Sialkot in Pakistan makes a large share of the world's hand-stitched soccer balls. | Pakistan |
 | 10 | The Indus River flows through Pakistan into the Arabian Sea. | Pakistan |
 | 11 | Malala Yousafzai from Pakistan won the Nobel Peace Prize in 2014, at 17, for standing up for girls' education. | Pakistan |
 | 12 | The Khyber Pass, between Pakistan and Afghanistan, has been used by traders and armies for thousands of years. | Pakistan + Afghanistan |
 | T1 | The Hindu Kush mountains cover much of Afghanistan. | Afghanistan |
-| T2 | Near Gilgit in Pakistan, three great mountain ranges meet: the Himalaya, the Karakoram and the Hindu Kush. | Pakistan |
+| T2 | Near Gilgit in Pakistan, three great mountain ranges meet: the Himalayas, the Karakoram and the Hindu Kush. | Pakistan |
 
 ## India
 
@@ -243,13 +243,13 @@ The 55 areas that are the same place on both maps keep all their facts and are n
 | 5 | The Sundarbans, shared by India and Bangladesh, is the largest mangrove forest in the world. | India |
 | 6 | Sri Lanka was once called Ceylon, and "Ceylon tea" is still famous around the world. | Sri Lanka & Maldives |
 | 7 | The Maldives are about 1,200 small coral islands in the Indian Ocean. | Sri Lanka & Maldives |
-| 8 | At Holi, the Hindu festival of colours, people throw coloured powder at each other. | India |
+| 8 | At Holi, the Hindu festival of colors, people throw colored powder at each other. | India |
 | 9 | Cricket is by far the most popular sport in India. | India |
 | 10 | India makes more films each year than any other country. Many are made in Mumbai's "Bollywood". | India |
 | 11 | Yoga, exercises of body, breathing and mind, began in ancient India. | India |
 | 12 | Diwali, the Hindu festival of lights, is celebrated with oil lamps, candles and fireworks. | India |
-| T1 | The Ganges river begins in the Himalayas and flows into the Bay of Bengal. | India |
-| T2 | The Thar Desert lies in north-west India, on the border with Pakistan. | India |
+| T1 | The Ganges River begins in the Himalayas and flows into the Bay of Bengal. | India |
+| T2 | The Thar Desert lies in northwest India, on the border with Pakistan. | India |
 
 ## Cambodia, Laos & Vietnam
 
@@ -266,7 +266,7 @@ The 55 areas that are the same place on both maps keep all their facts and are n
 | 9 | Son Doong in Vietnam is the largest cave in the world. It has its own jungle and even its own clouds. | Vietnam |
 | 10 | Every morning at dawn in Luang Prabang, Laos, people give sticky rice to monks walking through the streets. | Laos |
 | 11 | In Vietnamese water puppet shows, the puppets move across a pool of water. | Vietnam |
-| 12 | The Tonlé Sap river in Cambodia changes direction twice a year, filling and emptying a huge lake. | Cambodia |
+| 12 | The Tonlé Sap River in Cambodia changes direction twice a year, filling and emptying a huge lake. | Cambodia |
 | T1 | Vietnam is long and narrow: at its narrowest it is only about 50 km wide. | Vietnam |
 | T2 | The Mekong Delta in southern Vietnam grows so much rice that it is called the "rice bowl" of Vietnam. | Vietnam |
 
@@ -284,7 +284,7 @@ The 55 areas that are the same place on both maps keep all their facts and are n
 | 8 | The Banaue Rice Terraces in the Philippines were carved into the mountains by hand by the Ifugao people, and farmers still grow rice on them today. | Philippines |
 | 9 | The Chocolate Hills on Bohol, in the Philippines, are more than 1,000 hills that turn brown in the dry season. | Philippines |
 | 10 | Papua New Guinea has more than 800 languages, more than any other country. | Papua New Guinea |
-| 11 | Timor-Leste became independent in 2002, one of the newest countries in the world. | Indonesia & Timor-Leste |
+| 11 | Timor-Leste became independent in 2002 and is one of the newest countries in the world. | Indonesia & Timor-Leste |
 | 12 | Bali, in Indonesia, is called the "Island of the Gods". | Indonesia & Timor-Leste |
 | T1 | New Guinea, shared by Indonesia and Papua New Guinea, is the second-largest island in the world. | Indonesia & Timor-Leste + Papua New Guinea |
 | T2 | The equator crosses Indonesia, so most of it is hot and rainy all year. | Indonesia & Timor-Leste |
@@ -298,9 +298,9 @@ The 55 areas that are the same place on both maps keep all their facts and are n
 | 3 | Desert scenes of Luke Skywalker's home planet in Star Wars were filmed in Tunisia. | Tunisia |
 | 4 | The Atlas Mountains stretch across Morocco, Algeria and Tunisia. | Tunisia |
 | 5 | Couscous, tiny steamed balls of semolina wheat, is a traditional North African dish. | Tunisia + Libya |
-| 6 | Leptis Magna in Libya is one of the best-kept ruins of an ancient Roman city. | Libya |
+| 6 | Leptis Magna in Libya is one of the best-preserved ruins of an ancient Roman city. | Libya |
 | 7 | The Tuareg people of the Sahara are called the "blue people" because of their indigo-dyed clothes. | Libya |
-| 8 | El Djem in Tunisia has one of the largest amphitheatres built by the Romans. | Tunisia |
+| 8 | El Djem in Tunisia has one of the largest amphitheaters built by the Romans. | Tunisia |
 | 9 | Ghadames, an old desert town in Libya with covered alleys, is called the "pearl of the desert". | Libya |
 | 10 | Libya's Great Man-Made River is a giant system of pipes bringing water from deep under the Sahara to its cities. | Libya |
 | 11 | The ruins of Carthage, a great city of ancient times, lie near Tunis, the capital of Tunisia. | Tunisia |
@@ -312,7 +312,7 @@ The 55 areas that are the same place on both maps keep all their facts and are n
 
 | # | Fact | Goes to |
 |---|---|---|
-| 1 | Timbuktu in Mali was a great centre of learning. Its families kept thousands of old handwritten books. | Mali & Burkina Faso |
+| 1 | Timbuktu in Mali was a great center of learning. Its families kept thousands of old handwritten books. | Mali & Burkina Faso |
 | 2 | The Great Mosque of Djenné in Mali is the largest mud-brick building in the world. | Mali & Burkina Faso |
 | 3 | Mansa Musa, a king of Mali in the 1300s, was so rich in gold that he is called one of the richest people ever. | Mali & Burkina Faso |
 | 4 | The Sahel is a strip of dry grassland south of the Sahara. "Sahel" means "shore" in Arabic. | Mauritania + Mali & Burkina Faso |
@@ -333,9 +333,9 @@ The 55 areas that are the same place on both maps keep all their facts and are n
 |---|---|---|
 | 1 | Liberia was founded in the 1800s by freed enslaved people from the United States. It became independent in 1847. | Guinea, Sierra Leone & Liberia |
 | 2 | The Gambia, the smallest country on mainland Africa, is a thin strip of land along the Gambia River. | Senegal, Gambia & Cabo Verde |
-| 3 | Lake Retba in Senegal is famous for its pink water, coloured by tiny algae. | Senegal, Gambia & Cabo Verde |
+| 3 | Lake Retba in Senegal is famous for its pink water, colored by tiny algae. | Senegal, Gambia & Cabo Verde |
 | 4 | Cabo Verde is a group of volcanic islands in the Atlantic Ocean, off the coast of West Africa. | Senegal, Gambia & Cabo Verde |
-| 5 | Jollof rice, cooked in one pot with tomatoes, onions and peppers, is a favourite dish across West Africa. | Senegal, Gambia & Cabo Verde + Guinea, Sierra Leone & Liberia |
+| 5 | Jollof rice, cooked in one pot with tomatoes, onions and peppers, is a favorite dish across West Africa. | Senegal, Gambia & Cabo Verde + Guinea, Sierra Leone & Liberia |
 | 6 | Gorée Island, near Dakar in Senegal, is a memorial to the people taken away in the Atlantic slave trade. | Senegal, Gambia & Cabo Verde |
 | 7 | For many years the famous Paris–Dakar car rally ended in Dakar, the capital of Senegal. | Senegal, Gambia & Cabo Verde |
 | 8 | The African Renaissance Monument in Dakar is taller than the Statue of Liberty. | Senegal, Gambia & Cabo Verde |
@@ -352,9 +352,9 @@ The 55 areas that are the same place on both maps keep all their facts and are n
 |---|---|---|
 | 1 | In 1957, Ghana became the first country in sub-Saharan Africa to win independence from colonial rule. | Ghana, Togo & Benin |
 | 2 | Côte d'Ivoire grows more cocoa beans than any other country. Cocoa is used to make chocolate. | Côte d'Ivoire |
-| 3 | Kente is a brightly coloured cloth woven in strips, from Ghana. | Ghana, Togo & Benin |
+| 3 | Kente is a brightly colored cloth woven in strips, from Ghana. | Ghana, Togo & Benin |
 | 4 | Ganvié in Benin is a village built on stilts in a lake, where people travel by boat. | Ghana, Togo & Benin |
-| 5 | Jollof rice, cooked in one pot with tomatoes, onions and peppers, is a favourite dish across West Africa. | Côte d'Ivoire + Ghana, Togo & Benin |
+| 5 | Jollof rice, cooked in one pot with tomatoes, onions and peppers, is a favorite dish across West Africa. | Côte d'Ivoire + Ghana, Togo & Benin |
 | 6 | The Basilica of Our Lady of Peace in Yamoussoukro, Côte d'Ivoire, is one of the largest churches in the world. | Côte d'Ivoire |
 | 7 | Lake Volta in Ghana is one of the largest man-made lakes in the world. | Ghana, Togo & Benin |
 | 8 | Ganvié in Benin is a whole village built on stilts in a lake. People go everywhere by boat. | — (repeats another fact there) |
@@ -363,7 +363,7 @@ The 55 areas that are the same place on both maps keep all their facts and are n
 | 11 | Yamoussoukro is the capital of Côte d'Ivoire, but Abidjan is its biggest city. | Côte d'Ivoire |
 | 12 | Adinkra symbols from Ghana, printed on cloth, each have a special meaning, such as wisdom or strength. | Ghana, Togo & Benin |
 | T1 | Togo is a long, narrow country: it is about 50 km wide at the coast and more than 500 km long. | Ghana, Togo & Benin |
-| T2 | The equator and the line of 0° longitude cross in the sea of the Gulf of Guinea. | Ghana, Togo & Benin |
+| T2 | The equator and the line of 0° longitude cross in the Gulf of Guinea. | Ghana, Togo & Benin |
 
 ## Sudan & South Sudan
 
@@ -373,16 +373,16 @@ The 55 areas that are the same place on both maps keep all their facts and are n
 | 2 | The Blue Nile starts at Lake Tana in Ethiopia and joins the White Nile in Sudan. | Sudan |
 | 3 | South Sudan became independent in 2011, which makes it one of the newest countries in the world. | South Sudan |
 | 4 | Khartoum is the capital of Sudan. | Sudan |
-| 5 | Sudan produces most of the world's gum arabic, a tree sap used in sweets and drinks. | Sudan |
+| 5 | Sudan produces most of the world's gum arabic, a tree sap used in candy and drinks. | Sudan |
 | 6 | Juba is the capital of South Sudan. | South Sudan |
 | 7 | The Sudd in South Sudan is one of the largest wetlands in the world. | South Sudan |
 | 8 | About 2,700 years ago, kings of Kush, from today's Sudan, ruled Egypt as pharaohs. | Sudan |
 | 9 | Jebel Barkal in Sudan is a sacred mountain with ancient temples at its foot. | Sudan |
 | 10 | South Sudan has one of the biggest animal migrations in the world: over a million antelopes. | South Sudan |
 | 11 | The Dinka people of South Sudan are among the tallest people in the world. | South Sudan |
-| 12 | Sudan's coast lies on the Red Sea, with colourful coral reefs. | Sudan |
+| 12 | Sudan's coast lies on the Red Sea, with colorful coral reefs. | Sudan |
 | T1 | The Blue Nile and the White Nile meet at Khartoum, the capital of Sudan. | Sudan |
-| T2 | The Nubian Desert lies in north-east Sudan. | Sudan |
+| T2 | The Nubian Desert lies in northeast Sudan. | Sudan |
 
 ## Horn of Africa
 
@@ -394,9 +394,9 @@ The 55 areas that are the same place on both maps keep all their facts and are n
 | 4 | "Lucy", a skeleton of a human ancestor about 3.2 million years old, was found in Ethiopia in 1974. | Ethiopia |
 | 5 | Runners from Ethiopia have won many Olympic gold medals in long-distance races. | Ethiopia |
 | 6 | The Blue Nile starts at Lake Tana in Ethiopia and joins the White Nile in Sudan. | Ethiopia |
-| 7 | The Danakil Depression in Ethiopia is one of the hottest places on Earth, with colourful hot springs and salt flats. | Ethiopia |
+| 7 | The Danakil Depression in Ethiopia is one of the hottest places on Earth, with colorful hot springs and salt flats. | Ethiopia |
 | 8 | Somalia has the longest coastline of any country on mainland Africa. | Somalia |
-| 9 | Lake Assal in Djibouti is the lowest point in Africa, about 155 metres below sea level, and is very salty. | Eritrea & Djibouti |
+| 9 | Lake Assal in Djibouti is the lowest point in Africa, about 155 meters below sea level, and is very salty. | Eritrea & Djibouti |
 | 10 | Injera is a soft, spongy flatbread used to scoop up food in Ethiopia and Eritrea. | Ethiopia + Eritrea & Djibouti |
 | 11 | Asmara, the capital of Eritrea, is famous for its modern buildings from the 1930s. | Eritrea & Djibouti |
 | 12 | Gelada monkeys in Ethiopia's Simien Mountains eat mostly grass. | Ethiopia |
@@ -407,7 +407,7 @@ The 55 areas that are the same place on both maps keep all their facts and are n
 
 | # | Fact | Goes to |
 |---|---|---|
-| 1 | The Congo River is the deepest river in the world, more than 200 metres deep in places. | Republic of the Congo |
+| 1 | The Congo River is the deepest river in the world, more than 200 meters deep in places. | Republic of the Congo |
 | 2 | The Congo Rainforest is the second-largest rainforest in the world. | Gabon, Equatorial Guinea & São Tomé + Republic of the Congo |
 | 3 | The cities of Kinshasa and Brazzaville face each other across the Congo River. | Republic of the Congo |
 | 4 | Cameroon is called "Africa in miniature" because it has deserts, mountains, rainforests, grasslands and beaches. | Cameroon |
@@ -417,7 +417,7 @@ The 55 areas that are the same place on both maps keep all their facts and are n
 | 8 | The Congo River crosses the equator twice. | Republic of the Congo |
 | 9 | Equatorial Guinea is the only country in Africa where Spanish is an official language. | Gabon, Equatorial Guinea & São Tomé |
 | 10 | In Dzanga-Sangha, Central African Republic, forest elephants gather in clearings to lick salty minerals from the mud. | Central African Republic |
-| 11 | At the 1990 World Cup, the footballer Roger Milla of Cameroon celebrated his goals by dancing at the corner flag. | Cameroon |
+| 11 | At the 1990 World Cup, the soccer player Roger Milla of Cameroon celebrated his goals by dancing at the corner flag. | Cameroon |
 | 12 | Brazzaville, the capital of the Republic of the Congo, is named after the explorer Pierre de Brazza. | Republic of the Congo |
 | T1 | Malabo, the capital of Equatorial Guinea, is on the island of Bioko. | Gabon, Equatorial Guinea & São Tomé |
 | T2 | The Ogooué is the main river of Gabon. | Gabon, Equatorial Guinea & São Tomé |
@@ -445,7 +445,7 @@ The 55 areas that are the same place on both maps keep all their facts and are n
 
 | # | Fact | Goes to |
 |---|---|---|
-| 1 | Mount Kilimanjaro in Tanzania, 5,895 metres high, is the highest mountain in Africa. | Tanzania |
+| 1 | Mount Kilimanjaro in Tanzania, 5,895 meters high, is the highest mountain in Africa. | Tanzania |
 | 2 | Every year more than a million wildebeest travel in a great circle between the Serengeti in Tanzania and the Maasai Mara in Kenya. | Tanzania |
 | 3 | Lake Victoria, shared by Uganda, Kenya and Tanzania, is the largest lake in Africa. | Tanzania |
 | 4 | Rwanda is called the "land of a thousand hills". | Uganda, Rwanda & Burundi |
@@ -468,14 +468,14 @@ The 55 areas that are the same place on both maps keep all their facts and are n
 | 2 | In the Namib Desert there are "fairy circles": round bare patches in the grass. Scientists still argue about what makes them. | Namibia |
 | 3 | Namibia's Skeleton Coast is known for the many shipwrecks lying in its fog. | Namibia |
 | 4 | The welwitschia, a plant of the Namib Desert, has only two leaves and can live for more than 1,000 years. | Namibia |
-| 5 | The Hoba meteorite in Namibia, which weighs about 60 tonnes, is the largest meteorite ever found. | Namibia |
+| 5 | The Hoba meteorite in Namibia, which weighs about 60 metric tons, is the largest meteorite ever found. | Namibia |
 | 6 | Etosha National Park in Namibia surrounds a huge, white salt pan. | Namibia |
 | 7 | In Deadvlei, Namibia, dead trees have stood in the desert for about 900 years. | Namibia |
 | 8 | Kalandula Falls in Angola is one of the biggest waterfalls in Africa. | Angola |
 | 9 | The official language of Angola is Portuguese. | Angola |
 | 10 | The giant sable, a rare antelope with long curved horns, is a national symbol of Angola. | Angola |
 | 11 | Luanda is the capital of Angola. | Angola |
-| 12 | Himba women of Namibia cover their skin and hair with a paste coloured with red ochre. | Namibia |
+| 12 | Himba women of Namibia cover their skin and hair with a paste colored with red ochre. | Namibia |
 | T1 | The Namib in Namibia is often called the oldest desert in the world. | Namibia |
 | T2 | The Cunene River forms part of the border between Angola and Namibia. | Angola + Namibia |
 
@@ -515,13 +515,13 @@ The 55 areas that are the same place on both maps keep all their facts and are n
 | 11 | Eswatini is ruled by a king. | South Africa |
 | 12 | The Cullinan, the largest diamond ever found, came from a mine in South Africa in 1905. | South Africa |
 | T1 | The Kalahari Desert covers most of Botswana. | Botswana |
-| T2 | Every part of Lesotho lies more than 1,000 metres above sea level. | South Africa |
+| T2 | Every part of Lesotho lies more than 1,000 meters above sea level. | South Africa |
 
 ## Central America
 
 | # | Fact | Goes to |
 |---|---|---|
-| 1 | The Panama Canal, opened in 1914, lets ships cross between the Atlantic and the Pacific Ocean. | Costa Rica & Panama |
+| 1 | The Panama Canal, opened in 1914, lets ships cross between the Atlantic and Pacific Oceans. | Costa Rica & Panama |
 | 2 | Tikal, in the jungle of Guatemala, was a great Maya city with tall temple pyramids. | Guatemala & Belize |
 | 3 | About a quarter of Costa Rica's land is protected as national parks and nature reserves. | Costa Rica & Panama |
 | 4 | The Great Blue Hole, off the coast of Belize, is a giant round sinkhole under the sea. | Guatemala & Belize |
@@ -541,16 +541,16 @@ The 55 areas that are the same place on both maps keep all their facts and are n
 | # | Fact | Goes to |
 |---|---|---|
 | 1 | The tango dance was born in Buenos Aires and Montevideo. | Uruguay |
-| 2 | Uruguay hosted and won the first football World Cup, in 1930. | Uruguay |
-| 3 | Gauchos are the cowboys of the grasslands, called the pampas, of Argentina and Uruguay. | Uruguay |
+| 2 | Uruguay hosted and won the first soccer World Cup, in 1930. | Uruguay |
+| 3 | Gauchos are the cowboys of the grasslands, called the Pampas, of Argentina and Uruguay. | Uruguay |
 | 4 | Most people in Paraguay speak both Spanish and Guaraní, an Indigenous language. | Paraguay |
-| 5 | Mate is a herbal drink sipped through a metal straw from a hollow gourd. | Uruguay + Paraguay |
-| 6 | In 2007, Uruguay began giving a laptop to every child in its state schools. | Uruguay |
+| 5 | Mate is an herbal drink sipped through a metal straw from a hollow gourd. | Uruguay + Paraguay |
+| 6 | In 2007, Uruguay began giving a laptop to every child in its public schools. | Uruguay |
 | 7 | Montevideo is the capital of Uruguay. | Uruguay |
-| 8 | The Itaipu Dam, between Paraguay and Brazil, is one of the biggest makers of electricity from water in the world. | Paraguay |
-| 9 | The flag of Paraguay has a different picture on its front and on its back. | Paraguay |
+| 8 | The Itaipu Dam, between Paraguay and Brazil, is one of the world's biggest makers of electricity from water. | Paraguay |
+| 9 | The flag of Paraguay has a different picture on the front and on the back. | Paraguay |
 | 10 | Uruguay has about four times as many cows as people. | Uruguay |
 | 11 | The ruins of Trinidad in Paraguay were once a mission town built by Jesuit priests and the Guaraní people. | Paraguay |
 | 12 | Ñandutí, a fine lace from Paraguay, gets its name from the Guaraní word for spider web. | Paraguay |
 | T1 | The Paraguay River splits Paraguay in two: the dry Chaco in the west and the greener east. | Paraguay |
-| T2 | Uruguay is low and gently hilly: its highest point is only about 500 metres high. | Uruguay |
+| T2 | Uruguay is low and gently hilly: its highest point is only about 500 meters high. | Uruguay |
