@@ -364,6 +364,7 @@ button.link { background: none; border: none; padding: 0; text-align: left; font
 .guide-glow { animation: glow 1.2s ease-in-out infinite; }
 .guide-tag { fill: #fff; stroke: #0b2e33; paint-order: stroke; font-weight: 700; pointer-events: none; }
 .guide.quiz-on .guide-line { display: none; }
+.guide-line .travel-points { color: var(--accent); }
 .guide-list .guide-line { text-align: left; }
 @keyframes glow { 50% { filter: brightness(1.35) drop-shadow(0 0 6px var(--glow)); } }
 /* On a map the tap glow is a brighter edge, not a drop-shadow, which grew with the zoom (2026-10-10). */
