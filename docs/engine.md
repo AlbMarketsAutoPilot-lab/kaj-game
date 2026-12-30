@@ -1371,8 +1371,8 @@ Screens only: no rule, points or save change (saves stay version 22).
   facts. The table `CARDS` gives the number of the fact and the small pictures. If an area's facts change order, check its number there.
 - **Album:** one for everybody on the device (`kaj-postcards`; 1 = new, 0 = seen). Every new area of a person, home included, adds its card;
   robots add none. Clearing the app's data deletes it.
-- **In the game:** a one-line note "Postcard from …" with "See Postcard" in the right panel, on a person's turn, in the area they visited
-  for the first time.
+- **In the game:** a one-line note "Postcard from …" with "See Postcard" in the right panel, on a person's turn, only for a
+  card new to the album and only for the person who brought it, while they are there.
 - **Home page:** "Postcards" opens the album, by continent, new cards first with a NEW label. Closing it clears the labels.
 - **End of the game:** "New postcards" (only if there are any) shows the cards this game added (`kaj-postcards-game`, cleared when a new
   game starts).

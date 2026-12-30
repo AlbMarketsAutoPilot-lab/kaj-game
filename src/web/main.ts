@@ -1572,8 +1572,9 @@ function renderTurn(s: GameState, actions: Action[], isRobot: boolean): HTMLElem
     // Title, then the action buttons, then the guide (owner's order, task 14 B2).
     box.append(el('h2', {}, who, `, you are in ${here.name}`));
     const see = button('See Postcard', () => openOverlay(cardPopup(here.id)));
-    // Only while the player stands in an area visited for the first time.
-    if (me.kind === 'human' && me.visitedAreas[me.visitedAreas.length - 1] === here.id) box.append(el('p', { className: 'small postcard-note' }, `📮 Postcard from ${here.name} `, see));
+    // Only for a card new to the album, and only for the person who brought it (nobody else had been here).
+    if (me.kind === 'human' && me.visitedAreas[me.visitedAreas.length - 1] === here.id && gameCards().includes(here.id)
+      && !s.players.some((p) => p !== me && p.kind === 'human' && p.visitedAreas.includes(here.id))) box.append(el('p', { className: 'small postcard-note' }, `📮 Postcard from ${here.name} `, see));
     if (actions.some((a) => a.type === 'blocked' || a.type === 'goHome') && blockedByMoney(s, gameMap, me)) {
       const homeName = areaById.get(homeFor(s, gameMap, me))!.name;
       const left = GO_HOME_TURNS - 1 - me.broke;
