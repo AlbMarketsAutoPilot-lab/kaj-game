@@ -1029,7 +1029,7 @@ and the world map's country popup and zoom
 | B1 | Language of the facts, questions, cards, stories; US English | ✅ done | `docs/audit-language.md` |
 | B2 | Capitals | ✅ done | `docs/audit-capitals.md` |
 | B3 | All other texts; one hitchhiking try per visit | ✅ done | `docs/audit-texts.md` |
-| B4 | Rules and engine (**high** effort) | next | `docs/audit-engine.md` (to write) |
+| B4 | Rules and engine (**high** effort) | report done (2026-12-30); fixes wait for the owner's OK | `docs/audit-engine.md` |
 | B5 | Screens and app code (medium effort) | after B4 | `docs/audit-screens.md` (to write) |
 
 After the audit: more languages, all in the one app (idea, not planned yet).
