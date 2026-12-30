@@ -1020,6 +1020,19 @@ Next: wait for the Teacher Approved result.
 `docs/engine.md`, last two sections). Hitchhiking in Mexico stays (owner, 2026-12-30). Also done (2026-12-30): the new last five turns, "What I learned" and the postcards. Secret missions: dropped by the owner.
 Also done (2026-12-30): Travel Points, "No visa!", the few-points warning, pictures for the big countries' postcards, the walk's view,
 and the world map's country popup and zoom
+
+**Full audit (owner, 2026-12-30):** report first, fix only what the owner approves.
+
+| Part | What | Status | Report |
+|---|---|---|---|
+| A | Gold Travel Points, 15 new postcards, small things | ✅ done | `docs/engine.md`, last sections |
+| B1 | Language of the facts, questions, cards, stories; US English | ✅ done | `docs/audit-language.md` |
+| B2 | Capitals | ✅ done | `docs/audit-capitals.md` |
+| B3 | All other texts; one hitchhiking try per visit | ✅ done | `docs/audit-texts.md` |
+| B4 | Rules and engine (**high** effort) | next | `docs/audit-engine.md` (to write) |
+| B5 | Screens and app code (medium effort) | after B4 | `docs/audit-screens.md` (to write) |
+
+After the audit: more languages, all in the one app (idea, not planned yet).
 (`docs/engine.md`, last section).
 **Windows:** 2.1.0.0 submitted to the Microsoft Store (2026-12-22). **Android:** 2.1.0 (code 6) published on
 Google Play by 2026-12-24. **Teacher Approved:** new review requested by the owner on 2026-12-24 with "Submit for
