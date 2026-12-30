@@ -1156,3 +1156,129 @@ So the gain comes from thinking far ahead; Skip Turn is the weaker use of it. (T
 **Verdict:** no unfair advantage in the rule itself: everyone can use it, and when all use it, fairness doesn't get worse. Largest effect: 100
 turns with 2 players, with few games there. **Not tested:** Skip Turn on 50 turns with 4 players (400 games only) or with all Hard, on 100 turns with
 Hard robots or 4 players; 3 players; people; teaming up by blocking.
+
+## The last fairness test, Part 2 (2026-12-30): Kris Ann in depth
+
+The game's own robots, every player at the same level, 6,400 games per line with 2 and 4 players, 3,200 with 3. Target for 3 players:
+26.7–40% (my choice: the owner's targets are for 2 and 4). Tests in a copy (`kris-ann.mjs`); the game is unchanged.
+
+**Her wins, 3f45862 → now** (change ± 95% margin; none of the 27 changes is bigger than chance):
+
+| Map | players | Easy | Normal | Hard |
+|---|---|---|---|---|
+| 30 turns | 2 | 26.6 → 26.0% (-0.6±1.5) | 30.4 → 30.0% (-0.4±1.6) | 53.6 → 52.5% (-1.1±1.7) |
+| 50 turns | 2 | 30.7 → 30.2% (-0.5±1.6) | 47.3 → 45.9% (-1.4±1.7) | 49.2 → 48.5% (-0.8±1.7) |
+| 100 turns | 2 | 43.9 → 43.6% (-0.3±1.7) | 47.7 → 48.1% (0.4±1.7) | 49.5 → 48.6% (-0.9±1.7) |
+| 30 turns | 3 | 28.6 → 28.3% (-0.3±2.2) | 28.9 → 27.1% (-1.9±2.2) | 48.0 → 47.4% (-0.6±2.4) |
+| 50 turns | 3 | 23.4 → 23.4% (-0.1±2.1) | 30.2 → 28.9% (-1.2±2.2) | 51.1 → 49.3% (-1.8±2.4) |
+| 100 turns | 3 | 21.5 → 21.8% (0.3±2.0) | 32.9 → 33.2% (0.3±2.3) | 27.9 → 28.6% (0.8±2.2) |
+| 30 turns | 4 | 22.6 → 22.4% (-0.2±1.4) | 17.4 → 16.6% (-0.8±1.3) | 34.8 → 34.7% (-0.1±1.7) |
+| 50 turns | 4 | 19.7 → 19.5% (-0.2±1.4) | 19.6 → 19.8% (0.1±1.4) | 31.5 → 30.9% (-0.5±1.6) |
+| 100 turns | 4 | 15.3 → 15.5% (0.2±1.2) | 25.2 → 26.2% (1.0±1.5) | 19.3 → 19.1% (-0.2±1.4) |
+
+3 players, all profiles: 25 of 45 fair in both versions.
+
+**Where her points come from, now** (Kris Ann minus the average of the others, 30 / 50 / 100 turns; +1s and the businesses' value,
+which is always equal to their price, are 0 to −1):
+
+| Line | big countries | fees (visas, tours, tickets) | new areas | continents | wonders | cards | challenges | profile bonus + welcome | TOTAL |
+|---|---|---|---|---|---|---|---|---|---|
+| 2 players, Easy | 6.7 / 7.9 / 12.2 | -6.1 / -9.8 / -17.5 | 0.5 / 0.5 / 2.1 | 0.3 / 0.4 / 0.6 | -0.2 / -0.9 / -0.6 | -2.4 / 1.8 / 8.1 | 0.3 / 0.5 / 0.8 | -2.5 / -3.1 / -5.0 | -4.7 / -4.0 / -0.6 |
+| 2 players, Normal | 12.0 / 14.3 / 15.1 | -8.5 / -10.3 / -18.7 | -0.1 / -0.2 / 1.7 | -0.8 / -1.4 / -1.1 | -0.7 / -1.1 / -0.6 | -2.1 / 1.6 / 7.9 | 0.5 / 0.7 / 0.2 | -2.0 / -2.3 / -2.3 | -3.3 / -0.4 / 0.9 |
+| 2 players, Hard | 20.5 / 20.6 / 17.7 | -8.2 / -14.8 / -18.3 | -2.3 / -1.7 / 2.0 | -1.9 / 0.7 / 1.3 | -0.7 / -0.8 / -1.6 | -2.3 / -0.7 / 3.6 | -0.2 / 1.2 / 1.1 | -2.3 / -2.4 / -3.1 | 1.0 / 0.7 / 1.3 |
+| 4 players, Easy | 5.3 / 8.1 / 12.3 | -7.0 / -9.8 / -19.1 | 0.6 / 0.7 / 1.8 | 2.0 / 1.4 / 0.7 | -0.1 / -0.5 / 0.2 | 0.5 / 1.5 / 5.0 | 0.7 / 0.7 / 1.1 | -1.8 / -2.3 / -4.3 | -0.2 / -0.6 / -2.6 |
+| 4 players, Normal | 10.7 / 12.7 / 17.0 | -11.1 / -12.0 / -19.3 | -0.2 / -0.5 / 0.7 | 0.1 / -0.2 / -0.8 | -0.3 / -0.4 / 0.3 | 1.3 / 2.0 / 4.1 | 0.8 / 0.7 / 1.3 | -1.4 / -1.6 / -1.9 | -0.7 / 0.2 / 1.2 |
+| 4 players, Hard | 17.6 / 23.8 / 21.1 | -10.7 / -18.6 / -21.5 | -1.5 / -3.2 / -1.4 | -0.3 / 1.9 / 1.5 | -1.0 / -1.2 / -0.9 | 1.0 / 1.3 / 3.2 | 0.1 / 1.4 / 1.6 | -1.4 / -1.6 / -2.0 | 3.2 / 3.3 / 1.0 |
+
+In 3f45862 the split is the same within 0.6 points, except the new +1 for the most wonders.
+
+**Each cause alone** (1,600 games per line, 18 lines; A3: 12 lines; change in Kris Ann's wins, points of win share, paired):
+
+| Change | 2 players | 4 players | her points | fair (of 90) |
+|---|---|---|---|---|
+| No +1 for the most Business Points | +1.3±0.6 | +0.6±0.5 | -0.26±0.05 | 41 → 48 |
+| No +1 for the most wonders | +0.6±0.6 | +0.4±0.4 | -0.24±0.04 | 41 → 43 |
+| A3 fixed only for her | -0.1±0.1 | +0.0±0.0 | +0.00±0.01 | 28 → 29 of 60 |
+| A3 fixed for all | +0.1±0.2 | -0.2±0.4 | +0.03±0.03 | 28 → 31 of 60 |
+| What she pays goes to nobody | +11.8±0.7 | +10.3±0.7 | -0.80±0.05 | 41 → 40 |
+| She pays no visas and tours | +15.5±0.9 | +31.3±1.0 | +3.74±0.11 | 41 → 24 |
+| Her plane costs 2, not 4 | -4.8±0.9 | -5.5±0.7 | -1.05±0.09 | 41 → 35 |
+| Without her 8 cards | +0.6±0.9 | +0.6±0.8 | +0.12±0.10 | 41 → 46 |
+| Normal card mix for her | -0.6±0.7 | -4.7±0.7 | -1.29±0.08 | 41 → 35 |
+| No catch-up cards | +11.0±1.0 | +4.8±0.8 | +1.19±0.10 | 41 → 37 |
+
+Per line (e, n, h = Easy, Normal, Hard):
+
+| Change | 30/2/e | 30/2/n | 30/2/h | 30/4/e | 30/4/n | 30/4/h | 50/2/e | 50/2/n | 50/2/h | 50/4/e | 50/4/n | 50/4/h | 100/2/e | 100/2/n | 100/2/h | 100/4/e | 100/4/n | 100/4/h |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| No +1 for the most Business Points | +1.8±1.6 | +1.9±1.6 | +2.4±1.7 | +1.4±1.1 | +0.6±1.0 | +0.6±1.3 | +1.6±1.6 | +1.8±1.9 | +1.1±1.8 | +0.1±1.3 | +2.4±1.4 | +0.9±1.3 | +2.1±2.2 | -0.2±2.1 | -0.8±2.2 | -0.2±1.6 | -1.1±1.8 | +0.9±1.6 |
+| No +1 for the most wonders | +0.4±1.6 | +0.8±1.5 | +1.6±1.6 | +0.7±0.9 | +0.8±0.8 | +0.5±1.0 | +0.7±1.5 | +1.4±1.9 | +0.5±1.9 | +0.4±1.0 | +0.0±1.2 | +0.9±1.1 | +1.3±2.3 | -0.8±2.1 | -0.6±2.2 | +1.3±1.5 | -0.9±1.6 | +0.3±1.4 |
+| A3 fixed only for her | – | +0.0±0.0 | -0.1±0.1 | – | +0.0±0.0 | +0.0±0.0 | – | +0.0±0.0 | +0.0±0.0 | – | +0.0±0.0 | +0.1±0.1 | – | -0.3±0.2 | +0.0±0.2 | – | -0.1±0.1 | +0.1±0.2 |
+| A3 fixed for all | – | -0.8±0.7 | +0.9±0.8 | – | -0.5±1.0 | -0.6±1.5 | – | +0.0±0.0 | +0.1±0.1 | – | +0.1±0.3 | +0.0±0.3 | – | -0.1±0.9 | +0.2±0.3 | – | -0.1±0.4 | -0.2±1.0 |
+| What she pays goes to nobody | +4.0±1.2 | +7.4±1.5 | +9.6±1.7 | +4.8±1.5 | +9.5±1.7 | +10.8±1.9 | +11.6±1.9 | +13.1±2.0 | +20.4±2.2 | +7.8±1.9 | +9.9±1.9 | +18.9±2.3 | +13.3±2.4 | +15.6±2.4 | +11.3±2.3 | +9.1±2.2 | +12.1±2.4 | +10.1±2.3 |
+| She pays no visas and tours | +17.1±2.6 | +12.9±2.3 | +20.8±2.2 | +27.6±3.0 | +29.1±2.8 | +41.1±2.9 | +21.5±3.0 | +16.8±2.7 | +23.8±2.7 | +36.2±3.0 | +37.5±2.9 | +45.8±3.0 | +19.8±3.4 | +17.3±2.9 | -10.3±3.3 | +25.8±3.0 | +25.9±2.9 | +13.2±2.9 |
+| Her plane costs 2, not 4 | +3.1±1.2 | -4.4±2.5 | -4.1±2.7 | +1.6±1.3 | -2.4±2.0 | -8.9±2.8 | +4.6±1.5 | -7.9±3.1 | -21.3±2.9 | +1.9±1.3 | -5.8±2.3 | -18.8±2.7 | +4.8±2.3 | -2.7±2.9 | -15.3±3.4 | +1.4±1.8 | -6.1±2.7 | -12.1±2.3 |
+| Without her 8 cards | +0.3±2.6 | +2.1±2.5 | +0.8±2.5 | +0.1±2.5 | +0.4±2.2 | -0.4±2.8 | -1.9±2.6 | +0.6±2.9 | +1.1±2.8 | +1.4±2.4 | +0.4±2.4 | +1.1±2.6 | +0.7±3.2 | +3.3±2.8 | -1.7±3.0 | +1.0±2.4 | +1.4±2.6 | +0.0±2.4 |
+| Normal card mix for her | +7.2±2.3 | +5.1±2.3 | +4.8±2.2 | -1.8±1.9 | -2.8±1.8 | -3.6±2.3 | +0.8±1.2 | +1.3±1.4 | +2.1±1.4 | -2.7±2.0 | -2.8±2.0 | -5.0±2.3 | -7.1±3.0 | -6.2±2.7 | -13.4±2.7 | -6.8±2.1 | -7.9±2.4 | -8.9±2.2 |
+| No catch-up cards | +6.1±2.6 | +4.8±2.7 | -4.6±2.6 | +6.4±2.4 | +1.9±2.1 | +2.1±2.6 | +2.8±2.6 | -1.1±2.9 | +10.5±2.7 | +4.3±2.4 | +2.3±2.1 | +3.1±2.3 | +24.4±3.2 | +22.9±2.9 | +33.6±3.0 | +7.9±2.7 | +5.3±2.7 | +10.1±2.6 |
+
+The cheaper plane: her robots then pay for planes instead of trying the free quiz, so they pay the owners more and get fewer challenges.
+
+**Boredom and excitement, Kris Ann / the others** (behind = when 5 rounds are left):
+
+| Line | turns without points % | rounds alone in the lead % | wins % | at most 5 points behind the best, or ahead, % | behind: still wins % | gets the +1 for wonders % |
+|---|---|---|---|---|---|---|
+| 30 turns, 2 players, Easy | 33.1 / 31.1 | 42 / 47 | 26.0 / 74.0 | 66 / 89 | 11 / 45 | 28 / 45 |
+| 30 turns, 2 players, Normal | 28.1 / 26.2 | 37 / 53 | 30.0 / 70.0 | 69 / 90 | 18 / 47 | 21 / 63 |
+| 30 turns, 2 players, Hard | 38.3 / 31.5 | 42 / 48 | 52.5 / 47.5 | 79 / 74 | 24 / 21 | 12 / 67 |
+| 30 turns, 3 players, Easy | 34.3 / 30.2 | 43 / 23 | 28.3 / 35.8 | 64 / 62 | 9 / 16 | 13 / 26 |
+| 30 turns, 3 players, Normal | 28.9 / 25.7 | 32 / 28 | 27.1 / 36.5 | 67 / 62 | 10 / 16 | 3 / 36 |
+| 30 turns, 3 players, Hard | 35.9 / 29.1 | 35 / 26 | 47.4 / 26.3 | 71 / 58 | 25 / 11 | 1 / 34 |
+| 30 turns, 4 players, Easy | 35.1 / 31.9 | 38 / 16 | 22.4 / 25.9 | 58 / 50 | 7 / 11 | 8 / 17 |
+| 30 turns, 4 players, Normal | 29.8 / 25.7 | 25 / 21 | 16.6 / 27.8 | 49 / 52 | 7 / 11 | 2 / 23 |
+| 30 turns, 4 players, Hard | 35.3 / 29.9 | 29 / 19 | 34.7 / 21.8 | 63 / 49 | 18 / 9 | 1 / 20 |
+| 50 turns, 2 players, Easy | 25.2 / 25.3 | 42 / 49 | 30.2 / 69.8 | 61 / 88 | 11 / 31 | 24 / 58 |
+| 50 turns, 2 players, Normal | 21.8 / 21.7 | 42 / 47 | 45.9 / 54.1 | 88 / 77 | 14 / 31 | 14 / 69 |
+| 50 turns, 2 players, Hard | 27.8 / 23.1 | 55 / 35 | 48.5 / 51.5 | 92 / 67 | 8 / 30 | 21 / 63 |
+| 50 turns, 3 players, Easy | 26.3 / 25.2 | 37 / 26 | 23.4 / 38.3 | 54 / 62 | 6 / 12 | 13 / 30 |
+| 50 turns, 3 players, Normal | 22.8 / 21.1 | 32 / 28 | 28.9 / 35.5 | 67 / 62 | 10 / 14 | 9 / 33 |
+| 50 turns, 3 players, Hard | 29.0 / 22.7 | 46 / 22 | 49.3 / 25.4 | 85 / 45 | 7 / 11 | 7 / 37 |
+| 50 turns, 4 players, Easy | 27.0 / 25.8 | 34 / 18 | 19.5 / 26.8 | 49 / 50 | 5 / 9 | 10 / 19 |
+| 50 turns, 4 players, Normal | 23.6 / 21.5 | 25 / 21 | 19.8 / 26.7 | 50 / 50 | 7 / 8 | 6 / 22 |
+| 50 turns, 4 players, Hard | 29.0 / 23.0 | 33 / 19 | 30.9 / 23.0 | 68 / 41 | 4 / 7 | 4 / 24 |
+| 100 turns, 2 players, Easy | 28.4 / 29.2 | 52 / 39 | 43.6 / 56.4 | 80 / 81 | 14 / 26 | 23 / 53 |
+| 100 turns, 2 players, Normal | 25.1 / 24.6 | 53 / 37 | 48.1 / 51.9 | 84 / 74 | 13 / 23 | 34 / 52 |
+| 100 turns, 2 players, Hard | 24.1 / 24.0 | 59 / 31 | 48.6 / 51.4 | 90 / 81 | 25 / 27 | 8 / 71 |
+| 100 turns, 3 players, Easy | 28.6 / 28.4 | 34 / 28 | 21.8 / 39.1 | 56 / 69 | 6 / 15 | 21 / 25 |
+| 100 turns, 3 players, Normal | 25.1 / 25.2 | 35 / 27 | 33.2 / 33.4 | 67 / 60 | 9 / 12 | 25 / 24 |
+| 100 turns, 3 players, Hard | 24.9 / 22.4 | 40 / 25 | 28.6 / 35.7 | 72 / 65 | 7 / 12 | 4 / 39 |
+| 100 turns, 4 players, Easy | 28.8 / 28.6 | 29 / 20 | 15.5 / 28.2 | 42 / 53 | 4 / 9 | 17 / 16 |
+| 100 turns, 4 players, Normal | 25.7 / 25.3 | 28 / 20 | 26.2 / 24.6 | 58 / 49 | 6 / 8 | 20 / 17 |
+| 100 turns, 4 players, Hard | 25.5 / 23.1 | 31 / 19 | 19.1 / 27.0 | 57 / 50 | 5 / 8 | 3 / 22 |
+
+She is never blocked by money (0.0% of turns), loses a turn to a card in 0.7–1.6% (the others 0.8–1.7%).
+
+**What players see** (100–400 games per line). At the end, before the businesses are counted, she is first in Travel Points, but usually doesn't win:
+
+| Line | first in Travel Points | of these, not the winner | the others' businesses, average (best) |
+|---|---|---|---|
+| 30 turns, 2 players, Easy (400 games) | 98% | 74% | 24.7 (24.7) |
+| 30 turns, 2 players, Normal (400 games) | 100% | 74% | 26.5 (26.5) |
+| 30 turns, 2 players, Hard (400 games) | 100% | 47% | 31.7 (31.7) |
+| 30 turns, 4 players, Normal (400 games) | 83% | 85% | 15.7 (21.9) |
+| 50 turns, 2 players, Hard (200 games) | 100% | 56% | 41.4 (41.4) |
+| 50 turns, 4 players, Hard (200 games) | 97% | 65% | 21.7 (29.1) |
+| 30 turns, 4 players, Hard (200 games) | 96% | 66% | 16.9 (23.9) |
+| 100 turns, 4 players, Hard (100 games) | 98% | 81% | 28.3 (38.1) |
+| 100 turns, 2 players, Normal (150 games) | 100% | 51% | 59.9 (59.9) |
+| 100 turns, 4 players, Normal (150 games) | 98% | 73% | 27.7 (35.6) |
+| 50 turns, 4 players, Normal (150 games) | 93% | 79% | 19.8 (26.4) |
+
+**The Hard robot's play** (120–400 games per line, 5 lines; 2 full games read). No repeated clear mistake: a country it can finish by a walk is left
+open at most 0.06 times a game, a paid trip to a visited area at most 0.04, a worse walk in the last turn at most 0.02, the missed car or bus (A3) is offered
+at most 0.10 times a game. It doesn't think about who gets the ticket money.
+
+**Opponents.** Weaker and other levels: the table in Part 1. Stronger: one robot that plays the game out before it changes a move ("+m"),
+against Hard Kris Ann, 2 players: her wins −13.0 ± 3.0 (30 turns, 800 games), −16.0 ± 5.3 (50 turns, 400 games).
+
+**Not tested:** that stronger robot on 100 turns or with 4 players (hours per line); 3 players for each cause; real people.
