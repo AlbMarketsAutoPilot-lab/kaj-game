@@ -42,7 +42,7 @@ export function airport(owner?: string): SVGGElement {
       svg('circle', { cx: 12, cy: -4.5, r: 1.2, fill: '#4aa3df' }),
       svg('line', { x1: -6, y1: -4.5, x2: 8, y2: -4.5, stroke: '#4aa3df', 'stroke-width': 1.4, 'stroke-dasharray': '1.5 1.5' })),
   );
-  if (owner) g.append(pennant(15, 8, owner));
+  if (owner) g.append(pennant(25, 17, owner)); // beside the plane, not on its nose (owner, 2026-12-30)
   return g;
 }
 

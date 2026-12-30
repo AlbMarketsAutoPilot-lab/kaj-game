@@ -284,7 +284,8 @@ test('the airline quiz asks about the destination, from its facts or the challen
 test('step 2.12c: every challenge but flags has a study line with its right answer; flags never come in the visa test', () => {
   for (const c of CHALLENGES.filter((x) => VISA_CHALLENGE_TYPES.includes(x.type))) {
     const line = challengeStudyLine(c);
-    assert.ok(line.includes(c.options[c.correct]), `${c.id}: ${line}`);
+    assert.ok(line.toLowerCase().includes(c.options[c.correct].toLowerCase()), `${c.id}: ${line}`);
+    assert.ok(!line.includes('..'), `${c.id}: ${line}`);
     assert.ok(/^[A-Z].*\.$/.test(line) && !line.includes('?'), `${c.id}: ${line}`);
   }
   assert.ok(!VISA_CHALLENGE_TYPES.includes('flag'));

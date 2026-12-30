@@ -510,7 +510,7 @@ To report a problem, give the id (for example "capital-per: wrong").
 | capital-lso | What is the capital of Lesotho? | **Maseru** / Algiers |
 | capital-swz | What is the capital of Eswatini? | **Lobamba** / Yamoussoukro |
 | capital-can | What is the capital of Canada? | San José / **Ottawa** |
-| capital-usa | What is the capital of the United States? | **Washington D.C.** / San José |
+| capital-usa | What is the capital of the United States? | **Washington, D.C.** / San José |
 | capital-blz | What is the capital of Belize? | Santo Domingo / **Belmopan** |
 | capital-hnd | What is the capital of Honduras? | Havana / **Tegucigalpa** |
 | capital-slv | What is the capital of El Salvador? | Port-au-Prince / **San Salvador** |
@@ -519,7 +519,7 @@ To report a problem, give the id (for example "capital-per: wrong").
 | capital-cub | What is the capital of Cuba? | **Havana** / Santo Domingo |
 | capital-jam | What is the capital of Jamaica? | **Kingston** / San José |
 | capital-hti | What is the capital of Haiti? | **Port-au-Prince** / Belmopan |
-| capital-dom | What is the capital of Dominican Republic? | **Santo Domingo** / Washington D.C. |
+| capital-dom | What is the capital of the Dominican Republic? | **Santo Domingo** / Washington, D.C. |
 | capital-bhs | What is the capital of the Bahamas? | Santo Domingo / **Nassau** |
 | capital-col | What is the capital of Colombia? | Brasília / **Bogotá** |
 | capital-ven | What is the capital of Venezuela? | **Caracas** / Bogotá |
@@ -689,7 +689,7 @@ To report a problem, give the id (for example "capital-per: wrong").
 | continent-cub | Where is Cuba? | **North America** / Africa |
 | continent-jam | Where is Jamaica? | **North America** / Oceania |
 | continent-hti | Where is Haiti? | Asia / **North America** |
-| continent-dom | Where is Dominican Republic? | Asia / **North America** |
+| continent-dom | Where is the Dominican Republic? | Asia / **North America** |
 | continent-bhs | Where is the Bahamas? | **North America** / Oceania |
 | continent-col | Where is Colombia? | **South America** / Europe |
 | continent-ven | Where is Venezuela? | Oceania / **South America** |
@@ -853,7 +853,7 @@ To report a problem, give the id (for example "capital-per: wrong").
 | neighbour-cri | Which country borders Costa Rica? | **Panama** / Cuba |
 | neighbour-pan | Which country borders Panama? | Dominican Republic / **Colombia** |
 | neighbour-hti | Which country borders Haiti? | **Dominican Republic** / Costa Rica |
-| neighbour-dom | Which country borders Dominican Republic? | Canada / **Haiti** |
+| neighbour-dom | Which country borders the Dominican Republic? | Canada / **Haiti** |
 | neighbour-col | Which country borders Colombia? | Uruguay / **Venezuela** |
 | neighbour-ven | Which country borders Venezuela? | Ecuador / **Colombia** |
 | neighbour-ecu | Which country borders Ecuador? | Bolivia / **Colombia** |
@@ -1020,7 +1020,7 @@ To report a problem, give the id (for example "capital-per: wrong").
 | currency-cri | What money does Costa Rica use? | **Colón** / Lempira |
 | currency-jam | What money does Jamaica use? | Belize dollar / **Jamaican dollar** |
 | currency-hti | What money does Haiti use? | **Gourde** / Dollar |
-| currency-dom | What money does Dominican Republic use? | Quetzal / **Peso** |
+| currency-dom | What money does the Dominican Republic use? | Quetzal / **Peso** |
 | currency-col | What money does Colombia use? | **Peso** / Boliviano |
 | currency-ven | What money does Venezuela use? | **Bolívar** / Real |
 | currency-ecu | What money does Ecuador use? | Peso / **Dollar** |

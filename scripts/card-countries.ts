@@ -10,7 +10,8 @@ const data: any[] = JSON.parse(readFileSync(new URL('../data/countries.json', im
 const byName = new Map(data.map((c) => [c.name, c]));
 // Names read with "the" in a sentence ("in the United States").
 const THE = new Set(['United Kingdom', 'Netherlands', 'United Arab Emirates', 'Maldives', 'Philippines', 'Central African Republic',
-  'Republic of the Congo', 'Dominican Republic', 'Bahamas', 'Seychelles', 'Comoros', 'United States']);
+  'Republic of the Congo', 'Dominican Republic', 'Bahamas', 'Seychelles', 'Comoros', 'United States',
+  'DR Congo', 'Gambia']);
 
 // Several currencies in the data: the first one is the country's own, except here (the convertible peso was
 // abolished in 2021; Zimbabwe's list starts with the Botswana pula, the US dollar is the one used most).
@@ -30,7 +31,7 @@ const lines = [
   'export const CARD_COUNTRIES: Readonly<Record<string, CardCountry>> = {',
   ...[...used].sort().map((n) => {
     const c = byName.get(n);
-    return `  ${JSON.stringify(n)}: { name: ${JSON.stringify((THE.has(n) ? 'the ' : '') + n)}, capital: ${JSON.stringify(c.capital[0])}, currency: ${JSON.stringify(CURRENCY[n] ?? String(Object.values(c.currencies)[0]))}, size: ${Math.round(c.area)} },`;
+    return `  ${JSON.stringify(n)}: { name: ${JSON.stringify((THE.has(n) ? 'the ' : '') + n)}, capital: ${JSON.stringify(c.capital[0].replace('Washington D.C.', 'Washington, D.C.'))}, currency: ${JSON.stringify(CURRENCY[n] ?? String(Object.values(c.currencies)[0]).replace(/^Euro$/, 'euro'))}, size: ${Math.round(c.area)} },`;
   }),
   '};',
 ];

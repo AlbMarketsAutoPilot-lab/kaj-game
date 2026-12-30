@@ -4,7 +4,7 @@
 
 import { BUSINESS_PRICE, cardEvery, CHALLENGE_POINTS, SETUP_LENGTHS, CONTINENT_BONUS, VISA_TEST_FACTS, VISA_TEST_PASS, POINTS_NOMAD_BONUS, POINTS_NOMAD_TRIP, POINTS_NEW_AREA, POINTS_NEW_CONTINENT, POINTS_WONDER, WELCOME_BONUS, GO_HOME_POINTS, GO_HOME_TURNS, MOST_BUSINESS_POINTS_BONUS, MOST_WONDERS_BONUS, QUIZ_TRIES, ROUTE_KINDS, bigCountryReward, ownsNoBusiness, KRISANN_BIG_COUNTRY_EXTRA, KRISANN_PLANE_PRICE, canRide, TICKET_BUSINESS, TICKET_PRICE, ticketPrice, TOUR_FEE, travelTurns, VISA_PRICE } from '../engine/constants.ts';
 import {
-  apply, blockedByMoney, continentReward, citizenAreas, citizenshipOf, needsVisaTest, visaOwner, bookedBy, businessAt, canPayAfterQuiz, destinations, businessValue, businessCount, mostBusinessPointsBonus, mostWondersBonus, wonderCount, createGame, currentPlayer, entryFees, feeTotal, finalScore, homeFor, landTurnsToCard, legalActions, nomadAlert, skipBlock } from '../engine/engine.ts';
+  apply, blockedByMoney, continentReward, citizenAreas, citizenshipOf, needsVisaTest, visaOwner, bookedBy, businessAt, canPayAfterQuiz, destinations, businessValue, businessCount, mostBusinessPointsBonus, mostWondersBonus, wonderCount, createGame, currentPlayer, entryFees, feeTotal, finalScore, homeFor, hitchTried, landTurnsToCard, legalActions, nomadAlert, skipBlock } from '../engine/engine.ts';
 import { robotAction } from '../engine/normal-robot.ts';
 import { loadGame, saveGame } from '../engine/save.ts';
 import type { Action, Area, BusinessKind, Reward, Challenge, ChallengeResult, ChallengeType, Continent, Deck, DrawnCard, GameState, NomadAlert, Payment, Player, Profile, RobotLevel, RouteKind, SeatKind } from '../engine/types.ts';
@@ -21,7 +21,7 @@ import { colours } from '../maps/colours.ts';
 import { countryCapital, countryFlag, SURPRISE_FACT, WONDER_NAME, WONDER_PLACE, WONDER_STORY } from './countries.ts';
 import { passportBook, recordLine, recordsBox, type PassportData } from './passport.ts';
 import { COUNTRY_CODE3 } from './passport-codes.ts';
-import { addWin, loadRecords, saveRecords, type WinRecord } from './records.ts';
+import { addWin, loadRecords, ordinal, saveRecords, type WinRecord } from './records.ts';
 import { areaAt, buildGeo, colourAreas, continentBox, glowFor, innerBorders, isOutlying, MAP_NAME, nameLayouts, pad, propSpots, squeeze, svg, unionBox, type Box, type PropKind } from './maps.ts';
 import { airport, busStop, carRental, citizenFlag, forSale, monument, pawn, place, port, station } from './props.ts';
 import { iconEl, iconUse, installIcons, PROFILE_COLOUR } from './icons.ts';
@@ -61,7 +61,7 @@ const QUIZ_SECONDS = 15;
 const CHALLENGE_SECONDS = 15;
 const CHALLENGE_NAME: Record<ChallengeType, string> = {
   flag: '🏳️ Which flag?', bigger: '📏 Which is bigger?', capital: '🏙️ Which capital?',
-  continent: '🌍 Which continent?', neighbour: '🤝 Neighbours', currency: '💰 Which currency?',
+  continent: '🌍 Which continent?', neighbour: '🤝 Neighbors', currency: '💰 Which currency?',
 };
 // Flag pictures (assets/flags), put into the page by the build as data URIs.
 const FLAGS: Record<string, string> = (window as unknown as { KAJ_FLAGS?: Record<string, string> }).KAJ_FLAGS ?? {};
@@ -92,7 +92,7 @@ const NO_RIDE: Partial<Record<RouteKind, string>> = {
 const BUSINESS_ICON: Record<BusinessKind, string> = { tours: '🏛️', airline: '✈️', ferry: '⚓', train: '🚆', bus: '🚌', car: '🚗' };
 const BUSINESS_NAME: Record<BusinessKind, string> = { tours: 'guided tours', airline: 'airline', ferry: 'ferry agency', train: 'train ticket booth', bus: 'bus ticket booth', car: 'car rental' };
 const BUSINESS_EARNS: Record<BusinessKind, string> = {
-  tours: `every other player pays you ${plural(TOUR_FEE, 'point')} to enter`,
+  tours: `every other player pays you ${plural(TOUR_FEE, 'Travel Point')} to enter`,
   airline: 'every paid plane ticket from here goes to you',
   ferry: 'every paid ship ticket from here goes to you',
   train: 'every paid train ticket from here goes to you',
@@ -493,22 +493,22 @@ function profileNote(p: Profile, who = ''): HTMLElement {
   // Step 2.7 (owner): with the free quiz every profile travels like the Backpacker.
   const quizTrips = `with the free quiz: planes ${plural(travelTurns(p, 'airport', false), 'travel turn')}, ships ${plural(travelTurns(p, 'port', false), 'travel turn')}`;
   const CITIZEN_LINE = `Citizen of the home country: others pay a ${VISA_PRICE}-point visa to enter.`;
-  const CAR_LINE = `Car from Mexico (${plural(ticketPrice(p, 'car') ?? 0, 'point')}): all of the USA or Canada (+${bigCountryReward(p, 3)}) at once.`;
+  const CAR_LINE = `Car from Mexico (${plural(ticketPrice(p, 'car') ?? 0, 'Travel Point')}): all of the USA or Canada (+${bigCountryReward(p, 3)}) at once.`;
   const good: Record<Profile, string[]> = {
     backpacker: ['Free tickets: just pass the quiz.', `Visit ${CONTINENT_BONUS.backpacker!.continents} continents: +${CONTINENT_BONUS.backpacker!.points}.`, 'Bus from Mongolia: all of Russia (+5) or China (+3) at once.', 'Hitchhike in Mexico: all of the USA or Canada (+5) at once, if a car stops.', CITIZEN_LINE],
-    business: ['Never pays a visa, but takes the visa test.', CITIZEN_LINE, 'One free 2nd citizenship, in an area it stands in.', `Fast with a ticket: ${trips}.`, CAR_LINE],
-    luxury: ['Flies or sails to any airport or port.', 'No visa tests: it just pays the visa.', CITIZEN_LINE, `Fast with a ticket: ${trips}.`, CAR_LINE],
+    business: ['Never pays a visa, but takes the visa test.', CITIZEN_LINE, 'One free 2nd citizenship, in an area you stand in.', `Fast with a ticket: ${trips}.`, CAR_LINE],
+    luxury: ['Flies or sails to any airport or port.', 'No visa tests: you just pay the visa.', CITIZEN_LINE, `Fast with a ticket: ${trips}.`, CAR_LINE],
     // Step 2.8 (owner): the boss alerts stay a surprise; the trip point in one short line.
-    nomad: [`The cheapest tickets: ${plural(price ?? 0, 'point')}.`, `+${POINTS_NOMAD_TRIP} during trips to new areas.`, `Fast with a ticket: ${trips}.`, 'Bus from Mongolia: all of Russia (+5) or China (+3) at once.', CAR_LINE],
+    nomad: [`The cheapest tickets: ${plural(price ?? 0, 'Travel Point')}.`, `+${POINTS_NOMAD_TRIP} during trips to new areas.`, `Fast with a ticket: ${trips}.`, 'Bus from Mongolia: all of Russia (+5) or China (+3) at once.', CAR_LINE],
     // Step 2.11 (owner): Kris Ann, the game's heroine, travels with her Dad.
     krisann: [`+${KRISANN_BIG_COUNTRY_EXTRA} extra for every big country she finishes.`, `Bus from Mongolia: all of Russia (+${bigCountryReward('krisann', 3)}) or China (+${bigCountryReward('krisann', 2)}) at once.`, CAR_LINE, CITIZEN_LINE, 'Travels with Dad.'],
   };
   const bad: Record<Profile, string[]> = {
     backpacker: ['Must pass the quiz for every ticket, one try per turn. Never rents a car.', `Slow: ${trips}.`],
-    business: [`Ticket ${plural(price ?? 0, 'point')}.`, `Slower ${quizTrips}.`, 'Can\'t take the bus.'],
-    luxury: [`The highest ticket: ${plural(price ?? 0, 'point')}.`, `Slower ${quizTrips}.`, 'Can\'t take the train or the bus.'],
-    nomad: ['No citizenship: it pays visas, but gets none.', 'Works on trips: no travel challenges.', `No trip point for a paid plane, train or bus (0 travel turns). Slower ${quizTrips}.`],
-    krisann: ['Never owns a business.', `Plane ticket ${plural(KRISANN_PLANE_PRICE, 'point')}; ship, train, bus and car ${plural(price ?? 0, 'point')}.`, `Slower ${quizTrips}.`],
+    business: [`Ticket ${plural(price ?? 0, 'Travel Point')}.`, `Slower ${quizTrips}.`, 'Can\'t take the bus.'],
+    luxury: [`The highest ticket: ${plural(price ?? 0, 'Travel Point')}.`, `Slower ${quizTrips}.`, 'Can\'t take the train or the bus.'],
+    nomad: ['No citizenship: you pay visas, but nobody pays you one.', 'Works on trips: no travel challenges.', `No trip point for a paid plane, train or bus (0 travel turns). Slower ${quizTrips}.`],
+    krisann: ['Never owns a business.', `Plane ticket ${plural(KRISANN_PLANE_PRICE, 'Travel Point')}; ship, train, bus and car ${plural(price ?? 0, 'Travel Point')}.`, `Slower ${quizTrips}.`],
   };
   if (who === GOOD_ONLY) return el('ul', { className: 'profile-good' }, ...good[p].map((t) => el('li', { textContent: t })));
   return el('div', { className: 'note profile-note' },
@@ -716,10 +716,10 @@ function act(action: Action): void {
     const where = areaById.get(quiz.to)!.name;
     const price = mover.profile ? ticketPrice(mover.profile, quiz.kind) : null;
     lines.push(state.visa
-      ? `❌ ${name}: ${QUIZ_TRIES} wrong answers here, so ${name} buys the ticket (${plural(price ?? 0, 'point')}), but first takes the visa test for ${where}.`
+      ? `❌ ${name}: ${QUIZ_TRIES} wrong answers here, so ${name} buys the ticket (${plural(price ?? 0, 'Travel Point')}), but first takes the visa test for ${where}.`
       : lastTry.pays
-        ? `❌ ${name}: ${QUIZ_TRIES} wrong answers here, so ${name} buys the ticket (${plural(price ?? 0, 'point')}) and travels to ${where}.`
-        : `❌ ${name}: ${QUIZ_TRIES} wrong answers here and ${price === null ? `the ${PROFILE_LABEL[mover.profile!]} travels only with the quiz` : 'not enough points for the ticket'}, so ${name} goes home to ${areaById.get(lastTry.home)!.name}, free of any fees.`);
+        ? `❌ ${name}: ${QUIZ_TRIES} wrong answers here, so ${name} buys the ticket (${plural(price ?? 0, 'Travel Point')}) and travels to ${where}.`
+        : `❌ ${name}: ${QUIZ_TRIES} wrong answers here and ${price === null ? `the ${PROFILE_LABEL[mover.profile!]} travels only with the quiz` : 'not enough Travel Points for the ticket'}, so ${name} goes home to ${areaById.get(lastTry.home)!.name}, free of any fees.`);
   }
   // A robot's trip (owner's request, task 17): which plane, ship or train it took, and where to.
   const tripKind = action.type === 'board' ? action.kind : action.type === 'answer' && quiz ? quiz.kind : null;
@@ -780,7 +780,7 @@ function cardEffect(c: DrawnCard): string {
   if (loseTurn) return '⏸️ This turn is lost.';
   if (points === 0) return '0 points.';
   if (points > 0) return `+${plural(points, 'point')}.`;
-  if (c.change === 0) return `−${plural(-points, 'point')}, but there were no points to lose.`;
+  if (c.change === 0) return `−${plural(-points, 'point')}, but there were no Travel Points to lose.`;
   if (c.change !== points) return `−${plural(-points, 'point')}: only ${-c.change} to lose, so ${-c.change} lost.`;
   return `−${plural(-points, 'point')}.`;
 }
@@ -834,7 +834,7 @@ function phoneNews(c: DrawnCard, onRead: () => void): HTMLElement {
 // The Nomad's boss alert (step 2.5, owner): on a free (quiz) ship trip to a new area, at the start of its last (2nd) travel turn (step 2.7),
 // by turns a challenge offer or a +1 bonus. The same phone as the event news.
 const BOSS_ALERT: Record<NomadAlert, string> = {
-  challenge: 'Your boss appreciates you working hard, so he has changed his mind! You can accept a challenge this turn if you want.',
+  challenge: 'Your boss sees how hard you work, and has a new idea! You can accept a challenge this turn if you want.',
   bonus: `Your boss is very happy with your work! You receive a bonus +${plural(POINTS_NOMAD_BONUS, 'point')} for this trip.`,
 };
 function phoneBoss(seat: number, alert: NomadAlert, onRead: () => void): HTMLElement {
@@ -877,8 +877,8 @@ function incomeLine(s: GameState, p: Payment): { seat: number; text: string } | 
   const where = areaById.get(p.area)!.name;
   const pts = plural(p.amount, 'point');
   switch (p.reason) {
-    case 'visa': return { seat: p.to, text: `🛂 ${from} just paid you a ${p.amount}-point visa to enter ${where}, your citizenship country!` };
-    case 'tour': return { seat: p.to, text: `🏛️ ${from} just paid you ${pts} to visit your Guided Tours of ${WONDER_NAME[p.area] ?? where}!` };
+    case 'visa': return { seat: p.to, text: `🛂 ${from} just paid you a ${p.amount}-point visa to enter ${where}, ${s.players[p.to].bought?.includes(p.area) ? 'where you are a citizen' : 'your home country'}!` };
+    case 'tour': return { seat: p.to, text: `🏛️ ${from} just paid you ${plural(p.amount, 'Travel Point')} to visit your guided tours of ${WONDER_NAME[p.area] ?? where}!` };
     // Audit 2.13: the words of each business (a train, bus or car ticket is not a flight).
     case 'ticket': return { seat: p.to, text: `${BUSINESS_ICON[p.business!]} ${from} just ${TICKET_WORDS[p.business!]} from ${where}: +${pts} for you!` };
     default: return null;
@@ -892,7 +892,7 @@ function scoreDetail(s: GameState, seat: number): string {
   const owned = businessCount(s.businesses, seat);
   const most = mostBusinessPointsBonus(s.businesses, seat);
   const wonders = mostWondersBonus(s.players, s.businesses, seat);
-  return [`${p.points} travel`, `${businessValue(s, seat)} from businesses`,
+  return [plural(p.points, 'Travel Point'), plural(businessValue(s, seat), 'Business Point'),
     ...(most ? [`${most} for the most Business Points`] : []), ...(wonders ? [`${wonders} for the most wonders`] : [])].join(' + ')
     + `; ${owned === 1 ? '1 business' : `${owned} businesses`}, ${plural(wonderCount(s.businesses, p), 'wonder')}`;
 }
@@ -904,7 +904,7 @@ function placeOf(s: GameState, p: Player): number {
   return 1 + s.players.filter((o) => better(rankKey(s, o), rankKey(s, p))).length;
 }
 const BONUS_RULE = `Most Business Points: +${MOST_BUSINESS_POINTS_BONUS}. Most wonders visited: +${MOST_WONDERS_BONUS}. If players tie for the most, nobody gets that bonus.`;
-const TIE_RULE = `${BONUS_RULE} Equal points? More businesses wins, then more continents, then more areas.`;
+const TIE_RULE = `${BONUS_RULE} Equal points? The player with more businesses wins, then more continents, then more areas.`;
 
 // The end of the game: the winner popup (step 2.10 design, owner). Left: the trophy, the title, a cheer for
 // every winning person with their new record, if any, and kind words for every other person (owner, 2026-12-22). Right:
@@ -914,7 +914,7 @@ function finishPopup(s: GameState): HTMLElement {
   const r = s.result!;
   const { places, date } = recordWins(s);
   const humanWinners = r.winners.filter((w) => s.players[w].kind === 'human');
-  // Audit 2.13: a shared win names every winner ("… shares the cup with Luxury Traveler 🤖").
+  // Audit 2.13: a shared win names every winner ("… shares the cup with Luxury Traveller 🤖").
   const robotWinners = r.winners.filter((w) => s.players[w].kind !== 'human').map((w) => `${nameOf(w)} 🤖`);
   const people = humanWinners.map((w) => nameOf(w)).join(' and ');
   const title = humanWinners.length === 0
@@ -1048,15 +1048,15 @@ function wonderPoster(s: GameState, me: Player, actions: Action[], seen: () => v
   let offer: string;
   let buttons: HTMLElement[];
   if (buy) {
-    offer = `Nobody runs its Guided Tours yet. Buy them now for ${price}: every other player who visits ${name} pays you a ${TOUR_FEE}-point tour fee. ${toBusinessPoints(BUSINESS_PRICE.tours)} Or leave them and travel on.`;
+    offer = `Nobody runs its guided tours yet. Buy them now for ${price}: every other player who visits ${name} pays you a ${TOUR_FEE}-point tour fee. ${toBusinessPoints(BUSINESS_PRICE.tours)} Or leave them and travel on.`;
     const yes = button(`🏛️ Buy the tours · ${price}`, () => { seen(); act(buy); });
     yes.className = 'primary';
     buttons = [yes, button('Not now', close)];
   } else {
     offer = tours && tours.owner !== null
-      ? `Its Guided Tours belong to ${nameOf(tours.owner)}.`
-      : ownsNoBusiness(me.profile) ? 'Nobody runs its Guided Tours yet. Kris Ann never owns a business.'
-      : `Nobody runs its Guided Tours yet. They cost ${price}, and you have ${plural(me.points, 'Travel Point')}.`;
+      ? `Its guided tours belong to ${nameOf(tours.owner)}.`
+      : ownsNoBusiness(me.profile) ? 'Nobody runs its guided tours yet. Kris Ann never owns a business.'
+      : `Nobody runs its guided tours yet. They cost ${price}, and you have ${plural(me.points, 'Travel Point')}.`;
     const ok = button('OK', close);
     ok.className = 'primary';
     buttons = [ok];
@@ -1099,9 +1099,11 @@ function postcard(id: string, small = false, isNew = false): HTMLElement {
   const picture = drawing ? wonderScene(id)
     : svg('svg', { viewBox: `${core.x * k - m} ${core.y - m} ${core.w * k + 2 * m} ${core.h + 2 * m}`, class: 'pcard-shape' },
       svg('path', { transform: `scale(${k} 1)`, d: path, fill: colour.get(id)!, stroke: '#fff', 'stroke-width': 1.5, 'vector-effect': 'non-scaling-stroke' }));
+  // A wonder has no sky of its own: the card gives it a night sky, and the drawing fills the card (owner, 2026-12-30).
+  if (area.wonder) picture.querySelector('svg')?.setAttribute('preserveAspectRatio', 'xMidYMax slice');
   const names = area.countries ?? [];
   const code = countryFlag(names.find((c) => fact.includes(c)) ?? names[0] ?? '');
-  const front = el('div', { className: `pcard-front c-${area.continent.replace(' ', '-')}` }, picture,
+  const front = el('div', { className: `pcard-front ${area.wonder ? 'night' : `c-${area.continent.replace(' ', '-')}`}` }, picture,
     drawing ? '' : el('span', { className: 'pcard-icons', textContent: pictures }),
     el('div', { className: 'pcard-hello' }, small ? '' : el('small', { textContent: 'Greetings from' }), el('b', { textContent: area.name })));
   return el('div', { className: `pcard${small ? ' small' : ''}${isNew ? ' new' : ''}` }, front,
@@ -1171,7 +1173,7 @@ function lastTip(me: Player, turns: number): string {
     if (todo.length > 0 && todo.length <= 2 && inReach(todo) && !me.fullContinents.includes(c)) return `Only ${todo.map((a) => a.name).join(' and ')} left in ${c}: +${continentReward(gameMap, c)} for all of it!`;
   }
   const wonder = left(gameMap.areas).filter((a) => a.wonder && inReach([a])).sort((a, b) => near.get(a.id)! - near.get(b.id)!)[0];
-  if (wonder) return `${capital(WONDER_NAME[wonder.id] ?? 'A new wonder')} is ${plural(near.get(wonder.id)!, 'step')} away!`;
+  if (wonder) return `${capital(WONDER_NAME[wonder.id] ?? 'A new wonder')} ${wonder.id === 'egypt' ? 'are' : 'is'} ${plural(near.get(wonder.id)!, 'step')} away!`;
   const fresh = left(gameMap.areas).filter((a) => inReach([a])).sort((a, b) => near.get(a.id)! - near.get(b.id)!)[0];
   if (fresh) return `The nearest new area is ${fresh.name}, ${plural(near.get(fresh.id)!, 'step')} away. A plane or ship can be faster!`;
   return 'Choose new areas: an old area gives 0 points.';
@@ -1231,9 +1233,9 @@ function paymentNote(p: Payment): string {
         : `${from}'s ${p.amount}-point ticket went to ${to}, owner of the ${business}.`;
     }
     case 'sale':
-      return `🤝 ${from} bought ${to}'s ${BUSINESS_ICON[p.business!]} ${BUSINESS_NAME[p.business!]} in ${where} for ${plural(p.amount, 'point')}. It now earns for ${from}. ${toBusinessPoints(p.amount, `${from}'s`)}`;
+      return `🤝 ${from} bought ${to}'s ${BUSINESS_ICON[p.business!]} ${BUSINESS_NAME[p.business!]} in ${where} for ${plural(p.amount, 'Travel Point')}. It now earns for ${from}. ${toBusinessPoints(p.amount, `${from}'s`)}`;
     case 'buy':
-      return `${BUSINESS_ICON[p.business!]} ${from} bought the ${BUSINESS_NAME[p.business!]} in ${where} for ${plural(p.amount, 'point')}: ${BUSINESS_EARNS[p.business!].replace('you', from)}. ${toBusinessPoints(p.amount, 'The')}`;
+      return `${BUSINESS_ICON[p.business!]} ${from} bought the ${BUSINESS_NAME[p.business!]} in ${where} for ${plural(p.amount, 'Travel Point')}: ${BUSINESS_EARNS[p.business!].replace('you', from)}. ${toBusinessPoints(p.amount, 'The')}`;
   }
 }
 
@@ -1262,7 +1264,7 @@ function actionRow(s: GameState, actions: Action[], isRobot: boolean): HTMLEleme
       : s.offeredThisTurn ? 'You already made an offer this turn. One offer per turn.'
       : 'No other player can buy your business now.' }), () => { selling = true; }),
     ...(me.profile === 'business' ? [one('🛂', 'Get 2nd Citizenship', actions.some((a) => a.type === 'buyCitizenship'), () => ({ title: '🚫 No 2nd citizenship here', text:
-      me.bought ? 'You already have your 2nd citizenship. It can be taken only once.' : 'Another traveller calls this country home, or it is already yours. Try in another country.' }), () => { citizenPopup = true; })] : []),
+      me.bought ? 'You already have your 2nd citizenship. It can be taken only once.' : 'Another traveler calls this country home, or it is already yours. Try in another country.' }), () => { citizenPopup = true; })] : []),
     one('😴', 'Skip Turn', block === null, () => (block === 'twice'
       ? { title: '🚫 You can’t skip two turns in a row', text: 'You skipped your last turn. This time you must travel.' }
       : { title: '🚫 You can’t skip this turn', text: 'You can’t skip during a trip or right after losing a turn.' }),
@@ -1274,7 +1276,10 @@ function saleButtons(actions: Action[]): HTMLElement[] {
   return actions.flatMap((a) => (a.type === 'sell'
     ? [button(`Sell ${BUSINESS_ICON[a.business]} ${BUSINESS_NAME[a.business]} in ${areaById.get(a.area)!.name} to ${nameOf(a.to)} for ${BUSINESS_PRICE[a.business]}`, () => act(a))] : []));
 }
-const SALE_RULE = 'Sell at the price it was bought for: your Business Points 🏢 turn back into Travel Points. The buyer says yes or no; your turn goes on. One offer per turn.';
+// A text with **bold** parts and ==bold in the gold of the points== parts (owner, 2026-12-30), as in the guide.
+const rich = (t: string): (HTMLElement | string)[] => t.split(/(\*\*[^*]+\*\*|==[^=]+==)/).filter(Boolean)
+  .map((x) => (x.startsWith('**') ? el('strong', { textContent: x.slice(2, -2) }) : x.startsWith('==') ? el('strong', { className: 'travel-points', textContent: x.slice(2, -2) }) : x));
+const SALE_RULE = '**Sell** at the price it was bought for: your Business Points 🏢 turn back into Travel Points. The buyer says yes or no; your turn goes on. One offer per turn.';
 
 // Moves into an area with fees or a visa test ask first: "entering costs a 2-point visa / 1-point tour fee".
 function go(action: Action): void {
@@ -1311,6 +1316,7 @@ function render(): void {
 
   // The popup over the board (task 14 B2): main events show here, the right side is for info.
   let modal = renderModal(s, actions, isRobot);
+  if (modal || atlas) mapNote = null; // the map's note never covers a popup (owner, 2026-12-30)
   // The pause after a closed popup: the board shows, and taps wait until the next popup opens.
   clearTimeout(pauseTimer);
   if (modal && Date.now() < pauseUntil) {
@@ -1487,7 +1493,7 @@ function renderTurn(s: GameState, actions: Action[], isRobot: boolean): HTMLElem
       box.append(el('h2', {}, buyer, ` is thinking about ${nameOf(o.from)}'s offer… 🤖`));
       return box;
     }
-    box.append(el('h2', {}, buyer, `: ${nameOf(o.from)} offers you ${what} for ${plural(o.price, 'point')}`),
+    box.append(el('h2', {}, buyer, `: ${nameOf(o.from)} offers you ${what} for ${plural(o.price, 'Travel Point')}`),
       el('p', { textContent: `If you buy it, ${BUSINESS_EARNS[o.business]}. ${toBusinessPoints(o.price)} You have ${plural(s.players[o.to].points, 'Travel Point')}.` }),
       el('div', { className: 'row' }, ...actions.map((a) => a.type === 'sellAnswer'
         ? button(a.accept ? `Yes, buy it (−${o.price})` : 'No, thanks', () => act(a)) : '')));
@@ -1499,7 +1505,7 @@ function renderTurn(s: GameState, actions: Action[], isRobot: boolean): HTMLElem
   }
 
   if (s.phase === 'chooseProfile') {
-    box.append(el('h2', {}, who, ', choose your traveller'),
+    box.append(el('h2', {}, who, ', choose your traveler'),
       el('div', { className: 'row' }, ...actions.map((a) =>
         a.type === 'chooseProfile' ? iconButton(a.profile, () => { pendingProfile = a.profile; render(); }) : '')));
   } else if (s.phase === 'chooseStart') {
@@ -1553,7 +1559,7 @@ function renderTurn(s: GameState, actions: Action[], isRobot: boolean): HTMLElem
     if (nomadAtWork && me.profile === 'nomad') {
       box.append(tripScene(trip.kind, hitch), el('div', { className: 'trip-text' },
         el('h2', {}, '📧 Ping! A message from your boss'),
-        el('p', { textContent: `"Quizzes? QUIZZES?! You're supposed to be working! I'm paying you +${plural(POINTS_NOMAD_TRIP, 'point')} to work during trips! Laptop open, coffee in hand, back to work!" 😤☕💻` }),
+        el('p', { textContent: `"Quizzes? QUIZZES?! You're supposed to be working! I'm paying you ${plural(POINTS_NOMAD_TRIP, 'Travel Point')} to work during trips! Laptop open, coffee in hand, back to work!" 😤☕💻` }),
         el('div', { className: 'row' }, button('💻 Back to work', () => { nomadAtWork = false; act({ type: 'travel', challenge: true }); }))));
       return box;
     }
@@ -1561,7 +1567,7 @@ function renderTurn(s: GameState, actions: Action[], isRobot: boolean): HTMLElem
       el('h2', {}, who, ` ${plane ? 'is flying' : train ? 'is on the train' : bus ? 'is on the bus' : hitch ? 'is hitchhiking' : car ? 'is driving' : 'is at sea'} to ${to}${step}`),
       el('p', { className: 'small', textContent: challenge
         ? `${offer} One question, ${CHALLENGE_SECONDS} seconds. You don't have to play.`
-        : `A challenge needs at least ${plural(CHALLENGE_POINTS, 'point')}, so there is none this turn.` }),
+        : `A challenge needs at least ${plural(CHALLENGE_POINTS, 'Travel Point')}, so there is none this turn.` }),
       me.profile === 'nomad' ? el('p', { className: 'small', textContent: nomadAlert(me) === 'bonus' ? `🎁 Your boss's bonus: +${plural(POINTS_NOMAD_BONUS, 'point')} on this trip.` : `💻 +${POINTS_NOMAD_TRIP} for a trip to a new area (1 travel turn or more).` }) : '',
       el('div', { className: 'row' }, ...(challenge
         ? [play, button(me.profile === 'nomad' && nomadAlert(me) !== 'challenge' ? '💻 Keep working' : plane || train || bus || car ? '😴 No thanks' : '🌅 No thanks', () => act({ type: 'travel' }))]
@@ -1575,11 +1581,11 @@ function renderTurn(s: GameState, actions: Action[], isRobot: boolean): HTMLElem
       const fees = entryFees(s, me, me.area, a.to).filter((f) => !visaLater || f.reason !== 'visa');
       const where = areaById.get(a.to)!.name;
       const test = !visaLater && needsVisaTest(s, me, a.to);
-      box.append(el('h2', {}, who, test ? `: you need a visa for ${where}!` : `: entering ${where} costs ${plural(feeTotal(fees), 'point')}`),
+      box.append(el('h2', {}, who, test ? `: you need a visa for ${where}!` : `: entering ${where} costs ${plural(feeTotal(fees), 'Travel Point')}`),
         test ? el('p', { className: 'note', textContent: visaRule(s, me, a.to) }) : '',
         el('ul', {}, ...fees.filter((f) => !test || f.reason !== 'visa').map((f) => el('li', { textContent: f.reason === 'visa'
-          ? `🛂 Visa: ${plural(f.amount, 'point')} to ${nameOf(f.to.seat)} (${where} is ${nameOf(f.to.seat)}'s citizenship)`
-          : `🏛️ Tour fee: ${plural(f.amount, 'point')} to ${nameOf(f.to.seat)} (owner of the guided tours in ${where})` }))),
+          ? `🛂 Visa: ${plural(f.amount, 'Travel Point')} to ${nameOf(f.to.seat)} (a citizen of ${where})`
+          : `🏛️ Tour fee: ${plural(f.amount, 'Travel Point')} to ${nameOf(f.to.seat)} (owner of the guided tours in ${where})` }))),
         // Walking: the test's note (or the button) already says it all.
         feeTotal(fees) === 0 || a.type === 'walk' ? '' : el('p', { className: 'small', textContent:
           a.type === 'board' ? `You pay ${test ? 'after the test' : 'now'}, with the ticket. Nothing more when you land.`
@@ -1595,13 +1601,13 @@ function renderTurn(s: GameState, actions: Action[], isRobot: boolean): HTMLElem
     if (actions.some((a) => a.type === 'blocked' || a.type === 'goHome') && blockedByMoney(s, gameMap, me)) {
       const homeName = areaById.get(homeFor(s, gameMap, me))!.name;
       const left = GO_HOME_TURNS - 1 - me.broke;
-      box.append(el('p', { className: 'note', textContent: left <= 0
-        ? `🏠 Your money has run out: you go home to ${homeName}, free of any fees, and get +${GO_HOME_POINTS} to start again.`
-        : `💸 Out of money! You can't pay to enter any area or to board. ${s.businesses.some((b) => b.owner === me.seat) ? 'Sell a business to another player (💰 Sell Business), or wait for luck.' : 'Wait for luck.'} ${left === 1 ? 'Next turn' : `In ${left} turns`}, if you still can't pay, you go home to ${homeName} (+${GO_HOME_POINTS} to start again).` }));
+      box.append(el('p', { className: 'note' }, ...rich(left <= 0
+        ? `🏠 You have too few Travel Points: you go home to ${homeName}, free of any fees, and get +${GO_HOME_POINTS} to start again.`
+        : `💸 Too few Travel Points! You can't pay to enter any area or to board. ${s.businesses.some((b) => b.owner === me.seat) ? '**Sell** a business to another player (💰 **Sell** Business), or wait for luck.' : 'Wait for luck.'} ${left === 1 ? 'Next turn' : `In ${left} turns`}, if you still can't pay, you go home to ${homeName} (+${GO_HOME_POINTS} to start again).`)));
     } else if (me.points === 0 && actions.some((a) => a.type === 'sell')) {
       // Step 2.7 (owner): with 0 points and a business to sell, a reminder that selling brings points.
       const owned = s.businesses.filter((b) => b.owner === me.seat).length;
-      box.append(el('p', { className: 'note', textContent: `💰 You have 0 Travel Points, but you own ${owned === 1 ? '1 business' : `${owned} businesses`}. You can sell one to another player (💰 Sell Business) to get Travel Points back.` }));
+      box.append(el('p', { className: 'note' }, ...rich(`💰 You have 0 Travel Points, but you own ${owned === 1 ? '1 business' : `${owned} businesses`}. You can **sell** one to another player (💰 **Sell** Business) to get Travel Points back.`)));
     }
     const waiting = waitingNote(s);
     if (waiting) box.append(el('p', { className: 'small', textContent: waiting }));
@@ -1611,7 +1617,7 @@ function renderTurn(s: GameState, actions: Action[], isRobot: boolean): HTMLElem
     // Walking, planes, ships and buying are on the map (owner's choice, task 14 B1).
     for (const a of plainActions(actions)) {
       if (a.type === 'blocked') {
-        row.append(button('⛔ No area you can enter — wait this turn', () => act(a)));
+        row.append(button('⛔ No area is open to you: wait this turn', () => act(a)));
       } else if (a.type === 'goHome') {
         row.append(button(`🏠 Go home to ${areaById.get(homeFor(s, gameMap, me))!.name}`, () => act(a)));
       }
@@ -1623,7 +1629,7 @@ function renderTurn(s: GameState, actions: Action[], isRobot: boolean): HTMLElem
     if (stuck && sales.length > 0 && !selling) row.append(button('💰 Sell Business', () => { selling = true; render(); }));
     if (row.children.length > 0) box.append(row);
     if (stuck && selling) {
-      box.append(el('p', { className: 'small', textContent: SALE_RULE }),
+      box.append(el('p', { className: 'small' }, ...rich(SALE_RULE)),
         el('div', { className: 'row' }, ...saleButtons(actions),
         button('Cancel', () => { selling = false; render(); })));
     }
@@ -1681,7 +1687,7 @@ function gainLabel(s: GameState, action: Action, to: Area): string {
 }
 
 // What a walk badge means, in words (owner, M5): shown on hover, and as the legend under the map.
-const WALK_LEGEND = '🚶 walk · +1 points · +0 visited · 🧩 big-country part · 💰 fee';
+const WALK_LEGEND = '🚶 walk · +1 point · +0 visited · 🧩 big-country part · 💰 fee';
 function walkHint(text: string, name: string): string {
   const parts = [`Walk to ${name} (uses your turn).`];
   const gain = /\+(\d+)/.exec(text);
@@ -1764,7 +1770,7 @@ function visaRule(s: GameState, me: GameState['players'][number], to: string): s
   const owner = visaOwner(s, me, me.area, to);
   const country = owner ? citizenshipName(citizenshipOf(owner, to)!) : areaById.get(to)!.name;
   const who = owner ? nameOf(owner.seat) : 'another player';
-  const yes = me.profile === 'business' ? 'you go in, with nothing to pay' : `you pay ${who} ${plural(VISA_PRICE, 'point')} and go in`;
+  const yes = me.profile === 'business' ? 'you go in, with nothing to pay' : `you pay ${who} ${plural(VISA_PRICE, 'Travel Point')} and go in`;
   return `🛂 ${who} is a citizen of ${country}. Read ${VISA_TEST_FACTS} notes and answer 3 questions. ${VISA_TEST_PASS} or 3 right: ${yes}. Fewer: you pay nothing, but your turn ends.`;
 }
 
@@ -1834,7 +1840,7 @@ function renderChallenge(box: HTMLElement, s: GameState, who: HTMLElement): void
 function challengeNote(r: ChallengeResult): string {
   const name = nameOf(r.seat);
   if (r.right) return `❓ ${name}'s challenge: right, it is ${r.challenge.options[r.challenge.correct]}! +${plural(r.change, 'point')}.`;
-  const lost = r.change === 0 ? 'No points to lose' : `−${plural(-r.change, 'point')}`;
+  const lost = r.change === 0 ? 'No Travel Points to lose' : `−${plural(-r.change, 'point')}`;
   return `❓ ${name}'s challenge: wrong, the answer was ${r.challenge.options[r.challenge.correct]}. ${lost}.`;
 }
 
@@ -1868,8 +1874,8 @@ function lastTryText(s: GameState, kind: RouteKind, dest: string): string {
   const me = currentPlayer(s);
   const name = areaById.get(dest)!.name;
   return canPayAfterQuiz(s, me, kind, dest)
-    ? `⚠️ Last try here for ${name}: Attention! If wrong, you pay the ${ticketPrice(me.profile!, kind)}-point ticket with your points and travel${needsVisaTest(s, me, dest) ? ' (first the visa test)' : ''}.`
-    : `⚠️ Last try here for ${name}: Attention! If wrong, you go home to ${areaById.get(homeFor(s, gameMap, me))!.name} (+${GO_HOME_POINTS} to start again).`;
+    ? `⚠️ Last try here for ${name}! If you are wrong, you pay ${plural(ticketPrice(me.profile!, kind) ?? 0, 'Travel Point')} for the ticket and travel${needsVisaTest(s, me, dest) ? ' (first the visa test)' : ''}.`
+    : `⚠️ Last try here for ${name}! If you are wrong, you go home to ${areaById.get(homeFor(s, gameMap, me))!.name} (+${GO_HOME_POINTS} to start again).`;
 }
 
 function lastTryWarning(s: GameState, actions: Action[]): string {
@@ -1961,10 +1967,10 @@ function wrongQuizLine(before: GameState, after: GameState, kind: RouteKind, to:
   const third = me.quizWrong + 1 >= QUIZ_TRIES;
   const price = me.profile ? ticketPrice(me.profile, kind) : null;
   if (!third) return `You lose this turn. Wrong answers here: ${me.quizWrong + 1} of ${QUIZ_TRIES}.`;
-  if (after.visa) return `That was your ${QUIZ_TRIES}rd wrong answer here, so now you buy the ticket (${plural(price ?? 0, 'point')}). But first, the visa test for ${where}.`;
-  if (now.travel || (now.area === to && me.area !== to)) return `That was your ${QUIZ_TRIES}rd wrong answer here, so you buy the ticket (${plural(price ?? 0, 'point')}) and ${TRAVEL_WORDS[kind].verb} to ${where}.`;
+  if (after.visa) return `That was your ${QUIZ_TRIES}rd wrong answer here, so now you buy the ticket (${plural(price ?? 0, 'Travel Point')}). But first, the visa test for ${where}.`;
+  if (now.travel || (now.area === to && me.area !== to)) return `That was your ${QUIZ_TRIES}rd wrong answer here, so you buy the ticket (${plural(price ?? 0, 'Travel Point')}) and ${TRAVEL_WORDS[kind].verb} to ${where}.`;
   // Audit 2.13: the Backpacker never buys a ticket; the others don't have enough points for it.
-  const why = price === null ? `the ${PROFILE_LABEL[me.profile!]} travels only with the quiz` : `you don't have the ${plural(price, 'point')} for the ticket`;
+  const why = price === null ? `the ${PROFILE_LABEL[me.profile!]} travels only with the quiz` : `you don't have the ${plural(price, 'Travel Point')} for the ticket`;
   return `That was your ${QUIZ_TRIES}rd wrong answer here, and ${why}: you go home to ${areaById.get(now.area ?? me.home ?? to)!.name} (+${plural(GO_HOME_POINTS, 'point')} to start again).`;
 }
 
@@ -2024,7 +2030,7 @@ function arrivalLines(before: Player, after: Player): { area: string; lines: str
   } else {
     lines.push(`+${POINTS_NEW_AREA} for visiting a new area.`);
     if (a.wonder) lines.push(`+${POINTS_WONDER} more for visiting ${WONDER_NAME[id] ?? 'its wonder'}.`);
-    if (!before.visitedContinents.includes(a.continent)) lines.push(`+${POINTS_NEW_CONTINENT} for a new continent: ${a.continent} (your ${plural(after.visitedContinents.length, 'continent')} so far).`);
+    if (!before.visitedContinents.includes(a.continent)) lines.push(`+${POINTS_NEW_CONTINENT} for a new continent: ${a.continent} (your ${ordinal(after.visitedContinents.length)} continent).`);
     if (a.bigCountry && before.bigCountries.includes(a.bigCountry)) {
       lines[0] = `+${POINTS_NEW_AREA} for a new part of ${a.bigCountry} (its big bonus came by bus or car).`;
     } else if (a.bigCountry) {
@@ -2049,7 +2055,7 @@ function arrivalLines(before: Player, after: Player): { area: string; lines: str
   }
   if (after.points > before.points && a.surprise && !before.visitedAreas.includes(id)) lines.push(`🎁 SURPRISE! +${a.surprise}`);
   const delta = after.points - before.points;
-  lines.push(`In all: ${delta >= 0 ? '+' : '−'}${plural(Math.abs(delta), 'point')} (fees included). You have ${plural(after.points, 'point')}.`);
+  lines.push(`In all: ${delta >= 0 ? '+' : '−'}${plural(Math.abs(delta), 'Travel Point')} (fees included). You have ${plural(after.points, 'Travel Point')}.`);
   return { area: id, lines: [`📍 You arrived in ${a.name}.`, ...lines] };
 }
 
@@ -2063,9 +2069,9 @@ function renderGuide(s: GameState, actions: Action[]): HTMLElement | string {
 
   for (const a of actions) {
     if (a.type !== 'buy') continue;
-    const price = plural(BUSINESS_PRICE[a.business], 'point');
+    const price = plural(BUSINESS_PRICE[a.business], 'Travel Point');
     lines.push(a.business === 'tours'
-      ? `🏛️ You can buy the Guided Tours of ${WONDER_NAME[here.id] ?? 'the wonder'}: it costs ${price}, and every other player who visits pays you ${plural(TOUR_FEE, 'point')}. Tap the monument.`
+      ? `🏛️ You can buy the guided tours of ${WONDER_NAME[here.id] ?? 'the wonder'}: they cost ${price}, and every other player who visits pays you ${plural(TOUR_FEE, 'Travel Point')}. Tap the monument.`
       : `${BUSINESS_ICON[a.business]} You can buy the ${BUSINESS_NAME[a.business]} here for ${price}: ${BUSINESS_EARNS[a.business]}. Tap the ${a.business === 'airline' ? 'plane' : a.business === 'train' ? 'train' : a.business === 'bus' ? 'bus' : a.business === 'car' ? (me.profile === 'backpacker' ? 'hitchhiker' : 'car') : 'ship'}.`);
   }
 
@@ -2115,17 +2121,17 @@ function renderGuide(s: GameState, actions: Action[]): HTMLElement | string {
     const turns = travelTurns(me.profile!, kind, true);
     const slow = travelTurns(me.profile!, kind, false);
     if (kind === 'car') {
-      lines.push(price === null
+      lines.push(price === null && hitchTried(me) ? '👍 No car stopped here this time. Walk on to another area.' : price === null
         ? `👍 Cars drive from here to ${to.join(' or ')}. Want to try to hitchhike? If a car stops, you ride for free and get all of the USA's or Canada's points (+${bigCountryReward(me.profile, 3)}) at once; its other parts still give +1 each. If none stops, walk on. Tap the hitchhiker.`
-        : `🚗 There is a car rental here: rent a car to ${to.join(' or ')} for ${plural(price, 'point')} (no quiz) and get all of the USA's or Canada's points (+${bigCountryReward(me.profile, 3)}) at once; its other parts still give +1 each. ${plural(turns, 'travel turn')}. Tap the car.`);
+        : `🚗 There is a car rental here: rent a car to ${to.join(' or ')} for ${plural(price, 'Travel Point')} (no quiz) and get all of the USA's or Canada's points (+${bigCountryReward(me.profile, 3)}) at once; its other parts still give +1 each. ${plural(turns, 'travel turn')}. Tap the car.`);
       continue;
     }
     lines.push(`${VEHICLE[kind]} There is ${placeName} here: ${words.verb} to ${to.join(' or ')}. ${
-      price === null ? `Backpacker: only with the free quiz, ${turnsWord(slow)}.` : `Ticket ${plural(price, 'point')}: ${turnsWord(turns)}. Or the free quiz: slower, ${turnsWord(slow)}.`}${
+      price === null ? `Backpacker: only with the free quiz, ${turnsWord(slow)}.` : `Ticket ${plural(price, 'Travel Point')}: ${turnsWord(turns)}. Or the free quiz: slower, ${turnsWord(slow)}.`}${
       kind === 'bus' ? ` The bus gives the whole country's points at once: Russia +${bigCountryReward(me.profile, 3)} or China +${bigCountryReward(me.profile, 2)}; its other parts still give +1 each when you visit them.` : ''} Tap the ${words.vehicle}.`);
   }
   if (actions.some((a) => a.type === 'buyCitizenship')) {
-    lines.push(`🛂 Business Traveler: you can take a 2nd citizenship here, for free and only once (the button above). Then the other players take a visa test and pay you ${plural(VISA_PRICE, 'point')} each time they enter (Luxury pays without a test).`);
+    lines.push(`🛂 Business Traveler: you can take a 2nd citizenship here, for free and only once (the button above). Then the other players take a visa test and pay you ${plural(VISA_PRICE, 'Travel Point')} each time they enter (Luxury pays without a test).`);
   }
 
   const off = el('input', { type: 'checkbox' });
@@ -2148,7 +2154,7 @@ function closedReason(s: GameState, to: string): string {
   const booked = bookedBy(s, to);
   if (booked && booked.seat !== me.seat) return `⏳ booked by ${nameOf(booked.seat)}`;
   const fees = feeTotal(entryFees(s, me, me.area, to));
-  if (fees > me.points) return `💸 you can't pay the ${plural(fees, 'point')} fee`;
+  if (fees > me.points) return `💸 you can't pay the ${fees}-point fee`;
   return '⛔ not now';
 }
 
@@ -2191,7 +2197,7 @@ function renderModal(s: GameState, actions: Action[], isRobot: boolean): Modal |
     return { turn: false, node: wrap(el('div', {},
       el('h2', { textContent: '⚠️ Few Travel Points left!' }),
       el('p', {}, 'You have ', el('strong', { textContent: String(l.points) }), ', and a plane ticket costs you ', el('strong', { textContent: String(l.ticket) }), '.'),
-      el('p', { textContent: 'You can still walk, win a free ticket with the quiz, or sell a business.' }),
+      el('p', {}, ...rich('You can still walk, win a free ticket with the quiz, or **sell** a business.')),
       ok(() => { lowPoints = null; render(); }))) };
   }
   if (answered) {
@@ -2215,7 +2221,7 @@ function renderModal(s: GameState, actions: Action[], isRobot: boolean): Modal |
     const node = passportBook({ ...passportData(s, p, new Date()), stamps: [] }, () => { startPassport = null; render(); }, {
       title: '🎉 Congratulations!',
       text: ['You are a citizen of ', el('strong', { textContent: country }), ', and all other players need a visa to enter your home country.',
-        // Owner (step 2.12 J6): the Business Traveler only; no passport is shown for the 2nd citizenship.
+        // Owner (step 2.12 J6): the Business Traveller only; no passport is shown for the 2nd citizenship.
         ...(p.profile === 'business' ? [' You can have a second citizenship in another country of your choice.'] : [])],
       button: "✔ Let's go",
     });
@@ -2237,7 +2243,7 @@ function renderModal(s: GameState, actions: Action[], isRobot: boolean): Modal |
       ...(arrived && h.area ? countryRows(areaById.get(h.area)!) : []),
       ...h.lines.slice(1).map((t) => el('p', { textContent: t })),
       news.length ? el('ul', {}, ...news.map((t) => el('li', { textContent: t }))) : '',
-      h.lines.length ? '' : el('p', { className: 'small', textContent: `You have ${plural(p.points, 'point')}.` }),
+      h.lines.length ? '' : el('p', { className: 'small', textContent: `You have ${plural(p.points, 'Travel Point')}.` }),
       ok(end, '✔ End turn'))) };
   }
   // Money for people: a gold popup per person (never for a robot).
@@ -2368,7 +2374,7 @@ function renderModal(s: GameState, actions: Action[], isRobot: boolean): Modal |
     const turnNode = wrap(el('div', { className: 'handover' },
       el('div', { className: 'handover-icon' }, me.profile ? iconEl(me.profile) : dot(me.seat)),
       el('h2', { className: 'big-title', textContent: `${nameOf(me.seat)}, it's your turn!` }),
-      el('p', { textContent: `Round ${s.round} of ${s.totalRounds}${where ? ` · 📍 ${where}` : ''} · ${plural(me.points, 'point')}` }),
+      el('p', { textContent: `Round ${s.round} of ${s.totalRounds}${where ? ` · 📍 ${where}` : ''} · ${plural(me.points, 'Travel Point')}` }),
       row('🌍 Whole continents · tap one to see areas to visit', continentsList),
       row('🧩 Big countries', bigList),
       el('div', { className: 'turn-last' }, ...last),
@@ -2393,7 +2399,7 @@ function renderModal(s: GameState, actions: Action[], isRobot: boolean): Modal |
     const hide = el('input', { type: 'checkbox' });
     return { turn: false, node: wrap(el('div', {},
       el('h2', { textContent: title }),
-      el('div', { className: 'note' }, ...lines.map((t) => el('div', {}, ...t.split('**').map((x, i) => (i % 2 ? el('strong', { textContent: x }) : x))))),
+      el('div', { className: kind === 'business' ? 'note plain' : 'note' }, ...lines.map((t) => el('div', {}, ...rich(t)))),
       el('label', { className: 'small' }, hide, ' Don\'t show this again'),
       ok(() => { if (hide.checked) setInfoOff(kind); done(); }, 'OK, I understand'))) };
   };
@@ -2408,16 +2414,16 @@ function renderModal(s: GameState, actions: Action[], isRobot: boolean): Modal |
   const bizKey = `bizinfo-${me.seat}`;
   if (s.phase === 'play' && me.kind === 'human' && !isRobot && !seenCards.has(bizKey) && !infoOff('business') && actions.some((a) => a.type === 'buy')) {
     return info('business', '🏢 You can buy a business!', [
-      'Own a business, and other players pay you **Travel Points** when they buy a ticket or a tour there.',
-      '🚶 **Travel Points:** earn them by visiting new countries and from your businesses. Use them to travel faster and to buy businesses.',
+      'Own a business, and other players pay you ==Travel Points== when they buy a ticket or a tour there.',
+      '🚶 ==Travel Points:== earn them by visiting new areas and from your businesses. Use them to travel faster and to buy businesses.',
       `🏢 **Business Points:** the businesses you own. The most gives +${MOST_BUSINESS_POINTS_BONUS} at the end (not on a tie).`,
-      'Need Travel Points? Sell a business to another player.',
+      'Need Travel Points? **Sell** a business to another player.',
     ], () => { seenCards.add(bizKey); render(); });
   }
   const homeKey = `homeinfo-${s.round}-${me.seat}`;
   if (s.phase === 'play' && me.kind === 'human' && !isRobot && !seenCards.has(homeKey) && !infoOff('home')
     && me.broke === GO_HOME_TURNS - 2 && actions.some((a) => a.type === 'blocked') && blockedByMoney(s, gameMap, me)) {
-    return info('home', '🏠 Blocked again', [`Blocked ${GO_HOME_TURNS - 1} turns · ${GO_HOME_TURNS}rd blocked turn = go home +${GO_HOME_POINTS}.`],
+    return info('home', '🏠 Blocked again', [`You could not move for ${GO_HOME_TURNS - 1} turns. If it happens a ${ordinal(GO_HOME_TURNS)} time, you go home and get +${plural(GO_HOME_POINTS, 'Travel Point')}.`],
       () => { seenCards.add(homeKey); render(); });
   }
   const key = s.card ? `${s.card.round}-${s.card.seat}-${s.card.card.text}` : '';
@@ -2492,7 +2498,7 @@ function renderModal(s: GameState, actions: Action[], isRobot: boolean): Modal |
       el('div', { className: 'row' }, yes, note.skip ? button('Cancel', shut) : '')), 'event') };
   }
   if (selling && !isRobot && s.phase === 'play' && !actions.some((a) => a.type === 'blocked' || a.type === 'goHome')) {
-    return { turn: false, node: wrap(el('div', {}, el('h2', { textContent: '💰 Sell a business' }), el('p', { textContent: SALE_RULE }),
+    return { turn: false, node: wrap(el('div', {}, el('h2', { textContent: '💰 Sell a business' }), el('p', {}, ...rich(SALE_RULE)),
       el('div', { className: 'row' }, ...saleButtons(actions), button('Cancel', () => { selling = false; render(); })))) };
   }
   // The Business's 2nd citizenship (step 2.6), in a popup (owner's request).
@@ -3020,9 +3026,9 @@ function noWalkReason(s: GameState, me: Player, here: Area, id: string): string 
   const there = s.players.find((p) => p.seat !== me.seat && p.area === id);
   if (there) return `🚫 ${nameOf(there.seat)} is in ${to.name}: two players can never share an area.`;
   const booked = bookedBy(s, id);
-  if (booked && booked.seat !== me.seat) return `🚫 ${nameOf(booked.seat)} is travelling to ${to.name}: it stays closed until they arrive.`;
+  if (booked && booked.seat !== me.seat) return `🚫 ${nameOf(booked.seat)} is traveling to ${to.name}: it stays closed until they arrive.`;
   const fees = feeTotal(entryFees(s, me, me.area, id));
-  if (fees > me.points) return `🚫 Entering ${to.name} costs ${plural(fees, 'point')} (visa or tour fee), and you have ${plural(me.points, 'point')}.`;
+  if (fees > me.points) return `🚫 Entering ${to.name} costs ${plural(fees, 'Travel Point')} (visa or tour fee), and you have ${plural(me.points, 'Travel Point')}.`;
   return `🚫 You can't walk to ${to.name} now.`;
 }
 const TRIP_WORD: Record<RouteKind, string> = { airport: 'plane', port: 'ship', station: 'train', bus: 'bus', car: 'car' };
@@ -3052,13 +3058,13 @@ function renderPopup(s: GameState, p: { kind: PopupKind; area: string }, myTurn:
     const b = businessAt(s, p.area, kind);
     if (!b) return '';
     return el('p', { className: 'small', textContent: `${BUSINESS_ICON[kind]} ${capital(BUSINESS_NAME[kind])}: ${b.owner === null
-      ? `for sale, ${plural(BUSINESS_PRICE[kind], 'point')}; then ${BUSINESS_EARNS[kind]}.${ownsNoBusiness(me.profile) ? ' Kris Ann never owns a business.' : ''}`
+      ? `for sale, ${plural(BUSINESS_PRICE[kind], 'Travel Point')}; then ${BUSINESS_EARNS[kind]}.${ownsNoBusiness(me.profile) ? ' Kris Ann never owns a business.' : ''}`
       : b.owner === me.seat ? 'yours.' : `owned by ${nameOf(b.owner)}.`}` });
   };
 
   if (p.kind === 'wonder') {
     box.append(el('div', { className: 'row spread' }, el('h3', { textContent: `🏛️ ${capital(WONDER_NAME[p.area] ?? 'the wonder')}` }), close),
-      el('p', { className: 'small', textContent: `A wonder of ${area.name}: the first visit gives +1 point more. ${WONDERS_RULE}` }),
+      el('p', { className: 'small', textContent: `A wonder of ${area.name}: the first visit gives +1 extra point. ${WONDERS_RULE}` }),
       businessLine('tours'),
       el('div', { className: 'row' }, buyButton('tours')));
     return box;
@@ -3081,9 +3087,9 @@ function renderPopup(s: GameState, p: { kind: PopupKind; area: string }, myTurn:
   const slowTurns = me.profile ? travelTurns(me.profile, kind, false) : 0;
   const noRide = me.profile !== null && !canRide(me.profile, kind);
   const dests = me.profile && me.area === p.area ? destinations(gameMap, p.area, kind, me.profile) : routeEnds(p.area, kind);
-  box.append(el('div', { className: 'row spread' }, el('h3', { textContent: `${VEHICLE[kind]} ${capital(TRAVEL_WORDS[kind].place)} of ${area.name}` }), close),
+  box.append(el('div', { className: 'row spread' }, el('h3', { textContent: `${VEHICLE[kind]} ${capital(TRAVEL_WORDS[kind].place)} in ${area.name}` }), close),
     el('p', { className: 'small', textContent: noRide ? `${NO_RIDE[kind]}; you may still buy the ticket booth.`
-      : `${price === null ? `Backpacker: you travel only with the quiz, ${turnsWord(slowTurns)}.` : `Ticket ${plural(price, 'point')}${ticketTo(s, kind)}: ${turnsWord(turns)}. The free quiz is slower: ${turnsWord(slowTurns)}.`} A wrong quiz answer uses the turn.` }),
+      : `${price === null ? `Backpacker: you travel only with the quiz, ${turnsWord(slowTurns)}.` : `Ticket ${plural(price, 'Travel Point')}${ticketTo(s, kind)}: ${turnsWord(turns)}. The free quiz is slower: ${turnsWord(slowTurns)}.`} A wrong quiz answer uses the turn.` }),
     businessLine(TICKET_BUSINESS[kind]),
     el('div', { className: 'row' }, buyButton(TICKET_BUSINESS[kind])));
   const warning = lastTryWarning(s, plainActions(actions));
@@ -3120,14 +3126,14 @@ function carPopup(
   const price = me.profile ? ticketPrice(me.profile, 'car') : null;
   const turns = me.profile ? travelTurns(me.profile, 'car', price !== null) : 1;
   const dests = me.profile && me.area === areaId ? destinations(gameMap, areaId, 'car', me.profile) : routeEnds(areaId, 'car');
-  const tried = me.area === areaId && me.hitchFailedRound === s.round;
-  box.append(el('div', { className: 'row spread' }, el('h3', { textContent: hiker ? `👍 Hitchhiking in ${area.name}` : `🚗 Car rental of ${area.name}` }), close),
+  const tried = me.area === areaId && hitchTried(me);
+  box.append(el('div', { className: 'row spread' }, el('h3', { textContent: hiker ? `👍 Hitchhiking in ${area.name}` : `🚗 Car rental in ${area.name}` }), close),
     el('p', { className: 'small', textContent: hiker
       ? `Want to try to hitchhike, so you can see all of the USA or Canada? Raise your thumb: if a car stops, you ride for free (${plural(turns, 'travel turn')}) and get all of the USA's or Canada's points (+${bigCountryReward(me.profile, 3)}) at once. If none stops, you walk on.`
-      : `Want to rent a car to see all of the USA or Canada? ${plural(price ?? 0, 'point')}, no quiz, ${plural(turns, 'travel turn')}: all of the USA's or Canada's points (+${bigCountryReward(me.profile, 3)}) at once; its other parts still give +1 each.` }),
+      : `Want to rent a car to see all of the USA or Canada? ${plural(price ?? 0, 'Travel Point')}, no quiz, ${plural(turns, 'travel turn')}: all of the USA's or Canada's points (+${bigCountryReward(me.profile, 3)}) at once; its other parts still give +1 each.` }),
     businessLine('car'),
     el('div', { className: 'row' }, buyButton('car')));
-  if (tried) box.append(el('p', { className: 'note', textContent: '👍 No car stopped this turn. Walk on to another area.' }));
+  if (tried) box.append(el('p', { className: 'note', textContent: '👍 No car stopped here this time. Walk on to another area.' }));
   const list = el('div', { className: 'dests' });
   for (const to of dests) {
     const t = areaById.get(to)!;
@@ -3294,12 +3300,12 @@ function waysTo(s: GameState, id: string): HTMLElement[] {
   let best = walk;
   // Only the ways that are faster than the ones above.
   if (quiz && (!best || quiz.turns < best.turns)) { best = quiz; rows.push(...row('❓', 'With free quiz tickets', plural(quiz.turns + wait, 'turn'))); }
-  if (paid && paid.points > 0 && (!best || paid.turns < best.turns)) { best = paid; rows.push(...row('🎫', `With paid tickets (${plural(paid.points, 'point')})`, plural(paid.turns + wait, 'turn'))); }
+  if (paid && paid.points > 0 && (!best || paid.turns < best.turns)) { best = paid; rows.push(...row('🎫', `With paid tickets (${plural(paid.points, 'Travel Point')})`, plural(paid.turns + wait, 'turn'))); }
   const way = best?.legs.map((l) => `${l.by === 'walk' ? '🚶' : VEHICLE[l.by]} ${areaById.get(l.to)!.name}`).join(' → ');
   return [
     el('p', {}, el('strong', { textContent: `${name}how fast can you get there from ${areaById.get(from)!.name}?`.replace(/^h/, 'H') })),
     el('div', { className: 'atlas-ways' }, ...rows),
-    way ? el('p', { className: 'small', textContent: `Fastest way: ${way}. If nothing blocks your way.` }) : el('span'),
+    way ? el('p', { className: 'small', textContent: `Fastest way, if nothing blocks you: ${way}.` }) : el('span'),
   ];
 }
 
@@ -3320,7 +3326,7 @@ function countryRows(a: Area): HTMLElement[] {
     const cap = countryCapital(c);
     return el('div', { className: 'country' },
       code && FLAGS[code] ? el('img', { className: 'mini-flag', src: FLAGS[code], alt: '' }) : '',
-      el('span', { textContent: `${c}${cap ? ` · capital ${cap}` : ''}` }));
+      el('span', { textContent: `${c}${cap ? ` · capital: ${cap}` : ''}` }));
   });
 }
 
@@ -3350,7 +3356,7 @@ function areaLines(s: GameState, id: string): string[] {
     `${a.continent} · 🌍 visit all ${total} areas of ${a.continent}: +${continentReward(gameMap, a.continent)}`,
     // Owner (step 2.13): only when 5 or fewer areas are left.
     me.profile && todo.left > 0 && todo.left <= 5 ? `Still to visit in ${a.continent}: ${todo.names.join(', ')}` : '',
-    a.wonder ? `🏛️ ${capital(WONDER_NAME[id] ?? 'a wonder')}: the first visit gives +1 point more` : '',
+    a.wonder ? `🏛️ ${capital(WONDER_NAME[id] ?? 'a wonder')}: the first visit gives +1 extra point` : '',
     a.bigCountry ? `🧩 Part of ${a.bigCountry}: ${me.profile ? `you have visited ${parts.filter((x) => me.visitedAreas.includes(x.id)).length}/${parts.length} parts` : `${parts.length} parts`}` : '',
     routes('airport').length ? `✈️ Airport: flights to ${routes('airport').join(', ')}` : '',
     routes('port').length ? `⚓ Port: ships to ${routes('port').join(', ')}` : '',
@@ -3358,9 +3364,9 @@ function areaLines(s: GameState, id: string): string[] {
     routes('bus').length ? `🚌 Bus stop: buses to ${routes('bus').join(' or ')}, one way (Nomad, Backpacker and Kris Ann only): the whole country\'s points at once` : '',
     routes('car').length ? (me.profile === 'backpacker'
       ? `👍 Hitchhiking to ${routes('car').join(' or ')}, one way, free if a car stops: all of the USA\'s or Canada\'s points at once`
-      : `🚗 Car rental: cars to ${routes('car').join(' or ')}, one way, ${plural(ticketPrice(me.profile ?? 'nomad', 'car') ?? 0, 'point')} (no quiz): all of the USA\'s or Canada\'s points at once`) : '',
+      : `🚗 Car rental: cars to ${routes('car').join(' or ')}, one way, ${plural(ticketPrice(me.profile ?? 'nomad', 'car') ?? 0, 'Travel Point')} (no quiz): all of the USA\'s or Canada\'s points at once`) : '',
     `🚶 Walk to: ${a.neighbours.map((n) => areaById.get(n)!.name).join(', ') || 'nowhere (plane or ship only)'}`,
-    ...s.businesses.filter((b) => b.area === id).map((b) => `${BUSINESS_ICON[b.kind]} ${capital(BUSINESS_NAME[b.kind])}: ${b.owner === null ? `for sale, ${plural(BUSINESS_PRICE[b.kind], 'point')}${ownsNoBusiness(me.profile) ? ' (Kris Ann never owns a business)' : ''}` : `owned by ${nameOf(b.owner)}`}`),
+    ...s.businesses.filter((b) => b.area === id).map((b) => `${BUSINESS_ICON[b.kind]} ${capital(BUSINESS_NAME[b.kind])}: ${b.owner === null ? `for sale, ${plural(BUSINESS_PRICE[b.kind], 'Travel Point')}${ownsNoBusiness(me.profile) ? ' (Kris Ann never owns a business)' : ''}` : `owned by ${nameOf(b.owner)}`}`),
     ...s.players.filter((p) => citizenAreas(p).includes(id)).map((p) => `🛂 ${nameOf(p.seat)} is a citizen here: others take a visa test and pay a ${VISA_PRICE}-point visa`),
     ...s.players.filter((p) => p.area === id).map((p) => `📍 ${nameOf(p.seat)} is here`),
     ...s.players.filter((p) => p.home === id).map((p) => `🏠 ${nameOf(p.seat)}'s home country`),

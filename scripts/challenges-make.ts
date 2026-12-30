@@ -35,6 +35,7 @@ const SKIP_CAPITAL = new Set(['Bolivia']);
 const THE = new Set([
   'United Kingdom', 'United States', 'Netherlands', 'Philippines', 'United Arab Emirates', 'Bahamas', 'Gambia',
   'Central African Republic', 'Republic of the Congo', 'DR Congo', 'Maldives', 'Comoros', 'Seychelles',
+  'Dominican Republic',
 ]);
 const the = (name: string) => (THE.has(name) ? `the ${name}` : name);
 // Flags that look almost the same are never asked together.
@@ -86,6 +87,8 @@ if (flagDir) {
 // ---------- make the questions ----------
 
 const countries: Country[] = JSON.parse(readFileSync('data/countries.json', 'utf8'));
+// US style, in what players read; the data file stays as it is.
+for (const c of countries) c.capital = c.capital.map((x) => x.replace('Washington D.C.', 'Washington, D.C.'));
 const byCode = new Map(countries.map((c) => [c.cca3, c]));
 // The continent on our map (the first area that lists the country).
 const continentOf = new Map<string, Continent>();

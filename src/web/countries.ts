@@ -17,8 +17,8 @@ for (const c of CHALLENGES) {
 // Capitals the challenges leave out (the name gives the answer away, or there is more than one); shown only, never asked.
 const MORE_CAPITALS: Record<string, string> = {
   Andorra: 'Andorra la Vella', Bolivia: 'Sucre (government in La Paz)', Djibouti: 'Djibouti', Guatemala: 'Guatemala City', Kuwait: 'Kuwait City',
-  Luxembourg: 'Luxembourg', Mexico: 'Mexico City', Panama: 'Panama City', Singapore: 'Singapore',
-  'South Africa': 'Pretoria, Cape Town and Bloemfontein',
+  Luxembourg: 'Luxembourg', Mexico: 'Mexico City', Monaco: 'Monaco', Panama: 'Panama City', 'San Marino': 'City of San Marino', Singapore: 'Singapore',
+  'South Africa': 'Pretoria, Cape Town and Bloemfontein', 'Vatican City': 'Vatican City',
 };
 for (const [country, name] of Object.entries(MORE_CAPITALS)) if (!capitals.has(country)) capitals.set(country, name);
 
@@ -64,16 +64,16 @@ export const WONDER_PLACE: Record<string, string> = {
 // What each wonder is, when it was built or formed, and its story, on the wonder poster (owner-approved texts, 2026-12-25;
 // sources in docs/engine.md, "Wonder stories").
 const MACHU_PICCHU = 'An Inca town high in the Andes, built around 1450 for the emperor Pachacuti. The stones of its main walls fit so tightly that they need no mortar. The Incas left it in the 1500s.';
-const ANGKOR_WAT = 'A huge temple, built by the Khmer king Suryavarman II from about 1116 to 1150. First it honoured the Hindu god Vishnu; later it became Buddhist. Its towers stand for the home of the gods.';
+const ANGKOR_WAT = 'A huge temple, built by the Khmer king Suryavarman II from about 1116 to 1150. First it honored the Hindu god Vishnu; later it became Buddhist. Its towers stand for the home of the gods.';
 export const WONDER_STORY: Record<string, string> = {
   italy: 'A giant arena, opened in AD 80 after about 10 years of work. About 50,000 people could watch shows and gladiators here. A huge cloth roof, held by ropes, gave them shade.',
   india: 'A white marble tomb, built from about 1632 to 1648. Emperor Shah Jahan was heartbroken when his wife, Mumtaz Mahal, died, and he built it in her memory.',
   japan: 'A volcano and Japan’s highest mountain. Today’s cone began to grow about 10,000 years ago, and it last erupted in 1707. People climb it as a sacred mountain, and artists love to paint it.',
-  egypt: 'Tombs of the kings of Egypt, built about 4,500 years ago. The biggest, for King Khufu, was 147 metres high and stayed the tallest building in the world for about 3,800 years.',
-  mexico: 'A great Maya city. Its step pyramid, about 1,000 years old, honours the snake god Kukulkan. Around the equinoxes, in March and September, evening shadows look like a snake sliding down the stairs.',
+  egypt: 'Tombs of the kings of Egypt, built about 4,500 years ago. The biggest, for King Khufu, was 147 meters high and stayed the tallest building in the world for about 3,800 years.',
+  mexico: 'A great Maya city. Its step pyramid, about 1,000 years old, honors the snake god Kukulkan. Around the equinoxes, in March and September, evening shadows look like a snake sliding down the stairs.',
   'peru-bolivia': MACHU_PICCHU,
-  'new-zealand': 'A deep sea inlet, carved by glaciers over the last 2 million years. In Māori legend, Tū-te-raki-whānoa cut its cliffs with his adze, and it was his best work.',
-  greece: 'A marble temple for the goddess Athena, built from 447 to 432 BC. Inside stood a statue of her about 12 metres tall, covered in gold and ivory. The statue is lost today.',
+  'new-zealand': 'A deep inlet of the sea, carved by glaciers over the last 2 million years. In Māori legend, Tū-te-raki-whānoa cut its cliffs with his adze, and it was his best work.',
+  greece: 'A marble temple for the goddess Athena, built from 447 to 432 BC. Inside stood a statue of her about 12 meters tall, covered in gold and ivory. The statue is lost today.',
   jordan: 'A city carved into pink cliffs by the Nabataeans, more than 2,000 years ago. Camel caravans brought incense and spices, and channels cut in the rock carried water to the desert city.',
   'cambodia-laos-vietnam': ANGKOR_WAT,
   tanzania: 'Africa’s highest mountain, made of three volcanoes that began to form over 2 million years ago. Climbers first reached the top in 1889. It is near the equator, but has ice on top.',

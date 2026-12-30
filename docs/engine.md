@@ -1405,3 +1405,45 @@ Screen only; no rules, points or saves change.
   tour fees are not counted. During a robot's turn they are for the next person to play; during a trip they count from its end.
 - **Zoom:** wheel, pinch and drag on both sizes (up to 12 times), + and − in full screen; the first + goes to the player. The small map shows ⌖
   when zoomed, for the whole world. Changing size also resets it.
+
+## Guide: buy and sell the airline (owner-approved 2026-12-30)
+
+Screen and texts only; no rules, points or saves change. Still 15 slides.
+
+- **Order:** "Two kinds of points" comes before "Own a business"; the buying and selling texts then use the two names.
+- **Own a business:** no buy button; a tap on the For Sale sign (or the plane) buys the airline, as in the game.
+- **You own the airline!:** the game's "💰 Sell Business" button in place of Next (`action` of a step's `after`); the Luxury Traveler always says
+  yes and pays the same price. Then Next.
+- **Gold words:** "Travel Points" has the gold of the points in the slide "Two kinds of points" and in the business popup (`==…==` in a text);
+  "sell" is bold in the popups' texts.
+
+## New pictures for the big countries' postcards (owner-approved 2026-12-30)
+
+- **Style:** as the wonders: night, moonlight, warm lights; landscapes, buildings and objects, no people or animals. Made by
+  `scripts/postcards-make.mjs` into `assets/postcards/`.
+- **New facts on the cards** (the game's own facts, by number in `src/web/postcards.ts`): USA West (Golden Gate Bridge), USA East (Central Park), Alaska, Siberia, Russia Far East,
+  China West, Brazil North, Australia West, Australia East (Great Barrier Reef).
+
+## Small things after the postcards (owner, 2026-12-30)
+
+- The map's note ("No land border…") is removed when a popup or the country popup opens; it used to cover it.
+- Wonder postcards: a night sky (`.pcard-front.night`), and the drawing fills the card (`preserveAspectRatio` slice).
+- The owner's flag at an airport stands beside the plane, not on its nose (`airport` in `props.ts`).
+- One spelling of "Traveler" everywhere on screen (US English, see below). The older documents keep their spelling.
+- "Travel Points" in the turn popup and at the guide's airline price; "visiting new areas" (not countries) in the guide
+  and the business popup; "+1 point" under the map; the repeated first sentence of "Own a business" is gone.
+- The other 141 postcards (map and emojis) stay as they are (owner).
+
+## US English (owner, 2026-12-30)
+
+- All texts players see are in US English (color, meters, traveler, soccer, fall). Units stay metric; names keep their own spelling
+  (Sydney Harbour Bridge). Code names (`neighbour`, `colours`) are unchanged.
+- The language corrections of `docs/audit-language.md`, batch 1, are in. 58 facts have a new question or right answer, so a new id in
+  `src/facts/tags.ts`; an old saved game may ask such a question once more. SAVE_VERSION stays 22.
+
+## One hitchhiking try per visit, and "Travel Points" in the texts (owner, 2026-12-30)
+
+- **Hitchhiking:** a car stops or not by the arrival round, so a second try on the same visit always failed. Now `hitchTried` (engine.ts) keeps
+  the button off for the rest of the visit; `arrive` clears `Player.hitchFailedRound`. No new field, saves stay version 22.
+- **Words:** "Travel Points" in sentences about what a player pays, has, wins or loses; "points" alone for the total; short signs ("+1 point")
+  stay. The full list: `docs/audit-texts.md`.

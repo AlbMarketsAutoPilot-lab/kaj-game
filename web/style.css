@@ -174,6 +174,7 @@ main:has(.game) { max-width: none; padding: calc(6px + var(--safe-t)) calc(6px +
 .row.spread { justify-content: space-between; }
 .details h3 { margin: 0; }
 .details .small { margin: 2px 0; }
+.note.plain { color: var(--ink); } /* white text, so the gold Travel Points stand out as in the guide */
 .note.home { border-width: 2px; }
 .note.home strong { font-size: 1.05rem; }
 
@@ -364,6 +365,7 @@ button.link { background: none; border: none; padding: 0; text-align: left; font
 .guide-glow { animation: glow 1.2s ease-in-out infinite; }
 .guide-tag { fill: #fff; stroke: #0b2e33; paint-order: stroke; font-weight: 700; pointer-events: none; }
 .guide.quiz-on .guide-line { display: none; }
+.travel-points { color: var(--accent); }
 .guide-list .guide-line { text-align: left; }
 @keyframes glow { 50% { filter: brightness(1.35) drop-shadow(0 0 6px var(--glow)); } }
 /* On a map the tap glow is a brighter edge, not a drop-shadow, which grew with the zoom (2026-10-10). */
@@ -378,6 +380,7 @@ button.link { background: none; border: none; padding: 0; text-align: left; font
 .guide-ways { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 8px 0; }
 .guide-way { display: grid; gap: 2px; justify-items: center; padding: 6px 4px; border: 1px solid var(--line); border-radius: 10px; background: rgba(255, 255, 255, 0.05); }
 .guide-way-icon { font-size: 1.7rem; line-height: 1.1; }
+.guide-way strong { font-size: 0.86em; }
 .guide-way .small { line-height: 1.2; }
 .guide-table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 0.92rem; }
 .guide-table th, .guide-table td { border: 1px solid var(--line); padding: 5px 6px; }
@@ -675,6 +678,8 @@ button.turn-chip:hover:not(:disabled) { filter: brightness(1.2); }
 .pcard-back p { clear: both; margin: 0; padding-top: 14px; font-size: 1.05rem; line-height: 1.4; }
 .pcard-stamp { float: right; height: 46px; padding: 3px; border: 3px dotted #bba; }
 .pcard-mark { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border: 2px solid #a3322b; border-radius: 50%; color: #a3322b; font-size: 0.8rem; font-weight: 700; transform: rotate(-12deg); }
+/* A wonder's card: moon and stars, as on the big countries' cards. */
+.pcard-front.night { background: radial-gradient(circle at 15% 14%, #fff6da 0 3.2%, rgba(232, 251, 246, 0.3) 3.6%, transparent 12%), radial-gradient(circle at 8% 12%, rgba(255, 253, 238, 0.6) 0 0.7px, transparent 1.2px), radial-gradient(circle at 22% 31%, rgba(255, 253, 238, 0.9) 0 1.1px, transparent 1.7px), radial-gradient(circle at 31% 9%, rgba(255, 253, 238, 0.9) 0 0.7px, transparent 1.2px), radial-gradient(circle at 39% 22%, rgba(255, 253, 238, 0.6) 0 1.1px, transparent 1.7px), radial-gradient(circle at 47% 6%, rgba(255, 253, 238, 0.9) 0 0.7px, transparent 1.2px), radial-gradient(circle at 55% 17%, rgba(255, 253, 238, 0.9) 0 1.1px, transparent 1.7px), radial-gradient(circle at 63% 28%, rgba(255, 253, 238, 0.6) 0 0.7px, transparent 1.2px), radial-gradient(circle at 69% 8%, rgba(255, 253, 238, 0.9) 0 1.1px, transparent 1.7px), radial-gradient(circle at 76% 20%, rgba(255, 253, 238, 0.9) 0 0.7px, transparent 1.2px), radial-gradient(circle at 84% 11%, rgba(255, 253, 238, 0.6) 0 1.1px, transparent 1.7px), radial-gradient(circle at 91% 27%, rgba(255, 253, 238, 0.9) 0 0.7px, transparent 1.2px), radial-gradient(circle at 95% 5%, rgba(255, 253, 238, 0.9) 0 1.1px, transparent 1.7px), radial-gradient(circle at 13% 42%, rgba(255, 253, 238, 0.6) 0 0.7px, transparent 1.2px), radial-gradient(circle at 36% 38%, rgba(255, 253, 238, 0.9) 0 1.1px, transparent 1.7px), radial-gradient(circle at 58% 40%, rgba(255, 253, 238, 0.9) 0 0.7px, transparent 1.2px), radial-gradient(circle at 88% 43%, rgba(255, 253, 238, 0.6) 0 1.1px, transparent 1.7px), radial-gradient(circle at 5% 27%, rgba(255, 253, 238, 0.9) 0 0.7px, transparent 1.2px), radial-gradient(circle at 72% 35%, rgba(255, 253, 238, 0.9) 0 1.1px, transparent 1.7px), linear-gradient(#0b2a42, #2b6674 55%, #d99b7c); }
 .c-Europe { background: linear-gradient(#9fc6ee, #e3eefb); } .c-Asia { background: linear-gradient(#f4b8a8, #fdeade); } .c-Africa { background: linear-gradient(#f6cf7e, #fdf1d2); }
 .c-North-America { background: linear-gradient(#9ed8b4, #e4f6ea); } .c-South-America { background: linear-gradient(#cdb0ea, #f1e8fb); } .c-Oceania { background: linear-gradient(#8fd8e4, #e0f6f9); }
 .poster-pair { display: flex; gap: 6px; align-items: center; }

@@ -91,7 +91,7 @@ export const FACT_TYPES: Readonly<Record<string, FactType>> = {
   f9e03xs: 'culture',
   f1grsbmo: 'geography',
   f1bq6pjb: 'science',
-  f1cbypx3: 'nature',
+  f1ujh2lo: 'nature',
   f1xo1u3b: 'nature',
   fxceiwr: 'geography',
   farbc8f: 'geography',
@@ -126,7 +126,7 @@ export const FACT_TYPES: Readonly<Record<string, FactType>> = {
   f1gajxxi: 'culture',
   // balkans
   f18wm4oa: 'culture',
-  frzqu40: 'geography',
+  f1kxcjy9: 'geography',
   f155nujf: 'nature',
   f1qhwznd: 'culture',
   f3shdfy: 'science',
@@ -152,7 +152,7 @@ export const FACT_TYPES: Readonly<Record<string, FactType>> = {
   f1fxicj7: 'geography',
   // russia-west
   fifonxw: 'culture',
-  fp3y3j9: 'culture',
+  f481hdf: 'culture',
   fhreona: 'culture',
   f16u3eir: 'geography',
   f1rr7x79: 'geography',
@@ -198,7 +198,7 @@ export const FACT_TYPES: Readonly<Record<string, FactType>> = {
   fbyv58t: 'culture',
   fo6o7o9: 'history',
   fsuqdge: 'culture',
-  f1bd0kgt: 'culture',
+  f12hnhi4: 'culture',
   f18ts3pv: 'culture',
   fawnhn0: 'culture',
   f27ibt2: 'science',
@@ -256,14 +256,14 @@ export const FACT_TYPES: Readonly<Record<string, FactType>> = {
   f1l29k0d: 'culture',
   // pakistan-afghanistan
   f1cz1rb3: 'geography',
-  f15p95hb: 'history',
+  f5sgsky: 'history',
   f1e7dein: 'geography',
   f16y6ilo: 'science',
   fp90htc: 'culture',
   fwskl5x: 'culture',
   f1s5iccl: 'history',
   f1eknofo: 'culture',
-  fdfbtjr: 'science',
+  fsysywa: 'science',
   f6wywo0: 'geography',
   f1xs8or7: 'history',
   f17q0fmr: 'geography',
@@ -277,7 +277,7 @@ export const FACT_TYPES: Readonly<Record<string, FactType>> = {
   f9xegfq: 'geography',
   fgmlynw: 'culture',
   fkmpnne: 'geography',
-  f1vgjrzz: 'culture',
+  f1xl79js: 'culture',
   f17g3g8w: 'culture',
   f1n5k6a1: 'culture',
   // china-west
@@ -294,7 +294,7 @@ export const FACT_TYPES: Readonly<Record<string, FactType>> = {
   fxng46q: 'geography',
   f1m8vifi: 'history',
   // china-east
-  f1beopug: 'history',
+  fqtmbom: 'history',
   f4r0ykh: 'history',
   f1lxd403: 'culture',
   f1mrtba5: 'science',
@@ -310,7 +310,7 @@ export const FACT_TYPES: Readonly<Record<string, FactType>> = {
   fjhveq1: 'history',
   f6gk0tv: 'culture',
   fzqojxh: 'nature',
-  f19c0jnt: 'geography',
+  f1a4py1j: 'geography',
   f151rkep: 'culture',
   f2w846j: 'culture',
   f19r1ahc: 'culture',
@@ -340,7 +340,7 @@ export const FACT_TYPES: Readonly<Record<string, FactType>> = {
   f1hamo4g: 'culture',
   fdnxt6h: 'culture',
   f1iwj3yo: 'geography',
-  f1e3ktkq: 'culture',
+  f1ke88cx: 'culture',
   f1v7kcve: 'nature',
   f1xazvsp: 'culture',
   f9b6xcg: 'culture',
@@ -418,7 +418,7 @@ export const FACT_TYPES: Readonly<Record<string, FactType>> = {
   f16atfpx: 'history',
   f1w1xjd0: 'geography',
   f1r6gg7x: 'geography',
-  f1wu01w8: 'culture',
+  f1a9n78p: 'culture',
   fzyfiv3: 'geography',
   f17ua5ob: 'culture',
   fzuzb0c: 'history',
@@ -477,7 +477,7 @@ export const FACT_TYPES: Readonly<Record<string, FactType>> = {
   fm5zhkd: 'geography',
   // canada-west
   f8nvvvo: 'geography',
-  f1yc1r7n: 'geography',
+  fk7vros: 'geography',
   fjjekd8: 'culture',
   f1lyemsl: 'history',
   f903yrv: 'culture',
@@ -584,14 +584,14 @@ export const FACT_TYPES: Readonly<Record<string, FactType>> = {
   f25lagl: 'nature',
   f12iae87: 'geography',
   f4mlrd4: 'science',
-  fshlb1j: 'geography',
+  f15965oa: 'geography',
   f1rvhdt6: 'science',
   f1iusr7z: 'culture',
   fxmioe5: 'culture',
   f17mjaqo: 'culture',
   f1d23m24: 'geography',
   f1utyinn: 'geography',
-  fglxx2q: 'geography',
+  f1un5txk: 'geography',
   // peru-bolivia
   f172sioe: 'history',
   f4c9j1j: 'geography',
@@ -638,7 +638,7 @@ export const FACT_TYPES: Readonly<Record<string, FactType>> = {
   f1e4q5u6: 'geography',
   fhg97ug: 'nature',
   f1fnk5x3: 'culture',
-  f1y21pdc: 'culture',
+  fy1fv8e: 'culture',
   fwq63kv: 'culture',
   f1t7qow3: 'geography',
   fhy2m1x: 'science',
@@ -647,7 +647,7 @@ export const FACT_TYPES: Readonly<Record<string, FactType>> = {
   // southern-cone
   fh2zoci: 'geography',
   f4yjje6: 'culture',
-  f1n2ha5j: 'culture',
+  fsk8lnx: 'culture',
   f1he9182: 'geography',
   f1ot60uf: 'culture',
   fj3lte3: 'geography',
@@ -656,7 +656,7 @@ export const FACT_TYPES: Readonly<Record<string, FactType>> = {
   f1ezou6t: 'nature',
   fnmaiw8: 'nature',
   fpmf865: 'culture',
-  f1pq085q: 'science',
+  f1bhnoxs: 'science',
   // australia-west
   f1xjdim8: 'nature',
   fw8f1f4: 'geography',
@@ -681,7 +681,7 @@ export const FACT_TYPES: Readonly<Record<string, FactType>> = {
   f10njwxb: 'geography',
   f1wwo9jd: 'culture',
   f1rme0hg: 'history',
-  f1qa7tdp: 'nature',
+  f620tm7: 'nature',
   f12vw0m7: 'nature',
   // new-zealand
   fijemo1: 'culture',
@@ -701,7 +701,7 @@ export const FACT_TYPES: Readonly<Record<string, FactType>> = {
   f1q5eebx: 'culture',
   f9yprjp: 'geography',
   fq6kup4: 'culture',
-  f1iix5of: 'culture',
+  f1iddynd: 'culture',
   // portugal
   fqch205: 'geography',
   fp8ti4a: 'culture',
@@ -736,14 +736,14 @@ export const FACT_TYPES: Readonly<Record<string, FactType>> = {
   f1fbalao: 'history',
   f1ldtr0c: 'culture',
   f1703bfv: 'geography',
-  frj4qu1: 'nature',
+  f1t3yiqd: 'nature',
   // scandinavia
   ftx54lz: 'culture',
   fcq9wb7: 'culture',
   // finland
   f4kj54v: 'culture',
   f1xox3g6: 'culture',
-  f17npjp7: 'science',
+  fah58vh: 'science',
   fhqk81k: 'science',
   f12ltsyy: 'culture',
   f1hgkahn: 'geography',
@@ -771,7 +771,7 @@ export const FACT_TYPES: Readonly<Record<string, FactType>> = {
   f1o9u19y: 'history',
   f1yc7nup: 'geography',
   // belarus-ukraine-moldova
-  fvdmi2x: 'culture',
+  f1jdc306: 'culture',
   f172e8vc: 'history',
   f14l5iqz: 'science',
   f1prl3oz: 'culture',
@@ -812,7 +812,7 @@ export const FACT_TYPES: Readonly<Record<string, FactType>> = {
   f8fe07g: 'history',
   f12o6i0j: 'culture',
   // jordan
-  f89kwiy: 'history',
+  f104a8j0: 'history',
   fy1niqv: 'history',
   fi0ntz8: 'geography',
   f106zz1w: 'culture',
@@ -821,7 +821,7 @@ export const FACT_TYPES: Readonly<Record<string, FactType>> = {
   ff7172t: 'culture',
   // iraq
   f1k2i1cp: 'history',
-  fn9dafp: 'history',
+  f1cuddpb: 'history',
   f3oz3p: 'culture',
   f16atjde: 'history',
   f133jvvk: 'geography',
@@ -836,7 +836,7 @@ export const FACT_TYPES: Readonly<Record<string, FactType>> = {
   f6r279u: 'culture',
   f1pvi2md: 'history',
   // gulf-states
-  fvtiou5: 'culture',
+  fuojesj: 'culture',
   fcg064i: 'culture',
   f3afkgk: 'culture',
   fse825i: 'culture',
@@ -873,7 +873,7 @@ export const FACT_TYPES: Readonly<Record<string, FactType>> = {
   fvmmv09: 'history',
   f1pgsf9d: 'science',
   f176jacx: 'geography',
-  fgwazte: 'culture',
+  flbubml: 'culture',
   fc5afc8: 'culture',
   // thailand
   f1rcke3c: 'culture',
@@ -891,7 +891,7 @@ export const FACT_TYPES: Readonly<Record<string, FactType>> = {
   ftommjx: 'geography',
   f3mdrbi: 'culture',
   f1l5ramz: 'culture',
-  f1fii0il: 'geography',
+  f6xr56l: 'geography',
   // malaysia-singapore-brunei
   fov2h32: 'nature',
   fjyj4w3: 'nature',
@@ -906,7 +906,7 @@ export const FACT_TYPES: Readonly<Record<string, FactType>> = {
   f1eduhca: 'culture',
   fmguc6z: 'culture',
   f1sfs3fa: 'culture',
-  fi9kulq: 'culture',
+  f78vpi1: 'culture',
   f1ezye9r: 'culture',
   // algeria
   f1y41sgx: 'history',
@@ -917,7 +917,7 @@ export const FACT_TYPES: Readonly<Record<string, FactType>> = {
   fjmv085: 'history',
   fof4tc4: 'nature',
   // tunisia-libya
-  fn4oqp3: 'history',
+  fkp1oct: 'history',
   f1xqpzao: 'geography',
   f1fbunzd: 'science',
   f1e0n7uw: 'history',
@@ -957,7 +957,7 @@ export const FACT_TYPES: Readonly<Record<string, FactType>> = {
   f1a9a71b: 'culture',
   f23wmz9: 'culture',
   fgwmw67: 'nature',
-  f1ff5igq: 'culture',
+  f6l64hv: 'culture',
   // sudan
   f151nr4o: 'geography',
   faci3s7: 'science',
@@ -1003,7 +1003,7 @@ export const FACT_TYPES: Readonly<Record<string, FactType>> = {
   fls7yz0: 'nature',
   fqtsmxr: 'geography',
   fvy8kap: 'nature',
-  f1qs0e97: 'geography',
+  fwkoqn2: 'geography',
   // angola-namibia
   f37om0j: 'history',
   f1tbot9b: 'nature',
@@ -1014,7 +1014,7 @@ export const FACT_TYPES: Readonly<Record<string, FactType>> = {
   fm5f9y7: 'culture',
   f14j25jy: 'nature',
   fcu3yzf: 'geography',
-  fglpntv: 'culture',
+  f185dqmc: 'culture',
   // zambezi
   feweqbr: 'geography',
   fzgjfjg: 'science',
@@ -1047,7 +1047,7 @@ export const FACT_TYPES: Readonly<Record<string, FactType>> = {
   f1qbhnt4: 'science',
   f17utp4z: 'geography',
   ft31xgf: 'culture',
-  f19y3ljm: 'culture',
+  f18jihjk: 'culture',
   fxmkxlz: 'geography',
   // ecuador
   fy92oj9: 'geography',
@@ -1082,7 +1082,7 @@ export const FACT_TYPES: Readonly<Record<string, FactType>> = {
   // ---------- test-only geography facts (src/facts/geo-exam.ts, step 2.3) ----------
   // spain
   f7t5j9u: 'geography',
-  f1umuwx5: 'geography',
+  f1bpcq89: 'geography',
   // portugal
   f1qqyui7: 'geography',
   f12tbjoa: 'geography',
@@ -1097,7 +1097,7 @@ export const FACT_TYPES: Readonly<Record<string, FactType>> = {
   f17yq79t: 'geography',
   // benelux
   f1riqw08: 'geography',
-  f13e7vwa: 'geography',
+  f15xqck8: 'geography',
   // alps
   f7u9pi: 'geography',
   f1w4gdt7: 'geography',
@@ -1112,7 +1112,7 @@ export const FACT_TYPES: Readonly<Record<string, FactType>> = {
   fu9mqbp: 'geography',
   // iceland
   fo9l7rr: 'geography',
-  flwso4d: 'geography',
+  f4b108y: 'geography',
   // poland
   f1vuwsua: 'geography',
   f4qnx4p: 'geography',
@@ -1192,7 +1192,7 @@ export const FACT_TYPES: Readonly<Record<string, FactType>> = {
   f1d0of8z: 'geography',
   f7cgxtq: 'geography',
   // korea
-  f1x6hg5: 'geography',
+  f3hs5sm: 'geography',
   fg7kpvb: 'geography',
   // japan
   f14s2v7w: 'geography',
@@ -1231,7 +1231,7 @@ export const FACT_TYPES: Readonly<Record<string, FactType>> = {
   f139ue5e: 'geography',
   f1vgskcz: 'geography',
   // west-coast
-  fddwvf8: 'geography',
+  f1q1htk2: 'geography',
   f5snzrh: 'geography',
   // gulf-of-guinea
   fxt1png: 'geography',
@@ -1268,7 +1268,7 @@ export const FACT_TYPES: Readonly<Record<string, FactType>> = {
   f1sy9tv9: 'geography',
   // south-africa
   f88vfnv: 'geography',
-  faraqdz: 'geography',
+  f4rx0kd: 'geography',
   // canada-west
   f1otjw6p: 'geography',
   f2uxwl7: 'geography',
@@ -1322,7 +1322,7 @@ export const FACT_TYPES: Readonly<Record<string, FactType>> = {
   fst53d0: 'geography',
   // uruguay-paraguay
   f1e38rde: 'geography',
-  f1e4pb1t: 'geography',
+  f1vbhiuv: 'geography',
   // australia-west
   f17epyli: 'geography',
   f3mgfpg: 'geography',
@@ -1349,7 +1349,7 @@ export const FACT_TYPES: Readonly<Record<string, FactType>> = {
   // 100: netherlands
   fve64vk: 'geography',
   f1etw981: 'geography',
-  f1yw6fzq: 'culture',
+  f1fgtijj: 'culture',
   fvfiunt: 'geography',
   // 100: belgium-luxembourg
   f1xcnj4f: 'geography',
@@ -1424,7 +1424,7 @@ export const FACT_TYPES: Readonly<Record<string, FactType>> = {
   fhwpp8: 'history',
   fvsr9u2: 'geography',
   flp082a: 'nature',
-  f1y637e0: 'geography',
+  fiygm8u: 'geography',
   // 100: belarus
   f1ya64du: 'geography',
   ffdct4h: 'geography',
@@ -1443,10 +1443,10 @@ export const FACT_TYPES: Readonly<Record<string, FactType>> = {
   f1augw78: 'culture',
   // 100: moldova
   f1x2vmk2: 'geography',
-  fahwwiv: 'culture',
+  f1lvab9b: 'culture',
   f1mb1eys: 'geography',
   f14bknh3: 'history',
-  f1vq1lxv: 'culture',
+  fm8dkic: 'culture',
   f182ny1y: 'geography',
   f1bvq2qq: 'culture',
   febmg02: 'geography',
@@ -1629,7 +1629,7 @@ export const FACT_TYPES: Readonly<Record<string, FactType>> = {
   f10djzvs: 'geography',
   f1i73z3q: 'geography',
   f1nohgw1: 'nature',
-  fi7abgb: 'culture',
+  fpktrso: 'culture',
   f1v1c3ve: 'history',
   f15uuxnk: 'geography',
   f1fpqkhe: 'culture',
@@ -1668,7 +1668,7 @@ export const FACT_TYPES: Readonly<Record<string, FactType>> = {
   f1pennrc: 'geography',
   f1e1rkar: 'geography',
   f1bgtpan: 'culture',
-  f1ocm36a: 'science',
+  f3i0m8f: 'science',
   f1hlz905: 'nature',
   f7qgbug: 'geography',
   // 100: cote-divoire
@@ -1678,7 +1678,7 @@ export const FACT_TYPES: Readonly<Record<string, FactType>> = {
   fxo6ihp: 'culture',
   fhqvzg7: 'geography',
   f1ii3ltp: 'nature',
-  fkgmvnb: 'culture',
+  fzxhdjv: 'culture',
   f11t36ms: 'geography',
   // 100: ghana-togo-benin
   f1yosuhd: 'geography',
@@ -1732,19 +1732,19 @@ export const FACT_TYPES: Readonly<Record<string, FactType>> = {
   fo8iixd: 'geography',
   f71xbxd: 'nature',
   f4kd9y2: 'culture',
-  fvtcv8c: 'culture',
+  f1ejf9ie: 'culture',
   f1p6qyat: 'geography',
   fsvcck3: 'geography',
   // 100: central-african-republic
   fxqdm4k: 'geography',
   fceu2jp: 'geography',
   f1u9ams1: 'geography',
-  f1w9t3qp: 'nature',
+  f1ahephe: 'nature',
   fuplj8j: 'culture',
   f506oxl: 'geography',
   fv4w476: 'geography',
   f1d967u0: 'culture',
-  f3xo3ts: 'history',
+  f1yki7mw: 'history',
   f1o8y4wa: 'geography',
   fwyenph: 'culture',
   // 100: gabon
@@ -1766,7 +1766,7 @@ export const FACT_TYPES: Readonly<Record<string, FactType>> = {
   f15dym2l: 'geography',
   // 100: kenya
   f1yb9hbq: 'geography',
-  f1ytqpec: 'culture',
+  f1wpd4qm: 'culture',
   f1m63y5z: 'science',
   // 100: uganda-rwanda-burundi
   f5vovxe: 'geography',
@@ -1802,7 +1802,7 @@ export const FACT_TYPES: Readonly<Record<string, FactType>> = {
   fsly0ag: 'nature',
   f8pv4pc: 'geography',
   f14ido3c: 'geography',
-  fj4faku: 'culture',
+  ft7s2q8: 'culture',
   // 100: south-africa
   fywehya: 'geography',
   f1vqyohv: 'history',
@@ -1882,7 +1882,7 @@ export const FACT_TYPES: Readonly<Record<string, FactType>> = {
   f4df47o: 'geography',
   fbyc07m: 'culture',
   f18e6tgv: 'culture',
-  fn1r6ff: 'culture',
+  fjd6h6q: 'culture',
   // 100 test only: uk
   finx0uw: 'geography',
   // 100 test only: belgium-luxembourg
@@ -1898,7 +1898,7 @@ export const FACT_TYPES: Readonly<Record<string, FactType>> = {
   f1s3q85l: 'geography',
   f1o0wgyv: 'geography',
   // 100 test only: denmark
-  f1gmr1t8: 'geography',
+  f1oz3m9e: 'geography',
   // 100 test only: czechia
   f134w8h6: 'geography',
   // 100 test only: slovakia
@@ -1908,11 +1908,11 @@ export const FACT_TYPES: Readonly<Record<string, FactType>> = {
   fe6ykng: 'geography',
   // 100 test only: belarus
   f1dy69sv: 'geography',
-  fm39zek: 'geography',
+  f1yfiuv6: 'geography',
   // 100 test only: ukraine
   fmk1tbz: 'geography',
   // 100 test only: moldova
-  fwyvj1p: 'geography',
+  f1lyh4rv: 'geography',
   // 100 test only: bosnia-montenegro
   f12xz2uk: 'geography',
   // 100 test only: serbia-kosovo-macedonia
@@ -1935,7 +1935,7 @@ export const FACT_TYPES: Readonly<Record<string, FactType>> = {
   // 100 test only: turkmenistan
   f1xgitgr: 'geography',
   // 100 test only: kyrgyzstan-tajikistan
-  ftz3wxv: 'geography',
+  f1ekyqep: 'geography',
   // 100 test only: pakistan
   fhrj8pe: 'geography',
   // 100 test only: afghanistan
@@ -1979,7 +1979,7 @@ export const FACT_TYPES: Readonly<Record<string, FactType>> = {
   fopamnc: 'geography',
   f1bdez0f: 'geography',
   // 100 test only: central-african-republic
-  f1wg4gkv: 'geography',
+  f7yiki7: 'geography',
   fhqaauc: 'geography',
   // 100 test only: congo
   f1mevpee: 'geography',

@@ -11,7 +11,7 @@ The right answer is in **bold**.
 | # | Fact | Question | Answers |
 |---|---|---|---|
 | 1 | The Meseta, a high, flat plateau, covers most of the middle of Spain. Madrid stands on it. | What covers most of the middle of Spain? | **A high, flat plateau** / A rainforest |
-| 2 | The Ebro, the longest river that flows only through Spain, reaches the Mediterranean Sea. | The Ebro river flows into which sea? | **The Mediterranean Sea** / The North Sea |
+| 2 | The Ebro, the longest river that flows only through Spain, reaches the Mediterranean Sea. | The Ebro River flows into which sea? | **The Mediterranean Sea** / The North Sea |
 
 ## Portugal
 
@@ -46,7 +46,7 @@ The right answer is in **bold**.
 | # | Fact | Question | Answers |
 |---|---|---|---|
 | 1 | The Dutch have pumped water out of lakes and the sea to make new land, called polders. | Land the Dutch have taken from the water is called… | **polders** / fjords |
-| 2 | The highest hill in the European part of the Netherlands, the Vaalserberg, is only about 320 metres high. | About how high is the highest hill in the European Netherlands? | **About 320 metres** / About 3,200 metres |
+| 2 | The highest hill in the European part of the Netherlands, the Vaalserberg, is only about 320 meters high. | About how high is the highest hill in the European Netherlands? | **About 320 meters** / About 3,200 meters |
 
 ## Alps
 
@@ -81,7 +81,7 @@ The right answer is in **bold**.
 | # | Fact | Question | Answers |
 |---|---|---|---|
 | 1 | Gullfoss is one of the most famous waterfalls in Iceland. | Gullfoss in Iceland is a famous… | **waterfall** / volcano |
-| 2 | Surtsey, an island off the south coast of Iceland, was born from a volcano under the sea in 1963. | The island of Surtsey was made by… | **a volcano eruption** / people |
+| 2 | Surtsey, an island off the south coast of Iceland, was born from a volcano under the sea in 1963. | The island of Surtsey was made by… | **a volcanic eruption** / people |
 
 ## Poland
 
@@ -94,7 +94,7 @@ The right answer is in **bold**.
 
 | # | Fact | Question | Answers |
 |---|---|---|---|
-| 1 | The Vltava river flows through Prague, the capital of Czechia. | Which river flows through Prague? | **The Vltava** / The Thames |
+| 1 | The Vltava River flows through Prague, the capital of Czechia. | Which river flows through Prague? | **The Vltava** / The Thames |
 | 2 | The Great Hungarian Plain, flat grassland called the puszta, covers about half of Hungary. | The puszta in Hungary is… | **flat grassland** / a mountain range |
 
 ## Baltics
@@ -102,13 +102,13 @@ The right answer is in **bold**.
 | # | Fact | Question | Answers |
 |---|---|---|---|
 | 1 | Estonia has more than 2,000 islands. Saaremaa is the biggest. | Which is Estonia's biggest island? | **Saaremaa** / Sicily |
-| 2 | The Daugava river flows through Riga, the capital of Latvia, into the Baltic Sea. | Which river flows through Riga? | **The Daugava** / The Volga |
+| 2 | The Daugava River flows through Riga, the capital of Latvia, into the Baltic Sea. | Which river flows through Riga? | **The Daugava** / The Volga |
 
 ## Belarus, Ukraine & Moldova
 
 | # | Fact | Question | Answers |
 |---|---|---|---|
-| 1 | The Dnieper river flows through Kyiv, the capital of Ukraine, and into the Black Sea. | Which river flows through Kyiv? | **The Dnieper** / The Rhine |
+| 1 | The Dnieper River flows through Kyiv, the capital of Ukraine, and into the Black Sea. | Which river flows through Kyiv? | **The Dnieper** / The Rhine |
 | 2 | Moldova lies mostly between two rivers, the Prut and the Dniester. | Moldova lies mostly between the Prut and the… | **Dniester** / Loire |
 
 ## Western Balkans
@@ -185,7 +185,7 @@ The right answer is in **bold**.
 
 | # | Fact | Question | Answers |
 |---|---|---|---|
-| 1 | Baghdad, the capital of Iraq, lies on the Tigris river. | Baghdad lies on which river? | **The Tigris** / The Nile |
+| 1 | Baghdad, the capital of Iraq, lies on the Tigris River. | Baghdad lies on which river? | **The Tigris** / The Nile |
 | 2 | Summers in Iraq are very hot: in Baghdad the afternoon temperature is often about 45 °C. | Summers in Baghdad are… | **very hot** / cold and rainy |
 
 ## Saudi Arabia & Yemen
@@ -214,7 +214,7 @@ The right answer is in **bold**.
 | # | Fact | Question | Answers |
 |---|---|---|---|
 | 1 | Much of Kazakhstan is steppe: huge, dry, flat grassland. | The steppe of Kazakhstan is… | **dry grassland** / rainforest |
-| 2 | The Irtysh river flows from China through Kazakhstan into Russia. | The Irtysh flows from China through Kazakhstan into… | **Russia** / India |
+| 2 | The Irtysh River flows from China through Kazakhstan into Russia. | The Irtysh flows from China through Kazakhstan into… | **Russia** / India |
 
 ## Central Asia
 
@@ -228,14 +228,14 @@ The right answer is in **bold**.
 | # | Fact | Question | Answers |
 |---|---|---|---|
 | 1 | The Hindu Kush mountains cover much of Afghanistan. | The Hindu Kush mountains are mostly in… | **Afghanistan** / Peru |
-| 2 | Near Gilgit in Pakistan, three great mountain ranges meet: the Himalaya, the Karakoram and the Hindu Kush. | How many great mountain ranges meet near Gilgit in Pakistan? | **Three** / Ten |
+| 2 | Near Gilgit in Pakistan, three great mountain ranges meet: the Himalayas, the Karakoram and the Hindu Kush. | How many great mountain ranges meet near Gilgit in Pakistan? | **Three** / Ten |
 
 ## India
 
 | # | Fact | Question | Answers |
 |---|---|---|---|
-| 1 | The Ganges river begins in the Himalayas and flows into the Bay of Bengal. | The Ganges flows into the… | **Bay of Bengal** / Red Sea |
-| 2 | The Thar Desert lies in north-west India, on the border with Pakistan. | The Thar Desert lies in India and… | **Pakistan** / Japan |
+| 1 | The Ganges River begins in the Himalayas and flows into the Bay of Bengal. | The Ganges flows into the… | **Bay of Bengal** / Red Sea |
+| 2 | The Thar Desert lies in northwest India, on the border with Pakistan. | The Thar Desert lies in India and… | **Pakistan** / Japan |
 
 ## Nepal, Bhutan & Bangladesh
 
@@ -269,7 +269,7 @@ The right answer is in **bold**.
 
 | # | Fact | Question | Answers |
 |---|---|---|---|
-| 1 | About 70% of the Korean Peninsula is mountains. | Most of the Korean Peninsula is… | **mountains** / desert |
+| 1 | About 70% of the Korean Peninsula is covered by mountains. | Most of the Korean Peninsula is covered by… | **mountains** / desert |
 | 2 | South Korea's highest mountain, Hallasan, is a volcano on Jeju Island. | South Korea's highest mountain, Hallasan, is on which island? | **Jeju** / Hawaii |
 
 ## Japan
@@ -290,7 +290,7 @@ The right answer is in **bold**.
 
 | # | Fact | Question | Answers |
 |---|---|---|---|
-| 1 | The Chao Phraya river flows through Bangkok into the Gulf of Thailand. | Which river flows through Bangkok? | **The Chao Phraya** / The Amazon |
+| 1 | The Chao Phraya River flows through Bangkok into the Gulf of Thailand. | Which river flows through Bangkok? | **The Chao Phraya** / The Amazon |
 | 2 | Thailand's rainy season, from about May to October, comes with the monsoon winds. | Thailand's rainy season comes with the… | **monsoon** / midnight sun |
 
 ## Cambodia, Laos & Vietnam
@@ -360,7 +360,7 @@ The right answer is in **bold**.
 
 | # | Fact | Question | Answers |
 |---|---|---|---|
-| 1 | Mount Fogo, on the islands of Cabo Verde, is an active volcano. | Mount Fogo on Cabo Verde is an active… | **volcano** / glacier |
+| 1 | Mount Fogo, on the islands of Cabo Verde, is an active volcano. | Mount Fogo in Cabo Verde is an active… | **volcano** / glacier |
 | 2 | Monrovia, the capital of Liberia, is one of the world's wettest capital cities. | Monrovia is one of the world's… | **wettest capitals** / driest capitals |
 
 ## Gulf of Guinea
@@ -368,7 +368,7 @@ The right answer is in **bold**.
 | # | Fact | Question | Answers |
 |---|---|---|---|
 | 1 | Togo is a long, narrow country: it is about 50 km wide at the coast and more than 500 km long. | What shape is Togo? | **Long and narrow** / Round |
-| 2 | The equator and the line of 0° longitude cross in the sea of the Gulf of Guinea. | The equator and 0° longitude cross in the… | **Gulf of Guinea** / Indian Ocean |
+| 2 | The equator and the line of 0° longitude cross in the Gulf of Guinea. | The equator and 0° longitude cross in the… | **Gulf of Guinea** / Indian Ocean |
 
 ## Nigeria
 
@@ -382,7 +382,7 @@ The right answer is in **bold**.
 | # | Fact | Question | Answers |
 |---|---|---|---|
 | 1 | The Blue Nile and the White Nile meet at Khartoum, the capital of Sudan. | Which two rivers meet at Khartoum? | **The Blue Nile and the White Nile** / The Congo and the Niger |
-| 2 | The Nubian Desert lies in north-east Sudan. | The Nubian Desert is in… | **Sudan** / Mongolia |
+| 2 | The Nubian Desert lies in northeast Sudan. | The Nubian Desert is in… | **Sudan** / Mongolia |
 
 ## Horn of Africa
 
@@ -423,7 +423,7 @@ The right answer is in **bold**.
 
 | # | Fact | Question | Answers |
 |---|---|---|---|
-| 1 | Madagascar's east coast gets far more rain than its dry south-west. | Which side of Madagascar gets the most rain? | **The east coast** / The south-west |
+| 1 | Madagascar's east coast gets far more rain than its dry southwest. | Which side of Madagascar gets the most rain? | **The east coast** / The southwest |
 | 2 | The Seychelles are more than 100 islands in the Indian Ocean. | The Seychelles lie in which ocean? | **The Indian Ocean** / The Arctic Ocean |
 
 ## Angola & Namibia
@@ -445,7 +445,7 @@ The right answer is in **bold**.
 | # | Fact | Question | Answers |
 |---|---|---|---|
 | 1 | The Kalahari Desert covers most of Botswana. | The Kalahari Desert covers most of… | **Botswana** / Kenya |
-| 2 | Every part of Lesotho lies more than 1,000 metres above sea level. | Lesotho's lowest point is… | **above 1,000 metres** / below sea level |
+| 2 | Every part of Lesotho lies more than 1,000 meters above sea level. | Lesotho's lowest point is… | **above 1,000 meters** / below sea level |
 
 ## Canada West
 
@@ -571,7 +571,7 @@ The right answer is in **bold**.
 | # | Fact | Question | Answers |
 |---|---|---|---|
 | 1 | The Paraguay River splits Paraguay in two: the dry Chaco in the west and the greener east. | The Paraguay River splits the country into how many parts? | **Two** / Five |
-| 2 | Uruguay is low and gently hilly: its highest point is only about 500 metres high. | About how high is Uruguay's highest point? | **About 500 metres** / About 5,000 metres |
+| 2 | Uruguay is low and gently hilly: its highest point is only about 500 meters high. | About how high is Uruguay's highest point? | **About 500 meters** / About 5,000 meters |
 
 ## Australia West
 

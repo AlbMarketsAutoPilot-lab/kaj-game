@@ -93,8 +93,8 @@ test('news cards: every card filled in every area of both maps', () => {
     }
   }
   const at = (id: string, area: string) => newsCard(CARDS.find((c) => c.id === id)!, map30.areas.find((a) => a.id === area)!, 0).text;
-  assert.equal(at('c31', 'japan'), 'Buses and trains in Tokyo have a check-up today. Nobody leaves the city.');
-  assert.equal(at('c31', 'russia-far-east'), 'Buses and trains in Russia have a check-up today. Nobody travels.');
+  assert.equal(at('c31', 'japan'), 'Buses and trains in Tokyo have a checkup today. Nobody leaves the city.');
+  assert.equal(at('c31', 'russia-far-east'), 'Buses and trains in Russia have a checkup today. Nobody travels.');
   assert.equal(at('c40', 'usa-west').slice(0, 17), 'The United States');
 });
 

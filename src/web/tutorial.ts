@@ -40,7 +40,8 @@ interface Step {
   picture?: (done: () => void) => Node;
   // The step waits for the picture's action; `after` is shown once it is done.
   task?: boolean;
-  after?: { title: string; lines: string[]; picture?: () => Node };
+  // `action`: a button in place of Next while there is something more to do on this view (then null).
+  after?: { title: string; lines: string[]; picture?: () => Node; action?: (redraw: () => void) => Node | null };
   cls?: string;
 }
 
@@ -49,6 +50,7 @@ const SHEEP_LOSS = 2;
 const ME = '#2e86de';
 // Audit 2.13: your flag on the airport in gold (blue on blue UK & Ireland could hardly be seen).
 const FLAG = '#f3c623';
+const BUYER_FLAG = '#c0392b'; // the player who buys the airline from you
 const WALK_MS = 1500; // the pawn's walk, as in the game
 
 // `doneLabel`: the last slide's button (audit 2.13: "How to play" goes back to the start, not into a game).
@@ -150,15 +152,27 @@ export function runGuide(kit: GuideKit, onDone: () => void, doneLabel = '▶ Sta
 
   // UK & Ireland with its drawn airport; after buying, the airport carries your pennant.
   // Before that it is for sale, with the game's own sign.
-  const plane = (owned: boolean) => { const a = airport(owned ? FLAG : undefined); if (!owned) a.append(forSale()); return a; };
-  const airportView = (owned: boolean, onTap?: () => void): SVGSVGElement =>
-    view(['uk-ireland'], () => 'here', undefined, (pos, size) => [place(plane(owned), ...pos('uk-ireland'), size, 'Airport', onTap)]);
-  const buyAirline = (done: () => void): Node => {
-    const buy = button(`✈️ Buy the airline (${BUSINESS_PRICE.airline} points)`, () => { play('coins'); gain(-BUSINESS_PRICE.airline); done(); });
-    buy.className = 'primary guide-glow';
-    return el('div', {}, airportView(false),
-      el('p', { className: 'small', textContent: '🇬🇧 UK & Ireland' }),
-      el('div', { className: 'row' }, buy));
+  const plane = (flag?: string) => { const a = airport(flag); if (!flag) a.append(forSale()); return a; };
+  const airportView = (flag?: string, onTap?: () => void): SVGSVGElement =>
+    view(['uk-ireland'], () => 'here', undefined, (pos, size) => {
+      const [x, y] = pos('uk-ireland');
+      const sign = place(plane(flag), x, y, size, flag ? 'Airport' : 'For Sale', onTap);
+      if (!onTap) return [sign];
+      sign.classList.add('guide-glow');
+      const hand = tag(x + size * 0.76, y + size * 0.3, size * 0.4, '👆');
+      return [sign, hand];
+    });
+  // Owner (2026-12-30): tap the For Sale sign (or the plane) to buy, as in the game; then sell the same airline.
+  let sold = false;
+  const buyAirline = (done: () => void): Node => el('div', {},
+    airportView(undefined, () => { play('coins'); gain(-BUSINESS_PRICE.airline); done(); }),
+    el('p', { className: 'small', textContent: `🇬🇧 UK & Ireland · airline: ${BUSINESS_PRICE.airline} Travel Points` }));
+  // The game's own "Sell Business" button; here the other player always says yes.
+  const sellAirline = (redraw: () => void): Node | null => {
+    if (sold) return null;
+    const b = el('button', { className: 'guide-glow' }, el('span', { textContent: '💰' }), el('span', { textContent: 'Sell Business' }));
+    b.addEventListener('click', () => { sold = true; play('coins'); gain(BUSINESS_PRICE.airline); redraw(); });
+    return el('div', { className: 'action-row' }, b);
   };
 
   // Step 2.11 (owner): a real visa test for France, as in the game: read the facts, "I'm ready", then 3 questions,
@@ -214,7 +228,7 @@ export function runGuide(kit: GuideKit, onDone: () => void, doneLabel = '▶ Sta
     return el('div', {},
       view(['france', 'iberia'], (id) => (id === (inside ? 'france' : 'iberia') ? 'here' : 'far'), undefined,
         (pos, size) => [place(pawn(ME, true), ...pos(inside ? 'france' : 'iberia'), size * 0.45, 'You')]),
-      el('p', { className: 'small', textContent: inside ? `🇫🇷 In France · ${VISA_PRICE}-point visa to its citizen` : '🇪🇸 Still in Iberia · no points spent' }));
+      el('p', { className: 'small', textContent: inside ? `🇫🇷 In France · ${VISA_PRICE}-point visa to its citizen` : '🇪🇸 Still in Iberia · no Travel Points spent' }));
   };
 
   // The three ways of a trip, side by side (step 2.11: the travel slides in three parts).
@@ -224,7 +238,7 @@ export function runGuide(kit: GuideKit, onDone: () => void, doneLabel = '▶ Sta
       .map(([icon, name, where]) => el('div', { className: 'guide-way' }, el('div', { className: 'guide-way-icon', textContent: icon }), el('strong', { textContent: name }), el('span', { className: 'small', textContent: where }))));
   const turns = (n: number) => (n === 0 ? 'arrives right away' : n === 1 ? '1 travel turn' : `${n} travel turns`);
   const payOrQuiz = (): Node => el('table', { className: 'guide-table' },
-    el('tr', {}, el('th', { textContent: '' }), el('th', { textContent: '💰 Ticket with points' }), el('th', { textContent: '🧠 Free quiz' })),
+    el('tr', {}, el('th', { textContent: '' }), el('th', { textContent: '💰 Ticket with Travel Points' }), el('th', { textContent: '🧠 Free quiz' })),
     el('tr', {}, el('td', { textContent: '✈️ 🚆 🚌 Plane, train, bus' }), el('td', { textContent: turns(PAID_TRAVEL_TURNS.airport) }), el('td', { textContent: turns(FREE_TRAVEL_TURNS.airport) })),
     el('tr', {}, el('td', { textContent: '⚓ Ship' }), el('td', { textContent: turns(PAID_TRAVEL_TURNS.port) }), el('td', { textContent: turns(FREE_TRAVEL_TURNS.port) })),
     el('tr', {}, el('td', { textContent: '🚗 Car (Mexico)' }), el('td', { textContent: turns(PAID_TRAVEL_TURNS.car) }), el('td', { textContent: 'no quiz' })));
@@ -291,7 +305,7 @@ export function runGuide(kit: GuideKit, onDone: () => void, doneLabel = '▶ Sta
       tries++;
       box.closest('.guide')?.classList.add('quiz-on'); // only the question now (owner, M5)
       box.replaceChildren(el('section', { className: 'card turn guide-quiz' },
-        ...kit.question('✈️ Airline promotion — answer correctly and fly free to Iceland!',
+        ...kit.question('✈️ Airline promotion — answer correctly and fly free to France!',
           'What is the capital of France?', ['Rome', 'Paris'], 1,
           (i) => {
             kit.stopClock();
@@ -313,9 +327,9 @@ export function runGuide(kit: GuideKit, onDone: () => void, doneLabel = '▶ Sta
 
   // The owner's texts (M5), shorter for young readers (owner, 2026-12-22: the same slides and tries). **…** is bold.
   const steps: Step[] = [
-    { title: '🌍 Welcome, traveller!', task: true, picture: firstTrip,
-      lines: ['Let\'s practise! Nothing counts yet.', '**Travel more, get more points.** Your turns are limited. When they end, **most points wins**.', '**Tap Iberia on the map** 👉'],
-      after: { title: '🎉 Your first trip!', lines: ['Every **new area: +1 point**.', 'Points also help you travel faster. You will see how!'] } },
+    { title: '🌍 Welcome, traveler!', task: true, picture: firstTrip,
+      lines: ['Let\'s practice! Nothing counts yet.', '**Travel more, get more points.** Your turns are limited. When they end, **most points wins**.', '**Tap Iberia on the map** 👉'],
+      after: { title: '🎉 Your first trip!', lines: ['Every **new area: +1 point**.', 'These are **Travel Points**. They also help you travel faster. You will see how!'] } },
     { title: '💡 More points, the easy way', lines: [`New continent: **+${POINTS_NEW_CONTINENT}**`, `Wonder 🏛️: **+${POINTS_WONDER} extra**`, `**Most wonders** of all players: **+${MOST_WONDERS_BONUS} at the end** (a tie gives nothing)`, `Every part of a big country: **+${bigCountryPoints(2)} or +${POINTS_BIG_COUNTRY_3_PARTS}**`, 'Every area of a continent: **a big reward!**'] },
     { title: '💡 Big countries, big bonus', task: true, picture: crossCanada,
       lines: ['Canada has 3 parts. Visit them all for a big bonus.', '**Cross Canada!**'],
@@ -323,45 +337,52 @@ export function runGuide(kit: GuideKit, onDone: () => void, doneLabel = '▶ Sta
     // Step 2.11 (owner): the travel slide in three parts, with pictures; the profiles slide is gone (players see each
     // profile when they choose it).
     { title: '🚀 Travel faster (1/4): the ways to travel', picture: ways,
-      lines: ['🚶 **Walking is free:** one area per turn.', 'These are faster. Use **points**, or **what you know!**'] },
+      lines: ['🚶 **Walking is free:** one area per turn.', 'These are faster. Use **Travel Points**, or **what you know!**'] },
     { title: '🚀 Travel faster (2/4): the free quiz', task: true, picture: quiz,
-      lines: ['Answer right and your **ticket is free**: plane, ship, train or bus.', '**Try one now!**'],
-      after: { title: '✅ Right!', lines: ['Free ticket!', `In the game, a **wrong answer ends your turn**. After **${QUIZ_TRIES} wrong answers** in one place, you use your points for the ticket, or **go home** if you have too few.`] } },
-    { title: '🚀 Travel faster (3/4): points or quiz?', picture: payOrQuiz,
-      lines: ['**Points are fast. The quiz is free, but slower.**'] },
+      lines: ['Answer correctly and your **ticket is free**: plane, ship, train or bus.', '**Try one now!**'],
+      after: { title: '✅ Right!', lines: ['Free ticket!', `In the game, a **wrong answer ends your turn**. After **${QUIZ_TRIES} wrong answers** in one place, you use your Travel Points for the ticket, or **go home** if you have too few.`] } },
+    { title: '🚀 Travel faster (3/4): pay or quiz?', picture: payOrQuiz,
+      lines: ['**Paying with Travel Points is fast. The quiz is free, but slower.**'] },
     { title: '🚀 Travel faster (4/4): challenges', task: true, picture: challenge,
-      lines: ['On long trips you can play a challenge. **Right: +1. Wrong: −1.**', '**Try one now!**'],
+      lines: ['On trips that take a turn, you can play a challenge. **Right: +1. Wrong: −1.**', '**Try one now!**'],
       after: {
         get title() { return challengeRight === null ? '😴 No thanks' : challengeRight ? `✅ Right! +${CHALLENGE_POINTS}` : `❌ Wrong: −${CHALLENGE_POINTS}`; },
         get lines() {
           return [challengeRight === null ? 'You can always say no. The trip goes on.'
             : challengeRight ? 'Japan\'s flag is white with a red circle, like the sun. Well done!' : 'Japan\'s flag is white with a red circle, like the sun. Better luck next time!'];
         } } },
-    { title: '💼 Own a business', task: true, picture: buyAirline,
-      lines: ['Own a business, and **other players\' points come to you** when they use it.', '✈️ airline · ⚓ ferry · 🚆 train · 🚌 bus · 🚗 car · 🏛️ guided tours', '**Buy this airline!**'],
-      after: { title: '🎉 You own the airline!', picture: () => airportView(true),
-        lines: ['Your flag is on the airport. When others buy a plane ticket here, the points go to you.'] } },
-    // Owner (2026-12-30): what a business costs becomes Business Points.
+    // Owner (2026-12-30): what a business costs becomes Business Points. First the two kinds of points, then using them.
     { title: '🏢 Two kinds of points', picture: () => el('div', { className: 'chips guide-chip' }, kit.businessChip()),
-      lines: ['Own a business, and **other players pay you Travel Points** when they buy a ticket or a tour there.',
-        '🚶 **Travel Points:** earn them by visiting new countries and from your businesses. Use them to travel faster and to buy businesses.',
+      lines: ['Own a business, and **other players pay you** ==Travel Points== when they buy a ticket or a tour there.',
+        '🚶 ==Travel Points:== earn them by visiting new areas and from your businesses. Use them to travel faster and to buy businesses.',
         `🏢 **Business Points:** the businesses you own. **The most gives +${MOST_BUSINESS_POINTS_BONUS}** at the end (not on a tie).`,
         'Kris Ann never owns a business.'] },
+    { title: '💼 Own a business', task: true, picture: buyAirline,
+      lines: ['✈️\u00a0airline · ⚓\u00a0ferry · 🚆\u00a0train · 🚌\u00a0bus · 🚗\u00a0car · 🏛️\u00a0guided\u00a0tours', '**Tap the For Sale sign to buy this airline!**'],
+      after: {
+        get title() { return sold ? '🤝 You sold the airline!' : '🎉 You own the airline!'; },
+        get lines() {
+          return sold
+            ? [`The Luxury Traveler said yes. Your ${BUSINESS_PRICE.airline} **Business Points** turned back into ${BUSINESS_PRICE.airline} ==Travel Points==.`, 'Now the flag on the airport is theirs, and so are the Travel Points from the tickets.']
+            : ['Your flag is on the airport. When others buy a plane ticket here, the Travel Points go to you.', `Your ${BUSINESS_PRICE.airline} ==Travel Points== turned into ${BUSINESS_PRICE.airline} **Business\u00a0Points**\u00a0🏢.`, '**Now try selling the same airline!**'];
+        },
+        picture: () => airportView(sold ? BUYER_FLAG : FLAG),
+        action: sellAirline } },
     // Step 2.11 (owner): clearer texts, and a real visa test instead of raising a flag.
     { title: '🛂 Citizenship and visas', task: true, picture: visaTest,
-      lines: ['You are a **citizen of your home country**. (Only the Digital Nomad has none.)', `To enter **another player\'s country** you need a **visa**: pass a small test and give ${VISA_PRICE} points.`, '**France belongs to another player. Try it!**'],
+      lines: ['You are a **citizen of your home country**. (Only the Digital Nomad has none.)', `To enter **another player\'s country** you need a **visa**: pass a small test and give ${VISA_PRICE} Travel Points.`, '**France belongs to another player. Try it!**'],
       after: {
         get title() { return visaRight >= VISA_TEST_PASS ? '🎉 Welcome to France!' : '⛔ No entry into France'; },
         get lines() {
           return [visaRight >= VISA_TEST_PASS
             ? `${visaRight} of 3 right: you are in!`
-            : `${visaRight} of 3 right. You need ${VISA_TEST_PASS}. You keep your points, but the turn is used.`,
-          '**When others enter your country, their visa points come to you.** So choose a home where many players pass!'];
+            : `${visaRight} of 3 right. You need ${VISA_TEST_PASS}. You keep your Travel Points, but the turn is used.`,
+          '**When others enter your country, their visa points come to you.** So choose a home where many players pass through!'];
         },
         picture: visaResult } },
     // Owner (J6): the travellers are different; read each one's bonuses and penalties before choosing.
-    { title: '🧳 Choose your traveller', picture: travellers,
-      lines: ['Each traveller is good at some things and bad at others. **Read about them before you choose!**'] },
+    { title: '🧳 Choose your traveler', picture: travellers,
+      lines: ['Each traveler is good at some things and bad at others. **Read about them before you choose!**'] },
     { title: '🤔 Sounds too easy?', lines: ['**Everything you can own, the other players can own too.** Be smart!'] },
     { title: '⏳ Don\'t waste turns', picture: revisitView, lines: ['Going back to an old area gives **0 points** and uses your turn.', 'Sometimes waiting is smart: **😴 Skip Turn** keeps you where you are, for example to block another player. Never two turns in a row!'] },
     { title: '📱 Breaking news!', task: true, picture: sheep, cls: 'event',
@@ -370,16 +391,16 @@ export function runGuide(kit: GuideKit, onDone: () => void, doneLabel = '▶ Sta
     { title: '🏁 You are ready!', lines: ['You will learn the rest by playing.', 'Have a great journey! 🌍'] },
   ];
 
-  // A line of text: **bold** and *italic* parts (owner, M5: important things in bold).
-  const line = (t: string): HTMLElement => el('p', { className: 'guide-line' }, ...t.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/).filter(Boolean)
-    .map((part) => (part.startsWith('**') ? el('strong', { textContent: part.slice(2, -2) }) : part.startsWith('*') ? el('em', { textContent: part.slice(1, -1) }) : part)));
+  // A line of text: **bold** and *italic* parts (owner, M5: important things in bold); ==bold in the gold of the points== (owner, 2026-12-30).
+  const line = (t: string): HTMLElement => el('p', { className: 'guide-line' }, ...t.split(/(\*\*[^*]+\*\*|\*[^*]+\*|==[^=]+==)/).filter(Boolean)
+    .map((part) => (part.startsWith('**') ? el('strong', { textContent: part.slice(2, -2) }) : part.startsWith('==') ? el('strong', { className: 'travel-points', textContent: part.slice(2, -2) }) : part.startsWith('*') ? el('em', { textContent: part.slice(1, -1) }) : part)));
 
   const draw = () => {
     stopTimer();
     const step = steps[index];
     const last = index === steps.length - 1;
     const next = () => { index++; solved = false; draw(); };
-    const pts = el('div', { className: `guide-points${bump ? ' bump' : ''}`, textContent: `💰 ${points} points` });
+    const pts = el('div', { className: `guide-points${bump ? ' bump' : ''}`, textContent: `💰 ${points} Travel Points` });
     bump = false;
     const after = step.task && solved ? step.after : undefined;
     const text = after
@@ -394,7 +415,8 @@ export function runGuide(kit: GuideKit, onDone: () => void, doneLabel = '▶ Sta
     // takes "Skip guide" beside it, instead of a second row under it.
     const own = waiting && picture instanceof Element ? picture.querySelector('.guide-actions') : null;
     if (own && !last) own.append(skip);
-    const buttons = el('div', { className: 'row stick' }, waiting ? '' : go, last || own ? '' : skip);
+    const action = after?.action?.(draw);
+    const buttons = el('div', { className: 'row stick' }, waiting ? '' : action ?? go, last || own ? '' : skip);
     // A map goes on the right half of the sideways screen, as big as the screen allows; the
     // text and buttons on the left (owner, 2026-10-10: the maps were too small on a phone).
     const map = picture instanceof Element && (picture.matches('.guide-map, .trip-scene') || picture.querySelector('.guide-map, .trip-scene'));

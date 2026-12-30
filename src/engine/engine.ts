@@ -455,7 +455,7 @@ export function destinations(map: GameMap, from: string, kind: RouteKind, profil
 // Every profile may always try the quiz, so a trip is always possible from an airport, port or
 // station (Luxury: never the train), except to an area whose fees (visa, tour fee) the player
 // can't pay: the fees are due even with a free ticket. The car (task 19) has no quiz: the
-// Backpacker hitchhikes instead, once per turn.
+// Backpacker hitchhikes instead, once per visit (hitchTried).
 function tripActions(state: GameState, me: Player, map: GameMap): Action[] {
   const out: Action[] = [];
   // No trip to an area where someone stands or that someone has booked (owner's rule, task 13).
@@ -470,7 +470,7 @@ function tripActions(state: GameState, me: Player, map: GameMap): Action[] {
       }
       if (me.points < fees) continue;
       if (kind !== 'car') out.push({ type: 'quiz', kind, to });
-      else if (price === null && me.hitchFailedRound !== state.round) out.push({ type: 'hitchhike', to });
+      else if (price === null && !hitchTried(me)) out.push({ type: 'hitchhike', to });
     }
   }
   return out;
@@ -521,6 +521,11 @@ function land(state: GameState, map: GameMap, me: Player): void {
 // area on an even round. A secret: never shown or explained, and robots don't plan with it.
 export function hitchhikeStops(me: Player): boolean {
   return me.arrivedRound % 2 === 0;
+}
+
+// No car stopped on this visit: none will before the player leaves and comes back, so there is no new try (owner, 2026-12-30).
+export function hitchTried(me: Player): boolean {
+  return me.hitchFailedRound !== null && me.hitchFailedRound >= me.arrivedRound;
 }
 
 // ---------- visas and citizenship (rulebook sections 7 and 8, docs/engine.md task 8) ----------
@@ -774,6 +779,7 @@ function startTurn(state: GameState, map: GameMap): void {
 function arrive(state: GameState, map: GameMap, me: Player, area: Area, byBus = false): void {
   me.area = area.id;
   me.arrivedRound = state.round;
+  me.hitchFailedRound = null; // a new visit, a new try
   me.cameFrom = null;
   const country = area.bigCountry;
   const countryDone = country !== undefined && me.bigCountries.includes(country);
