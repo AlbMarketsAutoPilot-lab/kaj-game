@@ -1405,3 +1405,13 @@ Screen only; no rules, points or saves change.
   tour fees are not counted. During a robot's turn they are for the next person to play; during a trip they count from its end.
 - **Zoom:** wheel, pinch and drag on both sizes (up to 12 times), + and − in full screen; the first + goes to the player. The small map shows ⌖
   when zoomed, for the whole world. Changing size also resets it.
+
+## Guide: buy and sell the airline (owner-approved 2026-12-30)
+
+Screen and texts only; no rules, points or saves change. Still 15 slides.
+
+- **Own a business:** no buy button; a tap on the For Sale sign (or the plane) buys the airline, as in the game.
+- **You own the airline!:** the game's "💰 Sell Business" button in place of Next (`action` of a step's `after`); the Luxury Traveler always says
+  yes and pays the same price. Then Next.
+- **Gold words:** "Travel Points" has the gold of the points in the slide "Two kinds of points" and in the business popup (`==…==` in a text);
+  "sell" is bold in the popups' texts.
