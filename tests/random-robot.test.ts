@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { apply, createGame, currentPlayer, finalScore, legalActions } from '../src/engine/engine.ts';
+import { apply, createGame, currentPlayer, legalActions } from '../src/engine/engine.ts';
 import { randomInt } from '../src/engine/rng.ts';
 import { randomRobotAction } from '../src/engine/robot.ts';
 import { loadGame, saveGame } from '../src/engine/save.ts';

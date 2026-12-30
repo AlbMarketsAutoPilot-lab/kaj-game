@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { cardEvery, GAME_LENGTHS, PROFILES, START_CONTINENTS } from '../src/engine/constants.ts';
 import { apply, createGame, currentPlayer, destinations, eligibleCards, legalActions, mapBusinesses } from '../src/engine/engine.ts';
 import { validateMap, walkingGroups } from '../src/engine/map.ts';
-import { robotAction, robotRound } from '../src/engine/normal-robot.ts';
+import { robotAction } from '../src/engine/normal-robot.ts';
 import { randomRobotAction } from '../src/engine/robot.ts';
 import { loadGame, saveGame } from '../src/engine/save.ts';
 import { stuckProblems, travelGroups, visaUnits } from '../src/engine/stuck-check.ts';
@@ -137,11 +137,9 @@ test('bus: Mongolia one way to Siberia or China West; Russia\'s +5 at once by bu
   assert.ok(!me.visitedAreas.includes('russia-west') && !me.visitedAreas.includes('russia-far-east'));
 });
 
-test('timing (owner, M2): a card every 5 land turns, robots scaled to 50 turns', () => {
+test('timing (owner, M2): a card every 5 land turns', () => {
   assert.equal(cardEvery(30), 3);
   assert.equal(cardEvery(50), 5);
-  assert.deepEqual([robotRound(10, 30), robotRound(18, 30)], [10, 18]);
-  assert.deepEqual([robotRound(10, 50), robotRound(18, 50)], [17, 30]);
 });
 
 // Plays a whole game with random robots; checks every card is drawn on a 5th land turn, never in

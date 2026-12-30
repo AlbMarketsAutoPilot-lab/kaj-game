@@ -31,8 +31,9 @@ an older one, the old one is shown ~~struck out~~.
 - Two players are never in the same area.
 - **Booked areas:** an area someone is travelling to is closed to everyone else until they land.
 - **Blocked:** a player with no move at all loses the turn ("blocked").
-- **Go home:** a player blocked for the 3rd turn in a row goes home, if at least one way out was
-  closed by money (not only by players in the way). Home is the start area, or the nearest free area
+- **Go home:** a player blocked by money for the 3rd turn in a row goes home. A turn counts if at least one way out was
+  closed by money (a visa or tour fee); a turn blocked only by players in the way starts the count again, a turn lost to a
+  card leaves it as it is. Home is the start area, or the nearest free area
   if someone stands there. Going home is free, with the normal arrival points. Nobody is ever
   eliminated.
 - **[2.7] Going home gives +2**, every time (also after the 3rd wrong quiz answer, section 4, and also when
@@ -94,7 +95,8 @@ an older one, the old one is shown ~~struck out~~.
   Canada +5). Its other parts still give +1 each when first visited.
 - **Hitchhiking** (secret, never shown): a car stops only if the Backpacker arrived in Mexico on an
   even round. If none stops, nothing happens and the player moves another way. **[Owner, 2026-12-30]** One try per visit: the
-  button comes back only after the Backpacker has left Mexico and come back.
+  button comes back only after the Backpacker has left Mexico and come back. If a car stops but the visa test is failed, the
+  Backpacker may hitchhike again on the next turn, as every other trip can be tried again after a failed test.
 - **Challenges on trips:** on each travel turn a player may play one challenge (flags, capitals,
   continents, neighbours, bigger country, currency): right +1, wrong −1. Never obligatory, and not
   offered with 0 points. The Nomad gets none, except on its boss's turns (section 5).
@@ -177,7 +179,8 @@ test next turn (read 6 facts, 3 questions, 2 right to pass), Luxury granted at o
 - **Going home** is free: no test, no visa.
 
 **[Owner, 2026-12-30] Skip Turn:** a player who could move may stay and do nothing. The area stays closed to the others, and
-event cards still come every 3rd turn. Never two turns in a row, never right after a turn lost to a card, never on a trip.
+event cards still come every 3rd turn. Never two turns in a row, never right after a turn lost to a card, never on a trip. A
+hitchhike that finds no car is not a move, so it doesn't change this.
 Robots never skip (the effect on fairness is not measured).
 
 ## 7. Businesses

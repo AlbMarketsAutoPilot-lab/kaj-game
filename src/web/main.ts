@@ -4,7 +4,7 @@
 
 import { BUSINESS_PRICE, cardEvery, CHALLENGE_POINTS, SETUP_LENGTHS, CONTINENT_BONUS, VISA_TEST_FACTS, VISA_TEST_PASS, POINTS_NOMAD_BONUS, POINTS_NOMAD_TRIP, POINTS_NEW_AREA, POINTS_NEW_CONTINENT, POINTS_WONDER, WELCOME_BONUS, GO_HOME_POINTS, GO_HOME_TURNS, MOST_BUSINESS_POINTS_BONUS, MOST_WONDERS_BONUS, QUIZ_TRIES, ROUTE_KINDS, bigCountryReward, ownsNoBusiness, KRISANN_BIG_COUNTRY_EXTRA, KRISANN_PLANE_PRICE, canRide, TICKET_BUSINESS, TICKET_PRICE, ticketPrice, TOUR_FEE, travelTurns, VISA_PRICE } from '../engine/constants.ts';
 import {
-  apply, blockedByMoney, continentReward, citizenAreas, citizenshipOf, needsVisaTest, visaOwner, bookedBy, businessAt, canPayAfterQuiz, destinations, businessValue, businessCount, mostBusinessPointsBonus, mostWondersBonus, wonderCount, createGame, currentPlayer, entryFees, feeTotal, finalScore, homeFor, hitchTried, landTurnsToCard, legalActions, nomadAlert, skipBlock } from '../engine/engine.ts';
+  apply, blockedByMoney, continentReward, citizenAreas, citizenshipOf, needsVisaTest, visaOwner, bookedBy, businessAt, canPayAfterQuiz, destinations, businessPoints, businessCount, mostBusinessPointsBonus, mostWondersBonus, wonderCount, createGame, currentPlayer, entryFees, feeTotal, finalScore, homeFor, hitchTried, landTurnsToCard, legalActions, nomadAlert, skipBlock } from '../engine/engine.ts';
 import { robotAction } from '../engine/normal-robot.ts';
 import { loadGame, saveGame } from '../engine/save.ts';
 import type { Action, Area, BusinessKind, Reward, Challenge, ChallengeResult, ChallengeType, Continent, Deck, DrawnCard, GameState, NomadAlert, Payment, Player, Profile, RobotLevel, RouteKind, SeatKind } from '../engine/types.ts';
@@ -208,6 +208,8 @@ let shownPlayer: number | null = null;
 // The open popup menu of a drawn prop, and the zoomed view of the area map (kept while the
 // player's area stays the same).
 let popup: { kind: PopupKind; area: string } | null = null;
+let drawnPopup: { kind: PopupKind; area: string } | null = null; // the one on the screen now
+let modalUp = false; // a popup covers the board
 let camera: { focus: string; box: Box } | null = null;
 
 // ---------- small DOM helpers ----------
@@ -303,7 +305,7 @@ function renderStart(): void {
       // Audit 2.13: an answer popup that was open when the app closed comes back.
       answered = readAnswered(state);
       // Step 2.12 J6: Halfway and the last five turns are not shown again when their round has passed.
-      for (const m of milestones(state.totalRounds)) if (state.round > m.round) for (const k of [m.key, ...state.players.map((p) => `${m.key}-${p.seat}`)]) seenCards.add(k);
+      for (const m of milestones(state.totalRounds)) if (state.round > m.round) for (const p of state.players) seenCards.add(`${m.key}-${p.seat}`);
       render();
     })
     : null;
@@ -648,6 +650,7 @@ function act(action: Action): void {
   const offer = state.offer;
   const before = state;
   state = apply(state, gameMap, action);
+  if (state.phase === 'finished') recordWins(state); // audit S2: at once, not only when the winner popup shows
   const after = state.players[mover.seat];
   // Every new area of a person puts its postcard in the album.
   const newCards = collectCards(state.players.flatMap((p, i) => (p.kind === 'human' ? p.visitedAreas.filter((a) => !before.players[i].visitedAreas.includes(a)) : [])));
@@ -765,7 +768,8 @@ function act(action: Action): void {
 // A person's own move: footsteps, a plane, a ship, a train, or coins for buying a business (task 14C).
 // Answers, cards, money from others and the end of the game sound with their popups.
 function moveSound(action: Action, bought: boolean): void {
-  if (bought) play('coins');
+  if (action.type === 'buyCitizenship') play('citizenship');
+  else if (bought) play('coins');
   else if (action.type === 'walk') play('walk');
   else if (action.type === 'board') play(TRAVEL_WORDS[action.kind].sound);
 }
@@ -892,7 +896,7 @@ function scoreDetail(s: GameState, seat: number): string {
   const owned = businessCount(s.businesses, seat);
   const most = mostBusinessPointsBonus(s.businesses, seat);
   const wonders = mostWondersBonus(s.players, s.businesses, seat);
-  return [plural(p.points, 'Travel Point'), plural(businessValue(s, seat), 'Business Point'),
+  return [plural(p.points, 'Travel Point'), plural(businessPoints(s.businesses, seat), 'Business Point'),
     ...(most ? [`${most} for the most Business Points`] : []), ...(wonders ? [`${wonders} for the most wonders`] : [])].join(' + ')
     + `; ${owned === 1 ? '1 business' : `${owned} businesses`}, ${plural(wonderCount(s.businesses, p), 'wonder')}`;
 }
@@ -1072,11 +1076,11 @@ function wonderPoster(s: GameState, me: Player, actions: Action[], seen: () => v
     el('div', { className: 'row' }, ...buttons)));
 }
 
-// Halfway and the last five turns (owner's request): one popup each per game. Rounds 16 and 26
+// Halfway and the last five turns (owner's request): one popup each per person and game. Rounds 16 and 26
 // of 30; 26 and 46 of 50 (task M4); 51 and 96 of 100 (step 2.12 J5).
 const milestones = (total: number) => [
   { key: 'milestone-half', round: total / 2 + 1, title: '🧭 Halfway there!', text: `Half of your journey is already behind you: ${total / 2} more turns to go. Think about where you still want to go!` },
-  { key: 'milestone-last', round: total - 4, title: '⏳ The last five turns!', text: 'These are the last five turns of the journey. Make them count: new areas, wonders and the continents you still need!' },
+  { key: 'milestone-last', round: total - 4, title: '⏳ The last five turns!' }, // its content: lastFiveBox
 ];
 
 // ---------- postcards (owner, 2026-12-30) ----------
@@ -1317,6 +1321,10 @@ function render(): void {
   // The popup over the board (task 14 B2): main events show here, the right side is for info.
   let modal = renderModal(s, actions, isRobot);
   if (modal || atlas) mapNote = null; // the map's note never covers a popup (owner, 2026-12-30)
+  if (modal && worldFull) { worldFull = false; worldView = null; } // audit S3: the big map never hides a popup
+  modalUp = modal !== null;
+  const scrolled = popup && popup === drawnPopup ? app.querySelector('.popup')?.scrollTop ?? 0 : 0;
+  drawnPopup = popup;
   // The pause after a closed popup: the board shows, and taps wait until the next popup opens.
   clearTimeout(pauseTimer);
   if (modal && Date.now() < pauseUntil) {
@@ -1372,6 +1380,7 @@ function render(): void {
         side)),
       atlas && s.phase !== 'chooseStart' ? atlasPopup(s, atlas.area, atlas.more) : '',
       modal ? modal.node : '');
+    if (scrolled) app.querySelector('.popup')?.scrollTo(0, scrolled); // audit S7: a redraw keeps the place in the list
   }
 
   // Robots wait while a popup is open, so nothing is missed.
@@ -1408,7 +1417,7 @@ function renderChips(s: GameState): HTMLElement {
     const chip = el('button', { className: 'chip' + (p === me && s.phase !== 'finished' ? ' active' : '') + (shownPlayer === seat ? ' open' : ''), title: 'Show details' },
       dot(seat), ` ${shortOf(seat)} `, s.phase === 'finished' ? '' : '🚶', el('b', { textContent: String(points) }),
       // Owner (step 2.12 J6): points + businesses = their total; the most-businesses bonus only in the final ranking.
-      businessValue(s, seat) && s.phase !== 'finished' ? pointsWithBusiness(p.points, businessValue(s, seat)).slice(String(p.points).length) : '');
+      businessPoints(s.businesses, seat) && s.phase !== 'finished' ? pointsWithBusiness(p.points, businessPoints(s.businesses, seat)).slice(String(p.points).length) : '');
     chip.style.borderColor = colourOf(seat);
     chip.addEventListener('click', () => { shownPlayer = shownPlayer === seat ? null : seat; render(); });
     return chip;
@@ -1424,7 +1433,7 @@ function playerCard(s: GameState, seat: number): HTMLElement {
       button('✕', () => { shownPlayer = null; render(); })),
     el('div', { className: 'points', textContent: s.phase === 'finished'
       ? plural(finalScore(s, p), 'point')
-      : `🚶 ${plural(p.points, 'Travel Point')}${businessValue(s, seat) ? ` + 🏢 ${plural(businessValue(s, seat), 'Business Point')}` : ''}` }),
+      : `🚶 ${plural(p.points, 'Travel Point')}${businessPoints(s.businesses, seat) ? ` + 🏢 ${plural(businessPoints(s.businesses, seat), 'Business Point')}` : ''}` }),
     el('div', { className: 'small', textContent: `📍 ${area}${p.home ? ` · 🏠 Home: ${areaById.get(p.home)!.name}` : ''}` }),
     el('div', { className: 'small', textContent: p.citizenship
       ? `🛂 Citizen of ${citizenshipName(p.citizenship)}${p.bought ? ` and ${citizenshipName(p.bought)}` : ''}`
@@ -1704,9 +1713,8 @@ function feeLabel(s: GameState, to: string): string {
 }
 
 // Who gets the ticket from this airport or port: " (to the Backpacker's airline)".
-function ticketTo(s: GameState, kind: RouteKind): string {
-  const me = currentPlayer(s);
-  const business = businessAt(s, me.area!, TICKET_BUSINESS[kind]);
+function ticketTo(s: GameState, kind: RouteKind, me = currentPlayer(s), area = me.area!): string {
+  const business = businessAt(s, area, TICKET_BUSINESS[kind]);
   if (business?.owner === undefined || business.owner === null) return '';
   return business.owner === me.seat ? ' (to yourself)' : ` (to ${nameOf(business.owner)})`;
 }
@@ -1738,12 +1746,13 @@ function renderVisaTest(box: HTMLElement, s: GameState, who: HTMLElement): void 
     // Audit 2.13: a short intro (the rule was told just before), and "I'm ready" always on screen at the bottom.
     box.append(el('h2', {}, who, `: visa test for ${where}`),
       el('p', { className: 'small', textContent: 'Read your notes. The questions are about them. Take your time!' }),
+      storedClock(visaClockKey(s)) === null ? '' : readyText(s),
       // Owner (step 2.13): a big country's notes are about the whole country.
       studyNotebook(key, areaById.get(test.to)!.bigCountry ?? where, test.study, test.questions.length),
       el('div', { className: 'row stick ready' }, button('📖 I\'m ready', ready)));
   } else {
     box.append(el('h2', {}, who, `: question ${n + 1} of ${test.questions.length}`),
-      el('p', { textContent: `Ready? You have ${EXAM_SECONDS} seconds after you tap Start.` }),
+      readyText(s),
       el('div', { className: 'row' }, button('▶ Start', ready)));
   }
 }
@@ -1774,6 +1783,27 @@ function visaRule(s: GameState, me: GameState['players'][number], to: string): s
   return `🛂 ${who} is a citizen of ${country}. Read ${VISA_TEST_FACTS} notes and answer 3 questions. ${VISA_TEST_PASS} or 3 right: ${yes}. Fewer: you pay nothing, but your turn ends.`;
 }
 
+// The clock of the visa test's present question.
+function visaClockKey(s: GameState): string {
+  const n = s.visa!.answers.length;
+  return `visaAnswer-${s.round}-${currentPlayer(s).seat}-${s.visa!.questions[n].text}-${n}`;
+}
+// Audit S1: "Ready?" tells the time that is really left when the question's clock already runs (the app was closed during it).
+function readyText(s: GameState): HTMLElement {
+  const p = el('p');
+  const deadline = storedClock(visaClockKey(s));
+  const show = () => {
+    const left = deadline === null ? EXAM_SECONDS : Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+    p.textContent = deadline === null ? `Ready? You have ${EXAM_SECONDS} seconds after you tap Start.`
+      : left > 0 ? `The clock of this question is already running: ${plural(left, 'second')} left.` : 'The time for this question is over.';
+    return left;
+  };
+  if (show() > 0 && deadline !== null) {
+    const id = window.setInterval(() => { if (!p.isConnected || show() === 0) clearInterval(id); }, 500);
+  }
+  return p;
+}
+
 // One visa test question, 15 seconds. Time out = wrong answer.
 function renderVisaQuestion(box: HTMLElement, s: GameState, who: HTMLElement): void {
   const test = s.visa!;
@@ -1785,7 +1815,7 @@ function renderVisaQuestion(box: HTMLElement, s: GameState, who: HTMLElement): v
     el('p', { textContent: q.text }),
     el('div', { className: 'row' }, ...q.options.map((o, i) => button(o, () => act({ type: 'visaAnswer', choice: i as 0 | 1 })))),
     clock);
-  startCountdown(`visaAnswer-${s.round}-${currentPlayer(s).seat}-${q.text}-${n}`, left, clock, () => act({ type: 'visaAnswer', choice: (1 - q.correct) as 0 | 1 }));
+  startCountdown(visaClockKey(s), left, clock, () => act({ type: 'visaAnswer', choice: (1 - q.correct) as 0 | 1 }));
 }
 
 function renderBigCountries(me: GameState['players'][number]): HTMLElement {
@@ -1925,6 +1955,14 @@ function startCountdown(key: string, seconds: number, clock: HTMLElement, onTime
       onTimeout();
     }
   };
+  // Audit S1: the time may be over already (the app was closed during the question). The answer then waits until this
+  // screen is drawn: given at once, the old question was drawn over the next one.
+  if (Date.now() >= deadline) {
+    secs.textContent = '⏱️ 0 s';
+    bar.style.width = '0%';
+    quizTimer = window.setTimeout(tick, 0);
+    return;
+  }
   tick();
   if (!done) id = quizTimer = window.setInterval(tick, 250);
 }
@@ -2166,10 +2204,10 @@ function renderModal(s: GameState, actions: Action[], isRobot: boolean): Modal |
   const me = currentPlayer(s);
   const wrap = (content: HTMLElement, cls = '') => el('div', { className: 'modal-back' }, el('div', { className: `modal card ${cls}` }, content));
   // Closing a popup gives the next one a pause (POPUP_PAUSE_MS).
-  const ok = (onClick: () => void, text = 'OK') => {
+  const ok = (onClick: () => void, text = 'OK', cls = 'row') => {
     const b = button(text, () => { pauseNext(); onClick(); });
     b.className = 'primary';
-    return el('div', { className: 'row' }, b);
+    return el('div', { className: cls }, b);
   };
   if (hitched) {
     const h = hitched;
@@ -2244,7 +2282,7 @@ function renderModal(s: GameState, actions: Action[], isRobot: boolean): Modal |
       ...h.lines.slice(1).map((t) => el('p', { textContent: t })),
       news.length ? el('ul', {}, ...news.map((t) => el('li', { textContent: t }))) : '',
       h.lines.length ? '' : el('p', { className: 'small', textContent: `You have ${plural(p.points, 'Travel Point')}.` }),
-      ok(end, '✔ End turn'))) };
+      ok(end, '✔ End turn', 'row foot'))) };
   }
   // Money for people: a gold popup per person (never for a robot).
   if (celebrations.length > 0 && (newsNow || !isRobot || s.phase === 'finished')) {
@@ -2459,13 +2497,13 @@ function renderModal(s: GameState, actions: Action[], isRobot: boolean): Modal |
   }
   // Halfway and the last five turns, on a person's turn.
   if (s.phase === 'play' && !isRobot && me.kind === 'human') {
-    // The last five turns: one popup for each person, with their own place and tip.
-    const due = milestones(s.totalRounds).map((m) => (m.key === 'milestone-last' ? { ...m, key: `${m.key}-${me.seat}` } : m)).filter((m) => s.round >= m.round && !seenCards.has(m.key));
+    // One popup for each person; the last five turns with their own place and tip.
+    const due = milestones(s.totalRounds).map((m) => ({ ...m, key: `${m.key}-${me.seat}` })).filter((m) => s.round >= m.round && !seenCards.has(m.key));
     if (due.length > 0) {
       const m = due[due.length - 1];
       return { turn: false, node: wrap(el('div', { className: 'milestone' },
         el('h2', { className: 'big-title', textContent: m.title }),
-        ...(m.key.startsWith('milestone-last') ? lastFiveBox(s, me) : [el('p', { textContent: m.text })]),
+        ...(m.key.startsWith('milestone-last') ? lastFiveBox(s, me) : [el('p', { textContent: m.text ?? '' })]),
         el('p', { className: 'small', textContent: `Round ${s.round} of ${s.totalRounds}.` }),
         ok(() => { for (const x of due) seenCards.add(x.key); render(); }, "Let's go!")), 'gold'), sound: 'milestone', soundKey: m.key };
     }
@@ -2498,8 +2536,12 @@ function renderModal(s: GameState, actions: Action[], isRobot: boolean): Modal |
       el('div', { className: 'row' }, yes, note.skip ? button('Cancel', shut) : '')), 'event') };
   }
   if (selling && !isRobot && s.phase === 'play' && !actions.some((a) => a.type === 'blocked' || a.type === 'goHome')) {
-    return { turn: false, node: wrap(el('div', {}, el('h2', { textContent: '💰 Sell a business' }), el('p', {}, ...rich(SALE_RULE)),
-      el('div', { className: 'row' }, ...saleButtons(actions), button('Cancel', () => { selling = false; render(); })))) };
+    return { turn: false, node: wrap(el('div', {},
+      // Audit S5: the list can be long, so ✕ is at its top and Cancel always in view.
+      el('div', { className: 'row spread' }, el('h2', { textContent: '💰 Sell a business' }), button('✕', () => { selling = false; render(); })),
+      el('p', {}, ...rich(SALE_RULE)),
+      el('div', { className: 'row' }, ...saleButtons(actions)),
+      el('div', { className: 'row foot' }, button('Cancel', () => { selling = false; render(); })))) };
   }
   // The Business's 2nd citizenship (step 2.6), in a popup (owner's request).
   if (citizenPopup && !isRobot && s.phase === 'play') {
@@ -2771,6 +2813,7 @@ function attachZoom(root: SVGSVGElement, k: number, cam: { box: Box }, onZoom?: 
   });
   root.addEventListener('pointermove', (e) => {
     if (!pts.has(e.pointerId) || !start) return;
+    if (e.pointerType === 'mouse' && e.buttons === 0) { end(e); return; } // audit S12: the button was let go outside the map
     pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
     const p = [...pts.values()];
     const u = unit();
@@ -2928,6 +2971,7 @@ function renderAreaView(s: GameState, isRobot: boolean): HTMLElement {
   const citizen = s.players.find((p) => citizenAreas(p).includes(focus));
   // Each prop inside its own area, or a port in the sea next to it, never over another area
   // (owner, M5: Portugal's port over Spain looked like Spain's): see propSpots.
+  const hiker = (myTurn ? me : reader(s) ?? me).profile === 'backpacker'; // as in the car's popup (audit S4)
   const kinds = ([...(here.wonder ? ['wonder'] : []), ...(citizen ? ['citizen'] : []),
     ...(['airport', 'port', 'station', 'bus', 'car'] as const).filter((kind) => hasRoute(focus, kind))]) as PropKind[];
   const spot = propSpots(geo, focus, kinds, P, k);
@@ -2943,7 +2987,7 @@ function renderAreaView(s: GameState, isRobot: boolean): HTMLElement {
           && [[hx, hy], ...[...spot].filter(([other]) => other !== kind).map(([, at]) => at)].every(([ox, oy]) => Math.abs(ox - sx) > P * 0.6 || Math.abs(oy - y) > P * 0.75);
       };
       const left = !free(1) && free(-1);
-      prop.append(forSale(left, left && kind === 'car' && me.profile === 'backpacker' ? 7 : 0)); // clear of the hitchhiker
+      prop.append(forSale(left, left && kind === 'car' && hiker ? 7 : 0)); // clear of the hitchhiker
     }
     d.labels.append(place(prop, x, y, size, title, open(kind)));
   };
@@ -2954,7 +2998,6 @@ function renderAreaView(s: GameState, isRobot: boolean): HTMLElement {
   if (hasRoute(focus, 'station')) put('station', station(owner('train')), P, 'Station');
   if (hasRoute(focus, 'bus')) put('bus', busStop(owner('bus')), P, 'Bus stop');
   // The car (task 19): a Backpacker sees a hitchhiker, never a rental.
-  const hiker = me.profile === 'backpacker';
   if (hasRoute(focus, 'car')) put('car', carRental(owner('car'), hiker), P, hiker ? 'Hitchhike' : 'Car rental');
   visitedDots(d, s, focus, hx, hy + P * 0.75, fs * 0.32);
 
@@ -3039,16 +3082,18 @@ type PopupKind = RouteKind | 'wonder' | 'citizen';
 const PROP_BUSINESS: Record<Exclude<PopupKind, 'citizen'>, BusinessKind> = { wonder: 'tours', airport: 'airline', port: 'ferry', station: 'train', bus: 'bus', car: 'car' };
 
 function renderPopup(s: GameState, p: { kind: PopupKind; area: string }, myTurn: boolean): HTMLElement {
-  const me = currentPlayer(s);
+  // Audit S4: on a robot's turn, "you" is the person who reads.
+  const me = myTurn ? currentPlayer(s) : reader(s) ?? currentPlayer(s);
+  const here = myTurn && me.area === p.area;
   const area = areaById.get(p.area)!;
-  const actions = myTurn && me.area === p.area ? legalActions(s, gameMap) : [];
+  const actions = here ? legalActions(s, gameMap) : [];
   const close = button('✕', () => { popup = null; render(); });
   const box = el('div', { className: 'popup card' });
   const buyButton = (kind: BusinessKind) => {
     const buy = actions.find((a) => a.type === 'buy' && a.business === kind);
     if (buy) return button(`${BUSINESS_ICON[kind]} Buy for ${plural(BUSINESS_PRICE[kind], 'Travel Point')}`, () => act(buy));
     // Owner (2026-12-30): for sale, but too few points: a dimmed button says so.
-    const poor = myTurn && me.area === p.area && businessAt(s, p.area, kind)?.owner === null && !ownsNoBusiness(me.profile) && me.points < BUSINESS_PRICE[kind];
+    const poor = here && businessAt(s, p.area, kind)?.owner === null && !ownsNoBusiness(me.profile) && me.points < BUSINESS_PRICE[kind];
     if (!poor) return '';
     const no = button(`Not enough Travel Points (you need ${BUSINESS_PRICE[kind]})`, () => {});
     no.disabled = true;
@@ -3081,15 +3126,15 @@ function renderPopup(s: GameState, p: { kind: PopupKind; area: string }, myTurn:
   }
 
   const kind: RouteKind = p.kind;
-  if (kind === 'car') return carPopup(s, p.area, actions, close, box, businessLine, buyButton);
+  if (kind === 'car') return carPopup(s, me, here, p.area, actions, close, box, businessLine, buyButton);
   const price = me.profile ? ticketPrice(me.profile, kind) : null;
   const turns = me.profile ? travelTurns(me.profile, kind, true) : 0;
   const slowTurns = me.profile ? travelTurns(me.profile, kind, false) : 0;
   const noRide = me.profile !== null && !canRide(me.profile, kind);
-  const dests = me.profile && me.area === p.area ? destinations(gameMap, p.area, kind, me.profile) : routeEnds(p.area, kind);
+  const dests = me.profile && here ? destinations(gameMap, p.area, kind, me.profile) : routeEnds(p.area, kind);
   box.append(el('div', { className: 'row spread' }, el('h3', { textContent: `${VEHICLE[kind]} ${capital(TRAVEL_WORDS[kind].place)} in ${area.name}` }), close),
     el('p', { className: 'small', textContent: noRide ? `${NO_RIDE[kind]}; you may still buy the ticket booth.`
-      : `${price === null ? `Backpacker: you travel only with the quiz, ${turnsWord(slowTurns)}.` : `Ticket ${plural(price, 'Travel Point')}${ticketTo(s, kind)}: ${turnsWord(turns)}. The free quiz is slower: ${turnsWord(slowTurns)}.`} A wrong quiz answer uses the turn.` }),
+      : `${price === null ? `Backpacker: you travel only with the quiz, ${turnsWord(slowTurns)}.` : `Ticket ${plural(price, 'Travel Point')}${ticketTo(s, kind, me, p.area)}: ${turnsWord(turns)}. The free quiz is slower: ${turnsWord(slowTurns)}.`} A wrong quiz answer uses the turn.` }),
     businessLine(TICKET_BUSINESS[kind]),
     el('div', { className: 'row' }, buyButton(TICKET_BUSINESS[kind])));
   const warning = lastTryWarning(s, plainActions(actions));
@@ -3104,11 +3149,11 @@ function renderPopup(s: GameState, p: { kind: PopupKind; area: string }, myTurn:
     name.addEventListener('click', () => { detailArea = to; render(); });
     list.append(el('div', { className: 'dest' + (detailArea === to ? ' picked' : '') },
       name,
-      el('span', { className: 'small', textContent: `${t.continent}${gain ? gainLabel(s, gain, t) : ''}${me.area === p.area ? feeLabel(s, to) : ''}` }),
+      el('span', { className: 'small', textContent: `${t.continent}${gain ? gainLabel(s, gain, t) : ''}${here ? feeLabel(s, to) : ''}` }),
       el('span', { className: 'row' },
         board ? button(`Pay ${price}`, () => go(board)) : '',
         quiz ? button('Quiz (free)', () => go(quiz)) : '',
-        !board && !quiz && me.area === p.area ? el('span', { className: 'small', textContent: closedReason(s, to) }) : '')));
+        !board && !quiz && here ? el('span', { className: 'small', textContent: closedReason(s, to) }) : '')));
   }
   box.append(list);
   return box;
@@ -3117,23 +3162,23 @@ function renderPopup(s: GameState, p: { kind: PopupKind; area: string }, myTurn:
 // The car's popup (task 19). Nomad, Business and Luxury rent a car (no quiz); the Backpacker
 // only ever sees hitchhiking, and is never told when a car stops.
 function carPopup(
-  s: GameState, areaId: string, actions: Action[], close: HTMLElement, box: HTMLElement,
+  s: GameState, me: Player, here: boolean, areaId: string, actions: Action[], close: HTMLElement, box: HTMLElement,
   businessLine: (kind: BusinessKind) => HTMLElement | string, buyButton: (kind: BusinessKind) => HTMLElement | string,
 ): HTMLElement {
-  const me = currentPlayer(s);
   const area = areaById.get(areaId)!;
   const hiker = me.profile === 'backpacker';
   const price = me.profile ? ticketPrice(me.profile, 'car') : null;
   const turns = me.profile ? travelTurns(me.profile, 'car', price !== null) : 1;
-  const dests = me.profile && me.area === areaId ? destinations(gameMap, areaId, 'car', me.profile) : routeEnds(areaId, 'car');
+  const dests = me.profile && here ? destinations(gameMap, areaId, 'car', me.profile) : routeEnds(areaId, 'car');
   const tried = me.area === areaId && hitchTried(me);
   box.append(el('div', { className: 'row spread' }, el('h3', { textContent: hiker ? `👍 Hitchhiking in ${area.name}` : `🚗 Car rental in ${area.name}` }), close),
-    el('p', { className: 'small', textContent: hiker
+    // Audit S9: after a try without luck, this note stands in place of the invitation.
+    tried && hiker ? el('p', { className: 'note', textContent: '👍 No car stopped here this time. Walk on to another area.' })
+    : el('p', { className: 'small', textContent: hiker
       ? `Want to try to hitchhike, so you can see all of the USA or Canada? Raise your thumb: if a car stops, you ride for free (${plural(turns, 'travel turn')}) and get all of the USA's or Canada's points (+${bigCountryReward(me.profile, 3)}) at once. If none stops, you walk on.`
       : `Want to rent a car to see all of the USA or Canada? ${plural(price ?? 0, 'Travel Point')}, no quiz, ${plural(turns, 'travel turn')}: all of the USA's or Canada's points (+${bigCountryReward(me.profile, 3)}) at once; its other parts still give +1 each.` }),
     businessLine('car'),
     el('div', { className: 'row' }, buyButton('car')));
-  if (tried) box.append(el('p', { className: 'note', textContent: '👍 No car stopped here this time. Walk on to another area.' }));
   const list = el('div', { className: 'dests' });
   for (const to of dests) {
     const t = areaById.get(to)!;
@@ -3145,11 +3190,11 @@ function carPopup(
     name.addEventListener('click', () => { detailArea = to; render(); });
     list.append(el('div', { className: 'dest' + (detailArea === to ? ' picked' : '') },
       name,
-      el('span', { className: 'small', textContent: `${t.continent}${gain ? gainLabel(s, gain, t) : ''}${me.area === areaId ? feeLabel(s, to) : ''}` }),
+      el('span', { className: 'small', textContent: `${t.continent}${gain ? gainLabel(s, gain, t) : ''}${here ? feeLabel(s, to) : ''}` }),
       el('span', { className: 'row' },
         board ? button(`Rent for ${price}`, () => go(board)) : '',
         thumb ? button('👍 Try to hitchhike', () => go(thumb)) : '',
-        !board && !thumb && me.area === areaId && !tried ? el('span', { className: 'small', textContent: closedReason(s, to) }) : '')));
+        !board && !thumb && here && !tried ? el('span', { className: 'small', textContent: closedReason(s, to) }) : '')));
   }
   box.append(list);
   return box;
@@ -3290,7 +3335,7 @@ function waysTo(s: GameState, id: string): HTMLElement[] {
   const from = me?.area ?? me?.travel?.to;
   if (!me?.profile || !from || s.phase !== 'play') return [];
   const name = s.players.filter((p) => p.kind === 'human').length > 1 ? `${nameOf(me.seat)}: ` : '';
-  if (from === id) return [el('p', {}, el('strong', { textContent: `${name}${me.area ? 'you are here.' : 'you are on the way here.'}` }))];
+  if (from === id) return [el('p', {}, el('strong', { textContent: `${name}${me.area ? 'you are here.' : 'you are on the way here.'}`.replace(/^y/, 'Y') }))];
   const wait = me.area ? 0 : me.travel!.turnsLeft;
   const walk = fastestWay(gameMap, me.profile, from, id, 'walk');
   const quiz = fastestWay(gameMap, me.profile, from, id, 'quiz');
@@ -3347,7 +3392,8 @@ function notVisited(p: Player, c: string): { left: number; names: string[] } {
 
 function areaLines(s: GameState, id: string): string[] {
   const a = areaById.get(id)!;
-  const me = currentPlayer(s);
+  const me = reader(s) ?? currentPlayer(s); // audit S4: the person who reads, also on a robot's turn
+  const who = s.players.filter((p) => p.kind === 'human').length > 1 ? `${nameOf(me.seat)}, ` : '';
   const routes = (kind: RouteKind) => routeEnds(id, kind).map((t) => areaById.get(t)!.name);
   const parts = a.bigCountry ? gameMap.areas.filter((x) => x.bigCountry === a.bigCountry) : [];
   const total = gameMap.areas.filter((x) => x.continent === a.continent).length;
@@ -3355,9 +3401,9 @@ function areaLines(s: GameState, id: string): string[] {
   return [
     `${a.continent} · 🌍 visit all ${total} areas of ${a.continent}: +${continentReward(gameMap, a.continent)}`,
     // Owner (step 2.13): only when 5 or fewer areas are left.
-    me.profile && todo.left > 0 && todo.left <= 5 ? `Still to visit in ${a.continent}: ${todo.names.join(', ')}` : '',
+    me.profile && todo.left > 0 && todo.left <= 5 ? `${who ? `${nameOf(me.seat)}, still` : 'Still'} to visit in ${a.continent}: ${todo.names.join(', ')}` : '',
     a.wonder ? `🏛️ ${capital(WONDER_NAME[id] ?? 'a wonder')}: the first visit gives +1 extra point` : '',
-    a.bigCountry ? `🧩 Part of ${a.bigCountry}: ${me.profile ? `you have visited ${parts.filter((x) => me.visitedAreas.includes(x.id)).length}/${parts.length} parts` : `${parts.length} parts`}` : '',
+    a.bigCountry ? `🧩 Part of ${a.bigCountry}: ${me.profile ? `${who}you have visited ${parts.filter((x) => me.visitedAreas.includes(x.id)).length}/${parts.length} parts` : `${parts.length} parts`}` : '',
     routes('airport').length ? `✈️ Airport: flights to ${routes('airport').join(', ')}` : '',
     routes('port').length ? `⚓ Port: ships to ${routes('port').join(', ')}` : '',
     routes('station').length ? `🚆 Station: trains to ${routes('station').join(', ')} (not for Luxury)` : '',
@@ -3455,6 +3501,21 @@ window.addEventListener('resize', () => {
 // game asks in its own popup, over any other popup. "Leave" opens kaj://leave, which closes the app;
 // a second back press closes the question.
 let leaveBox: HTMLElement | null = null;
+// Audit S6: the back button first closes what the player opened. Tells if there was something to close.
+function closeTop(): boolean {
+  if (peekContinent) peekContinent = null;
+  else if (actionNote || selling || citizenPopup || pendingProfile || pendingFees) { actionNote = null; pendingFees = null; selling = false; citizenPopup = false; pendingProfile = null; }
+  else if (pickedStart) { pickedStart = null; detailArea = null; }
+  else if (modalUp) return false; // a popup of the game itself: it waits for its own button
+  else if (atlas) atlas = null;
+  else if (worldFull) { worldFull = false; worldView = null; }
+  else if (popup) popup = null;
+  else if (confirmWalk) confirmWalk = null;
+  else if (state?.phase === 'chooseStart' && zoom) { zoom = null; detailArea = null; }
+  else return false;
+  render();
+  return true;
+}
 function closeLeave(): void {
   leaveBox?.remove();
   leaveBox = null;
@@ -3462,7 +3523,8 @@ function closeLeave(): void {
 (window as Window & { kajBack?: () => void }).kajBack = () => {
   if (leaveBox) return closeLeave();
   if (overlay) return closeOverlay(); // step 2.10: a passport or the records close first
-  if (legalOpen) return renderStart();
+  if (legalOpen || app.querySelector('.new-game')) return renderStart();
+  if (state && closeTop()) return;
   const stay = button('Stay', closeLeave);
   stay.className = 'primary';
   leaveBox = el('div', { className: 'modal-back leave' },

@@ -37,7 +37,7 @@ function startMusic(): void {
 }
 
 export function play(name: SoundName): void {
-  if (off) return;
+  if (off || document.hidden) return; // robots go on in a hidden tab, without sound
   audio(name)?.play().catch(() => { /* blocked or unsupported: stay silent */ });
 }
 

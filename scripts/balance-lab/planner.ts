@@ -51,7 +51,7 @@ function arrive(map: GameMap, me: Player, s: Sim, to: string, byBus: boolean): [
   return [gain, n];
 }
 
-function steps(state: GameState, map: GameMap, me: Player, s: Sim, reserve: number, p: number, first: boolean): Step[] {
+function steps(state: GameState, map: GameMap, me: Player, s: Sim, reserve: number, p: number): Step[] {
   const out: Step[] = [];
   const fees = (to: string) => feeTotal(entryFees(state, { ...me, area: s.area }, s.area, to));
   for (const to of areaById(map, s.area).neighbours) {
@@ -108,7 +108,7 @@ function frontier(map: GameMap, s: Sim): number {
 function best(state: GameState, map: GameMap, me: Player, s: Sim, depth: number, turnsLeft: number, reserve: number, p: number): number {
   if (depth === 0 || turnsLeft <= 0) return frontier(map, s);
   let top = frontier(map, s) * GAMMA;
-  for (const st of steps(state, map, me, s, reserve, p, false)) {
+  for (const st of steps(state, map, me, s, reserve, p)) {
     if (st.turns > turnsLeft) continue;
     const d = Math.pow(GAMMA, st.turns);
     top = Math.max(top, d * (st.gain + best(state, map, me, st.sim, depth - 1, turnsLeft - st.turns, reserve, p)));
@@ -130,7 +130,7 @@ export function planAction(state: GameState, map: GameMap, seed: number, level: 
   };
   const turnsLeft = state.totalRounds - state.round + 1;
   let choice: Action | null = null, bestValue = -Infinity;
-  for (const st of steps(state, map, me, s, settings.reserve, settings.accuracy, true)) {
+  for (const st of steps(state, map, me, s, settings.reserve, settings.accuracy)) {
     let action: Action | undefined;
     if (st.kind === 'walk') action = legal.find((a) => a.type === 'walk' && a.to === st.to);
     else {

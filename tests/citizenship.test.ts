@@ -297,3 +297,14 @@ test('step 2.12c: every challenge but flags has a study line with its right answ
     for (const q of questions) assert.ok(!flags.has(q.id!), q.text);
   }
 });
+
+// Audit B4 (owner, 2026-12-30): taking the free 2nd citizenship is not a move, so the count towards "go home" stays.
+test('the 2nd citizenship keeps the "blocked by money" count', () => {
+  const s = startedGame(['france', 'egypt'], 1, map30, ['business', 'luxury']);
+  const b = seatOf(s, 0);
+  b.area = 'iran';
+  b.broke = 2;
+  const after = apply(s, map30, { type: 'buyCitizenship' });
+  assert.deepEqual(seatOf(after, 0).bought, ['iran']);
+  assert.equal(seatOf(after, 0).broke, 2);
+});
