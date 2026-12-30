@@ -240,6 +240,8 @@ export function apply(state: GameState, map: GameMap, action: Action): GameState
   // "no money" streak.
   // A turn lost to an event card leaves the count as it is.
   if (!['blocked', 'buy', 'sell', 'sellAnswer', 'lostTurn'].includes(action.type)) me.broke = 0;
+  // A real move ends the "skipped or lost the last turn" note (a blocked turn keeps it: the player still stands there).
+  if (me.waited && !['blocked', 'buy', 'buyCitizenship', 'sell', 'sellAnswer', 'lostTurn', 'skip'].includes(action.type)) me.waited = null;
 
   switch (action.type) {
     case 'chooseProfile': {
@@ -388,8 +390,13 @@ export function apply(state: GameState, map: GameMap, action: Action): GameState
       endTurn(next, map);
       return next;
     }
+    case 'skip':
+      me.waited = 'skip';
+      endTurn(next, map);
+      return next;
     case 'lostTurn':
       me.loseTurn = false;
+      me.waited = 'lost';
       endTurn(next, map);
       return next;
     case 'buy': {
@@ -974,8 +981,22 @@ export function addPoints(points: number, change: number): number {
 }
 
 function isLegal(state: GameState, map: GameMap, action: Action): boolean {
+  if (action.type === 'skip') return skipBlock(state, map) === null;
   const wanted = actionKey(action);
   return legalActions(state, map).some((a) => actionKey(a) === wanted);
+}
+
+// Skip Turn (owner, 2026-12-30): why the player can't skip now, or null if they can. Never two turns in a row, never right
+// after a turn lost to a card, and only when the player could move (not on a trip, in a quiz or test, or blocked).
+// It is not in legalActions, so robots, the balance lab and the stuck-state checker work as before.
+export function skipBlock(state: GameState, map: GameMap): 'twice' | 'lost' | 'now' | null {
+  if (state.phase !== 'play') return 'now';
+  const me = currentPlayer(state);
+  if (me.travel || me.loseTurn || state.visa || state.quiz || state.challenge || state.offer) return 'now';
+  if (legalActions(state, map).some((a) => a.type === 'blocked' || a.type === 'goHome')) return 'now';
+  if (me.waited === 'skip') return 'twice';
+  if (me.waited === 'lost') return 'lost';
+  return null;
 }
 
 // Compares actions whatever the order of their fields.

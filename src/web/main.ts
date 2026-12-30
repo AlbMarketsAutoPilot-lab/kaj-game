@@ -4,8 +4,7 @@
 
 import { BUSINESS_PRICE, cardEvery, CHALLENGE_POINTS, SETUP_LENGTHS, CONTINENT_BONUS, VISA_TEST_FACTS, VISA_TEST_PASS, POINTS_NOMAD_BONUS, POINTS_NOMAD_TRIP, POINTS_NEW_AREA, POINTS_NEW_CONTINENT, POINTS_WONDER, WELCOME_BONUS, GO_HOME_POINTS, GO_HOME_TURNS, MOST_BUSINESSES_BONUS, MOST_WONDERS_BONUS, QUIZ_TRIES, ROUTE_KINDS, bigCountryReward, ownsNoBusiness, KRISANN_BIG_COUNTRY_EXTRA, KRISANN_PLANE_PRICE, canRide, TICKET_BUSINESS, TICKET_PRICE, ticketPrice, TOUR_FEE, travelTurns, VISA_PRICE } from '../engine/constants.ts';
 import {
-  apply, blockedByMoney, continentReward, citizenAreas, citizenshipOf, needsVisaTest, visaOwner, bookedBy, businessAt, canPayAfterQuiz, destinations, businessValue, businessCount, mostBusinessesBonus, mostWondersBonus, wonderCount, createGame, currentPlayer, entryFees, feeTotal, finalScore, homeFor, landTurnsToCard, legalActions, nomadAlert,
-} from '../engine/engine.ts';
+  apply, blockedByMoney, continentReward, citizenAreas, citizenshipOf, needsVisaTest, visaOwner, bookedBy, businessAt, canPayAfterQuiz, destinations, businessValue, businessCount, mostBusinessesBonus, mostWondersBonus, wonderCount, createGame, currentPlayer, entryFees, feeTotal, finalScore, homeFor, landTurnsToCard, legalActions, nomadAlert, skipBlock } from '../engine/engine.ts';
 import { robotAction } from '../engine/normal-robot.ts';
 import { loadGame, saveGame } from '../engine/save.ts';
 import type { Action, Area, BusinessKind, Reward, Challenge, ChallengeResult, ChallengeType, Continent, Deck, DrawnCard, GameState, NomadAlert, Payment, Player, Profile, RobotLevel, RouteKind, SeatKind } from '../engine/types.ts';
@@ -24,7 +23,7 @@ import { passportBook, recordLine, recordsBox, type PassportData } from './passp
 import { COUNTRY_CODE3 } from './passport-codes.ts';
 import { addWin, loadRecords, saveRecords, type WinRecord } from './records.ts';
 import { areaAt, buildGeo, colourAreas, continentBox, glowFor, innerBorders, isOutlying, MAP_NAME, nameLayouts, pad, propSpots, squeeze, svg, unionBox, type Box, type PropKind } from './maps.ts';
-import { airport, busStop, carRental, citizenFlag, monument, pawn, place, port, station } from './props.ts';
+import { airport, busStop, carRental, citizenFlag, forSale, monument, pawn, place, port, station } from './props.ts';
 import { iconEl, iconUse, installIcons, PROFILE_COLOUR } from './icons.ts';
 import { hitchScene, tripScene, wonderScene } from './scenes.ts';
 import { guideSeen, runGuide } from './tutorial.ts';
@@ -160,6 +159,8 @@ let hitched: { stopped: boolean; to: string } | null = null;
 const seenCards = new Set<string>();
 // The Business's "Take citizenship" popup is open (step 2.6; a button and a popup, owner's request).
 let citizenPopup = false;
+// The notice of a tapped action button (owner, 2026-12-30): 'skip' asks before Skip Turn; any other text says why not now.
+let actionNote: { title: string; text: string; skip?: true } | null = null;
 // Until when the next popup waits (POPUP_PAUSE_MS after a popup was closed).
 let pauseUntil = 0;
 let pauseTimer = 0;
@@ -261,9 +262,17 @@ function renderStart(): void {
   const saved = readSave();
   // The guide starts by itself on the very first ▶ Play (owner's request).
   const guide = (after: () => void, doneLabel?: string) => runGuide({
-    app, geo, areaColour, el, button,
+    app, geo, areaColour, el, button, businessChip: () => { const c = el('span', { className: 'chip' }, iconEl('luxury'), ' Luxury ', el('b', { textContent: '13' }), pointsWithBusiness(13, 5).slice(2)); c.style.borderColor = 'var(--gold-bright)'; return c; },
     flag: (country) => { const code = countryFlag(country); return code && FLAGS[code] ? el('img', { className: 'mini-flag', src: FLAGS[code], alt: '' }) : ''; },
-    question: (title, text, options, correct, onAnswer, key, note) => timedQuestion([title], text, options, correct, onAnswer, QUIZ_SECONDS, key, note),
+    question: (title, text, options, correct, onAnswer, key, note, flags) => {
+      const nodes = timedQuestion([title], text, options, correct, onAnswer, QUIZ_SECONDS, key, note);
+      // Flags as answers: the picture instead of the words.
+      if (flags) nodes.find((n) => n.classList.contains('row'))?.querySelectorAll('button').forEach((b, i) => {
+        const code = countryFlag(options[i]);
+        if (code && FLAGS[code]) b.replaceChildren(el('img', { className: 'flag-answer', src: FLAGS[code], alt: `Flag ${i + 1}` }));
+      });
+      return nodes;
+    },
     stopClock: () => { clearInterval(quizTimer); stopTimer(); },
   }, after, doneLabel);
   const play = button('▶ Play', () => (guideSeen() ? renderSetup() : guide(renderSetup)));
@@ -715,6 +724,7 @@ function act(action: Action): void {
   if (mover.kind === 'human' && lines.length > 0) newsNow = true;
   pendingFees = null;
   selling = false;
+  actionNote = null;
   citizenPopup = false;
   zoom = null;
   pickedStart = null;
@@ -1005,7 +1015,7 @@ function wonderPoster(s: GameState, me: Player, actions: Action[], seen: () => v
   let offer: string;
   let buttons: HTMLElement[];
   if (buy) {
-    offer = `Nobody runs its Guided Tours yet. Buy them now for ${price}: every other player who visits ${name} pays you a ${TOUR_FEE}-point tour fee, and the tours count ${price} at the end. Or leave them and travel on.`;
+    offer = `Nobody runs its Guided Tours yet. Buy them now for ${price}: every other player who visits ${name} pays you a ${TOUR_FEE}-point tour fee. ${toBusinessPoints(BUSINESS_PRICE.tours)} Or leave them and travel on.`;
     const yes = button(`🏛️ Buy the tours · ${price}`, () => { seen(); act(buy); });
     yes.className = 'primary';
     buttons = [yes, button('Not now', close)];
@@ -1054,11 +1064,50 @@ function paymentNote(p: Payment): string {
         : `${from}'s ${p.amount}-point ticket went to ${to}, owner of the ${business}.`;
     }
     case 'sale':
-      return `🤝 ${from} bought ${to}'s ${BUSINESS_ICON[p.business!]} ${BUSINESS_NAME[p.business!]} in ${where} for ${plural(p.amount, 'point')}. It now earns for ${from}, and counts ${plural(p.amount, 'point')} at the end.`;
+      return `🤝 ${from} bought ${to}'s ${BUSINESS_ICON[p.business!]} ${BUSINESS_NAME[p.business!]} in ${where} for ${plural(p.amount, 'point')}. It now earns for ${from}. ${toBusinessPoints(p.amount, `${from}'s`)}`;
     case 'buy':
-      return `${BUSINESS_ICON[p.business!]} ${from} bought the ${BUSINESS_NAME[p.business!]} in ${where} for ${plural(p.amount, 'point')}: ${BUSINESS_EARNS[p.business!].replace('you', from)}. It counts ${plural(p.amount, 'point')} at the end.`;
+      return `${BUSINESS_ICON[p.business!]} ${from} bought the ${BUSINESS_NAME[p.business!]} in ${where} for ${plural(p.amount, 'point')}: ${BUSINESS_EARNS[p.business!].replace('you', from)}. ${toBusinessPoints(p.amount, 'The')}`;
   }
 }
+
+// The action buttons (owner, 2026-12-30): always in their own row between the world map and the info, which scrolls below
+// them. A button that can't be used now is dimmed; a tap on it says why.
+function actionRow(s: GameState, actions: Action[], isRobot: boolean): HTMLElement {
+  const me = currentPlayer(s);
+  const mine = !isRobot && !hold && me.kind === 'human';
+  const one = (icon: string, text: string, on: boolean, whyNot: () => { title: string; text: string }, use: () => void) => {
+    const b = el('button', { className: mine && on ? '' : 'off' }, el('span', { textContent: icon }), el('span', { textContent: text }));
+    b.setAttribute('aria-disabled', String(!(mine && on)));
+    b.addEventListener('click', () => {
+      popup = null;
+      if (mine && on) use();
+      else actionNote = mine ? whyNot() : { title: '⏳ Wait for your turn', text: 'You can use this button on your own turn.' };
+      render();
+    });
+    return b;
+  };
+  const owned = s.businesses.filter((b) => b.owner === me.seat).length;
+  const block = skipBlock(s, gameMap);
+  return el('div', { className: 'action-row' },
+    one('💰', 'Sell Business', actions.some((a) => a.type === 'sell'), () => ({ title: '🚫 You can’t sell now', text:
+      ownsNoBusiness(me.profile) ? 'Kris Ann never owns a business.'
+      : owned === 0 ? 'You have no business to sell.'
+      : s.offeredThisTurn ? 'You already made an offer this turn. One offer per turn.'
+      : 'No other player can buy your business now.' }), () => { selling = true; }),
+    ...(me.profile === 'business' ? [one('🛂', 'Get 2nd Citizenship', actions.some((a) => a.type === 'buyCitizenship'), () => ({ title: '🚫 No 2nd citizenship here', text:
+      me.bought ? 'You already have your 2nd citizenship. It can be taken only once.' : 'Another traveller calls this country home, or it is already yours. Try in another country.' }), () => { citizenPopup = true; })] : []),
+    one('😴', 'Skip Turn', block === null, () => (block === 'twice'
+      ? { title: '🚫 You can’t skip two turns in a row', text: 'You skipped your last turn. This time you must travel.' }
+      : { title: '🚫 You can’t skip this turn', text: 'You can’t skip during a trip or right after losing a turn.' }),
+    () => { actionNote = { title: '😴 You decided not to travel this turn', text: `You stay in ${me.area ? areaById.get(me.area)!.name : 'your place'} and do nothing. Next turn you must travel.`, skip: true }; }));
+}
+
+// The player's sale offers, one button each.
+function saleButtons(actions: Action[]): HTMLElement[] {
+  return actions.flatMap((a) => (a.type === 'sell'
+    ? [button(`Sell ${BUSINESS_ICON[a.business]} ${BUSINESS_NAME[a.business]} in ${areaById.get(a.area)!.name} to ${nameOf(a.to)} for ${BUSINESS_PRICE[a.business]}`, () => act(a))] : []));
+}
+const SALE_RULE = 'Sell at the price it was bought for: your Business Points 🏢 turn back into points. The buyer says yes or no; your turn goes on. One offer per turn.';
 
 // Moves into an area with fees or a visa test ask first: "entering costs a 2-point visa / 1-point tour fee".
 function go(action: Action): void {
@@ -1122,6 +1171,8 @@ function render(): void {
       button('New game', renderSetup));
     const side = el('div', { className: 'side' });
     if (s.phase !== 'chooseStart') side.append(renderWorld(s));
+    if (s.phase === 'play') { side.classList.add('fixed'); side.append(actionRow(s, actions, isRobot)); }
+    const pinned = side.children.length; // the world map and the action buttons stay; the rest scrolls
     if (detailArea) side.append(renderAreaDetails(s, detailArea));
     if (shownPlayer !== null) side.append(playerCard(s, shownPlayer));
     if (hold) {
@@ -1138,6 +1189,7 @@ function render(): void {
       const people = s.players.filter((p) => p.kind === 'human' && p.profile);
       for (const p of people) side.append(profileNote(p.profile!, people.length > 1 ? nameOf(p.seat) : ''));
     }
+    if (s.phase === 'play') side.append(el('div', { className: 'side-info' }, ...[...side.children].slice(pinned)));
     app.replaceChildren(el('div', { className: 'game' }, header,
       el('div', { className: 'board' },
         el('div', { className: 'left' }, s.phase === 'chooseStart' ? renderStartMap(s, isRobot) : renderAreaView(s, isRobot)),
@@ -1165,6 +1217,10 @@ function render(): void {
   }
 }
 
+// Business Points (owner, 2026-12-30): what a player's businesses cost, shown beside the points: "13 +🏢5=18". They count at the end.
+const pointsWithBusiness = (points: number, value: number) => `${points} +🏢${value}=${points + value}`;
+const toBusinessPoints = (n: number, whose = 'Your') => `${whose} ${plural(n, 'point')} ${n === 1 ? 'turns' : 'turn'} into ${plural(n, 'Business Point')} 🏢.`;
+
 // One small chip per player in the top bar; tapping it opens the full player card.
 function renderChips(s: GameState): HTMLElement {
   const me = hold ? s.players[hold.seat] : currentPlayer(s);
@@ -1175,7 +1231,7 @@ function renderChips(s: GameState): HTMLElement {
     const chip = el('button', { className: 'chip' + (p === me && s.phase !== 'finished' ? ' active' : '') + (shownPlayer === seat ? ' open' : ''), title: 'Show details' },
       dot(seat), ` ${shortOf(seat)}`, p.kind === 'robot' ? el('span', { className: 'bot', textContent: ' 🤖' }) : '', ' ', el('b', { textContent: String(points) }),
       // Owner (step 2.12 J6): points + businesses = their total; the most-businesses bonus only in the final ranking.
-      businessValue(s, seat) && s.phase !== 'finished' ? ` +🏢${businessValue(s, seat)}=${p.points + businessValue(s, seat)}` : '');
+      businessValue(s, seat) && s.phase !== 'finished' ? pointsWithBusiness(p.points, businessValue(s, seat)).slice(String(p.points).length) : '');
     chip.style.borderColor = colourOf(seat);
     chip.addEventListener('click', () => { shownPlayer = shownPlayer === seat ? null : seat; render(); });
     return chip;
@@ -1191,7 +1247,7 @@ function playerCard(s: GameState, seat: number): HTMLElement {
       button('✕', () => { shownPlayer = null; render(); })),
     el('div', { className: 'points', textContent: s.phase === 'finished'
       ? plural(finalScore(s, p), 'point')
-      : `${plural(p.points, 'point')}${businessValue(s, seat) ? ` + 🏢 ${businessValue(s, seat)}` : ''}` }),
+      : `${plural(p.points, 'point')}${businessValue(s, seat) ? ` + 🏢 ${plural(businessValue(s, seat), 'Business Point')}` : ''}` }),
     el('div', { className: 'small', textContent: `📍 ${area}${p.home ? ` · 🏠 Home: ${areaById.get(p.home)!.name}` : ''}` }),
     el('div', { className: 'small', textContent: p.citizenship
       ? `🛂 Citizen of ${citizenshipName(p.citizenship)}${p.bought ? ` and ${citizenshipName(p.bought)}` : ''}`
@@ -1261,7 +1317,7 @@ function renderTurn(s: GameState, actions: Action[], isRobot: boolean): HTMLElem
       return box;
     }
     box.append(el('h2', {}, buyer, `: ${nameOf(o.from)} offers you ${what} for ${plural(o.price, 'point')}`),
-      el('p', { textContent: `If you buy it, ${BUSINESS_EARNS[o.business]}, and it counts ${plural(o.price, 'point')} for you at the end. You have ${plural(s.players[o.to].points, 'point')}.` }),
+      el('p', { textContent: `If you buy it, ${BUSINESS_EARNS[o.business]}. ${toBusinessPoints(o.price)} You have ${plural(s.players[o.to].points, 'point')}.` }),
       el('div', { className: 'row' }, ...actions.map((a) => a.type === 'sellAnswer'
         ? button(a.accept ? `Yes, buy it (−${o.price})` : 'No, thanks', () => act(a)) : '')));
     return box;
@@ -1370,21 +1426,17 @@ function renderTurn(s: GameState, actions: Action[], isRobot: boolean): HTMLElem
       const left = GO_HOME_TURNS - 1 - me.broke;
       box.append(el('p', { className: 'note', textContent: left <= 0
         ? `🏠 Your money has run out: you go home to ${homeName}, free of any fees, and get +${GO_HOME_POINTS} to start again.`
-        : `💸 Out of money! You can't pay to enter any area or to board. ${s.businesses.some((b) => b.owner === me.seat) ? 'Sell a business to another player (💰 below), or wait for luck.' : 'Wait for luck.'} ${left === 1 ? 'Next turn' : `In ${left} turns`}, if you still can't pay, you go home to ${homeName} (+${GO_HOME_POINTS} to start again).` }));
+        : `💸 Out of money! You can't pay to enter any area or to board. ${s.businesses.some((b) => b.owner === me.seat) ? 'Sell a business to another player (💰 Sell Business), or wait for luck.' : 'Wait for luck.'} ${left === 1 ? 'Next turn' : `In ${left} turns`}, if you still can't pay, you go home to ${homeName} (+${GO_HOME_POINTS} to start again).` }));
     } else if (me.points === 0 && actions.some((a) => a.type === 'sell')) {
       // Step 2.7 (owner): with 0 points and a business to sell, a reminder that selling brings points.
       const owned = s.businesses.filter((b) => b.owner === me.seat).length;
-      box.append(el('p', { className: 'note', textContent: `💰 You have 0 points, but you own ${owned === 1 ? '1 business' : `${owned} businesses`}. You can sell one to another player (💰 below) to get points back.` }));
+      box.append(el('p', { className: 'note', textContent: `💰 You have 0 points, but you own ${owned === 1 ? '1 business' : `${owned} businesses`}. You can sell one to another player (💰 Sell Business) to get points back.` }));
     }
     const waiting = waitingNote(s);
     if (waiting) box.append(el('p', { className: 'small', textContent: waiting }));
     const warning = lastTryWarning(s, plainActions(actions));
     if (warning) box.append(el('p', { className: 'note', textContent: warning }));
     const row = el('div', { className: 'row' });
-    // Step 2.6: the Business's free 2nd citizenship, of the area it stands in.
-    if (actions.some((a) => a.type === 'buyCitizenship')) {
-      row.append(button(`🛂 Take citizenship of ${citizenshipName(citizenshipAreasOf(here.id))}…`, () => { citizenPopup = true; render(); }));
-    }
     // Walking, planes, ships and buying are on the map (owner's choice, task 14 B1).
     for (const a of plainActions(actions)) {
       if (a.type === 'blocked') {
@@ -1393,13 +1445,15 @@ function renderTurn(s: GameState, actions: Action[], isRobot: boolean): HTMLElem
         row.append(button(`🏠 Go home to ${areaById.get(homeFor(s, gameMap, me))!.name}`, () => act(a)));
       }
     }
+    // Selling and the 2nd citizenship are in the action buttons (owner, 2026-12-30). A blocked player's popup covers them, so
+    // it has its own sell button.
+    const stuck = actions.some((a) => a.type === 'blocked' || a.type === 'goHome');
     const sales = actions.filter((a) => a.type === 'sell');
-    if (sales.length > 0 && !selling) row.append(button('💰 Sell a business…', () => { selling = true; render(); }));
-    box.append(row);
-    if (selling) {
-      box.append(el('p', { className: 'small', textContent: 'Sell at the price it was bought for. The buyer says yes or no; your turn goes on. One offer per turn.' }),
-        el('div', { className: 'row' }, ...sales.map((a) => a.type === 'sell'
-          ? button(`Sell ${BUSINESS_ICON[a.business]} ${BUSINESS_NAME[a.business]} in ${areaById.get(a.area)!.name} to ${nameOf(a.to)} for ${BUSINESS_PRICE[a.business]}`, () => act(a)) : ''),
+    if (stuck && sales.length > 0 && !selling) row.append(button('💰 Sell Business', () => { selling = true; render(); }));
+    if (row.children.length > 0) box.append(row);
+    if (stuck && selling) {
+      box.append(el('p', { className: 'small', textContent: SALE_RULE }),
+        el('div', { className: 'row' }, ...saleButtons(actions),
         button('Cancel', () => { selling = false; render(); })));
     }
     box.append(
@@ -2156,7 +2210,7 @@ function renderModal(s: GameState, actions: Action[], isRobot: boolean): Modal |
   if (s.phase === 'play' && me.kind === 'human' && !isRobot && !seenCards.has(bizKey) && !infoOff('business') && actions.some((a) => a.type === 'buy')) {
     return info('business', '🏢 You can buy a business!', [
       'When other players use your business, they pay you.',
-      'You lose no points: each business counts its price at the end.',
+      `Your points turn into Business Points 🏢, like this: ${pointsWithBusiness(13, 5)}. They count at the end, but you can’t buy tickets with them unless you sell the business.`,
       `Own more businesses than anyone else: +${MOST_BUSINESSES_BONUS} at the end. A tie gives no bonus.`,
     ], () => { seenCards.add(bizKey); render(); });
   }
@@ -2226,6 +2280,19 @@ function renderModal(s: GameState, actions: Action[], isRobot: boolean): Modal |
         ? 'The Digital Nomad has no citizenship: you pay visas, but get none. If you are ever sent home, you come back here.'
         : `You will be a citizen of ${citizenshipName(citizenshipAreasOf(pickedStart))}: other players need a visa to come in. If you are ever sent home, you come back here.` }),
       el('div', { className: 'row' }, start, button('Choose again', () => { pickedStart = null; detailArea = null; render(); })))) };
+  }
+  // The action buttons' popups (owner, 2026-12-30): why not now, Skip Turn, and the list of sale offers.
+  if (actionNote && s.phase === 'play') {
+    const note = actionNote;
+    const shut = () => { actionNote = null; render(); };
+    const yes = note.skip ? button('😴 Skip turn', () => act({ type: 'skip' })) : button('OK', shut);
+    yes.className = 'primary';
+    return { turn: false, node: wrap(el('div', {}, el('h2', { textContent: note.title }), el('p', { textContent: note.text }),
+      el('div', { className: 'row' }, yes, note.skip ? button('Cancel', shut) : '')), 'event') };
+  }
+  if (selling && !isRobot && s.phase === 'play' && !actions.some((a) => a.type === 'blocked' || a.type === 'goHome')) {
+    return { turn: false, node: wrap(el('div', {}, el('h2', { textContent: '💰 Sell a business' }), el('p', { textContent: SALE_RULE }),
+      el('div', { className: 'row' }, ...saleButtons(actions), button('Cancel', () => { selling = false; render(); })))) };
   }
   // The Business's 2nd citizenship (step 2.6), in a popup (owner's request).
   if (citizenPopup && !isRobot && s.phase === 'play') {
@@ -2636,6 +2703,18 @@ function renderAreaView(s: GameState, isRobot: boolean): HTMLElement {
   const spot = propSpots(geo, focus, kinds, P, k);
   const put = (kind: PropKind, prop: SVGGElement, size: number, title: string) => {
     const [x, y] = spot.get(kind)!;
+    // Owner (2026-12-30): a "For Sale" sign on every business nobody owns. Not on Kris Ann's turn (she never owns one), nor beside
+    // the Backpacker's hitchhiker. On the right of the prop, or on the left where a walk badge, another prop or the edge is in the way.
+    const sold = kind === 'citizen' || kind === 'car' && me.profile === 'backpacker' || ownsNoBusiness(me.profile)
+      || businessAt(s, focus, PROP_BUSINESS[kind])?.owner !== null;
+    if (!sold) {
+      const free = (side: 1 | -1) => {
+        const sx = x + side * P * 0.7;
+        return Math.abs(sx - (v.x + v.width / 2)) < v.width / 2 - P * 0.26 && !overlapsPlaced(sx, y, P * 0.5, P * 0.8)
+          && [[hx, hy], ...[...spot].filter(([other]) => other !== kind).map(([, at]) => at)].every(([ox, oy]) => Math.abs(ox - sx) > P * 0.6 || Math.abs(oy - y) > P * 0.75);
+      };
+      prop.append(forSale(!free(1) && free(-1)));
+    }
     d.labels.append(place(prop, x, y, size, title, open(kind)));
   };
   if (here.wonder) put('wonder', monument(owner('tours')), P, `Wonder: ${WONDER_NAME[focus] ?? here.name}`);
@@ -2725,6 +2804,8 @@ const TRIP_WORD: Record<RouteKind, string> = { airport: 'plane', port: 'ship', s
 
 // The popup menus of the drawn props (planes, ships, trains, the bus, the car, wonder, citizenship).
 type PopupKind = RouteKind | 'wonder' | 'citizen';
+
+const PROP_BUSINESS: Record<Exclude<PopupKind, 'citizen'>, BusinessKind> = { wonder: 'tours', airport: 'airline', port: 'ferry', station: 'train', bus: 'bus', car: 'car' };
 
 function renderPopup(s: GameState, p: { kind: PopupKind; area: string }, myTurn: boolean): HTMLElement {
   const me = currentPlayer(s);

@@ -162,6 +162,13 @@ main:has(.game) { max-width: none; padding: calc(6px + var(--safe-t)) calc(6px +
 .side { overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
 .side > * { flex-shrink: 0; }
 .side .card { padding: 10px; }
+/* Owner (2026-12-30): the world map and the action buttons stay in view; only the info under them scrolls. */
+.side.fixed { overflow: hidden; }
+.side.fixed > .side-info { flex: 1 1 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+.side-info > * { flex-shrink: 0; }
+.action-row { display: flex; gap: 6px; }
+.action-row button { flex: 1 1 auto; min-width: 0; min-height: 32px; padding: 5px 6px; font-size: 0.82rem; line-height: 1.1; display: flex; align-items: center; justify-content: center; gap: 5px; border-color: var(--accent); }
+.action-row button.off { opacity: 0.5; border-color: var(--line); }
 .side h2 { font-size: 1.05rem; color: var(--accent); }
 .player .points { font-size: 1.1rem; }
 .player button { padding: 0 8px; float: right; }
@@ -245,6 +252,12 @@ main:has(.game) { max-width: none; padding: calc(6px + var(--safe-t)) calc(6px +
 .prop .hover { animation: hover 2.4s ease-in-out infinite; }
 .prop .rock { transform-box: fill-box; transform-origin: 50% 100%; animation: rock 3s ease-in-out infinite; }
 .prop .wave { animation: wave 2s ease-in-out infinite; }
+.prop .swing { transform-origin: 11px -12px; animation: swing 2.6s ease-in-out infinite alternate; }
+.prop .swing.left { transform-origin: -11px -12px; }
+@keyframes swing { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+.guide-chip { justify-content: center; margin: 4px 0; }
+.guide-chip .chip { font-size: 1.05rem; padding: 4px 12px; }
+.flag-answer { display: block; margin: 0 auto; height: 44px; border-radius: 4px; }
 .prop .chug { animation: chug 2.6s ease-in-out infinite; }
 .prop .steam { transform-box: fill-box; transform-origin: center; animation: steam 2.6s ease-out infinite; }
 .prop .twinkle { transform-box: fill-box; transform-origin: center; animation: twinkle 2.8s ease-in-out infinite; }

@@ -1341,3 +1341,14 @@ Screens and texts only: no rule, points, lab or save change (saves stay version 
   (Taj Mahal, Mount Fuji), Wikipedia (Fuji's eruptions, Fiordland), nationalgeographic.com (Giza, Petra, Angkor Wat), thecollector.com (Giza), INAH and
   Exploratorium (Chichén Itzá), worldhistory.org (Machu Picchu, Parthenon), doc.govt.nz (Milford Sound), smarthistory.org (Angkor Wat), geolsoc.org.uk
   (Kilimanjaro). Not seen in those summaries: the Parthenon's start year, the Taj Mahal's marble, Petra's pink cliffs, Kilimanjaro's ice.
+
+## Skip Turn, action buttons, For Sale signs and Business Points (owner-approved 2026-12-30)
+
+- **Skip Turn:** the action `skip` is checked by `skipBlock`, not listed in `legalActions`, so robots, the balance lab and the
+  stuck-state checker don't use it. The optional player field `waited` keeps the save version at 22.
+- **Action buttons:** Sell Business, Get 2nd Citizenship (Business only) and Skip Turn keep their own row between the world map
+  and the info; only the info scrolls. A dimmed button says why when tapped.
+- **For Sale signs** (cream) stand beside every unowned business where the player is; not on Kris Ann's turn, nor by the hitchhiker.
+- **Business Points** is the name for what a player's businesses cost, in every popup, the guide and card k6.
+- **Guide:** 15 slides (bus and car with the hitchhike removed), a flag challenge, sheep instead of a protest. Cards c30 and c31
+  have no police and no strike any more.

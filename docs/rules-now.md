@@ -175,6 +175,10 @@ test next turn (read 6 facts, 3 questions, 2 right to pass), Luxury granted at o
 - **Hitchhiking:** the test only if a car stops. If it fails: no trip, and the turn ends.
 - **Going home** is free: no test, no visa.
 
+**[Owner, 2026-12-30] Skip Turn:** a player who could move may stay and do nothing. The area stays closed to the others, and
+event cards still come every 3rd turn. Never two turns in a row, never right after a turn lost to a card, never on a trip.
+Robots never skip (the effect on fairness is not measured).
+
 ## 7. Businesses
 
 | Business | Where | Price **[2.7]** (was) | Earns |
@@ -191,6 +195,8 @@ test next turn (read 6 facts, 3 questions, 2 right to pass), Luxury granted at o
 - **Selling:** on their own turn, before moving, a player may offer one business to another player
   who can pay its price; the buyer answers yes or no. One offer per turn, never to a player who is
   travelling.
+- **[Owner, 2026-12-30] Business Points:** the price of a player's businesses is called their Business Points (13 +🏢5=18).
+  They count at the end but can't pay for anything unless the business is sold. Only the words changed, not the rule.
 - **At the end:** each business counts its price; **[2.7]** owning the most businesses gives +1 (not on a tie), and more
   businesses break a tie (section 3).
 - **[2.7]** A player with 0 points who owns a business sees a reminder that selling one brings points back.
