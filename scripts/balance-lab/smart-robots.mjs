@@ -1,5 +1,6 @@
 // Balance lab 3, TEST ONLY: robots that can play for the most wonders (w), the most Business Points (b) and use Skip Turn (k).
 // node smart-robots.mjs <copy>, after speed.mjs. Written for the code of 951a33c. The game's robots don't do this.
+// Second version: the +1s count only in the last 10 rounds (chasing them from the first turn lost games). "+r" is in measure3.ts.
 import { readFileSync, writeFileSync } from 'node:fs';
 const dir = process.argv[2];
 const edit = (f, reps) => { let t = readFileSync(`${dir}/${f}`, 'utf8'); for (const [a, b] of reps) { if (t.split(a).length !== 2) throw new Error(`${f}: ${t.split(a).length - 1}× ${a}`); t = t.replace(a, () => b); } writeFileSync(`${dir}/${f}`, t); };
@@ -27,11 +28,12 @@ export function wonderRaise(state: GameState, me: Player): number {
   const f = (state.totalRounds - state.round + 1) / state.totalRounds;
   return raise(wonderCount(state.businesses, me), state.players.filter((p) => p.seat !== me.seat).map((p) => wonderCount(state.businesses, p)), 1, 0.2 + f);
 }
+export const LATE = 10; // the last 10 rounds
 let extra = new Map<string, number>();
 export function setExtra(state: GameState, map: GameMap, me: Player): Map<string, number> {
   extra = new Map();
-  if (smart.w) { const v = wonderRaise(state, me); for (const b of state.businesses) if (b.kind === 'tours') extra.set(b.area, v); }
-  if (smart.b && !ownsNo(me.profile) && state.round < state.totalRounds) for (const b of state.businesses) if (b.owner === null && b.area !== me.area && me.points >= BUSINESS_PRICE[b.kind]) extra.set(b.area, (extra.get(b.area) ?? 0) + businessRaise(state, me, BUSINESS_PRICE[b.kind]));
+  if (smart.w && state.totalRounds - state.round < LATE) { const v = wonderRaise(state, me); for (const b of state.businesses) if (b.kind === 'tours') extra.set(b.area, v); }
+  if (smart.b && state.totalRounds - state.round < LATE && !ownsNo(me.profile) && state.round < state.totalRounds) for (const b of state.businesses) if (b.owner === null && b.area !== me.area && me.points >= BUSINESS_PRICE[b.kind]) extra.set(b.area, (extra.get(b.area) ?? 0) + businessRaise(state, me, BUSINESS_PRICE[b.kind]));
   return extra;
 }
 // What standing still here takes from a rival who could come here before my next turn.
@@ -60,7 +62,7 @@ function simOf(me: Player): Sim { return { area: me.area!, visited: new Seen(new
  ['    if (value > bestValue + 1e-9)', '    bestGain = Math.max(bestGain, st.gain);\n    if (value > bestValue + 1e-9)'],
  ['  return bestValue > 0.05 ? choice : null;', `  if (smart.k && skipBlock(state, map) === null) {
     const block = blockValue(state, map, me);
-    if (lastTurn ? block > bestGain + 1e-9 || bestGain < 0 : GAMMA * best(state, map, me, s, depth - 1, turnsLeft - 1, reserve, accuracy) + block > Math.max(bestValue, 0) + 1e-9) return { type: 'skip' };
+    if (lastTurn ? block > bestGain + 1e-9 || bestGain < 0 : bestValue <= 0) return { type: 'skip' };
   }
   return bestValue > 0.05 ? choice : null;`],
 ]);

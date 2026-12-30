@@ -3,7 +3,8 @@
 // The same seeds, seats and profile choice as measure2.ts, but every player's points by source, the kinds of turns without
 // points, the rounds in the lead and the +1s at the end are kept.
 // Drivers: N2, P4 … = the lab's planner (it doesn't see the car: docs/balance-lab.md); Re, Rn, Rh = the game's own Easy,
-// Normal and Hard robots. "+w", "+b", "+k" (smart-robots.mjs only): play for the most wonders, the most Business Points, Skip Turn.
+// Normal and Hard robots. "+w", "+b", "+k" (smart-robots.mjs only): play for the most wonders, the most Business Points, Skip Turn;
+// "+r": Skip Turn only when playing the rest of the game out 48 times both ways, with its own dice, says so (slow).
 import * as E from '../../src/engine/engine.ts';
 import { robotAction } from '../../src/engine/normal-robot.ts';
 import { mapFor } from '../../src/maps/index.ts';
@@ -25,6 +26,26 @@ const wonders = new Set(map.areas.filter((a: any) => a.wonder).map((a: any) => a
 const biz = (s: any, seat: number) => s.businesses.reduce((n: number, b: any) => n + (b.owner === seat ? (BUSINESS_PRICE as any)[b.kind] : 0), 0);
 const acc = (d: string) => REAL[d.split('+')[0]] ?? LAB[d].accuracy;
 
+const MOVES = ['walk', 'board', 'quiz', 'hitchhike'];
+const real = (d: string) => REAL[d.split('+')[0]];
+// "r": Skip Turn by playing the rest of the game out both ways (same dice for both, never the game's own dice).
+let rolls = 0;
+function rollout(s: any, first: any, seat: number, seed: number, lvl: any): number {
+  let x = apply({ ...s, rng: seed | 0 }, map, first), rs = seed ^ 0x1234567, n = 0; rolls++;
+  while (x.phase !== 'finished') { const p = x.offer ? x.players[x.offer.to] : currentPlayer(x); let a: any; [a, rs] = robotAction(x, map, rs, lvl(p)); x = apply(x, map, a); if (++n > 20000) throw new Error('rollout'); }
+  const f = x.players.map((p: any) => finalScore(x, p)), o = Math.max(...f.filter((_: any, i: number) => i !== seat));
+  return (x.result.winners.length === 1 && x.result.winners[0] === seat ? 1 : 0) + 0.02 * Math.max(-10, Math.min(10, f[seat] - o));
+}
+function betterToSkip(s: any, a: any, seat: number, key: number, lvl: any): boolean {
+  if (!MOVES.includes(a.type) || !(E as any).skipBlock || (E as any).skipBlock(s, map) !== null) return false;
+  const me = s.players[seat]; SM.w = SM.b = SM.k = false;
+  if (a.type !== 'walk') { if ((PL as any).blockValue(s, map, me) < 0.3) return false; }
+  else { const after = apply(s, map, a); if ((PL as any).blockValue(s, map, me) < 0.3 && after.players[seat].points > me.points) return false; }
+  let n = 0, sum = 0, sq = 0;
+  for (const stage of [12, 36]) { for (let i = 0; i < stage; i++) { const sd = Math.imul(key + 7919 * (n + 1), 2654435761) | 0; const d = rollout(s, { type: 'skip' }, seat, sd, lvl) - rollout(s, a, seat, sd, lvl); n++; sum += d; sq += d * d; }
+    const m = sum / n, e = Math.sqrt(Math.max(1e-9, sq / n - m * m) / n); if (m <= (stage === 12 ? 0 : 1.3 * e)) return false; }
+  return true;
+}
 function sole(sc: number[]): number | null { const b = Math.max(...sc); return sc.filter((x) => x === b).length === 1 ? sc.indexOf(b) : null; }
 
 function play(seed: number) {
@@ -64,7 +85,7 @@ function play(seed: number) {
     let a: any;
     if (s.phase === 'chooseProfile' && actor.seat === 0) {
       const o = legalActions(s, map); a = o[Math.floor((((seed * 2654435761) >>> 0) / 2 ** 32) * o.length)];
-    } else if (REAL[d.split('+')[0]]) { const f = d.split('+')[1] ?? ''; if (SM) { SM.w = f.includes('w'); SM.b = f.includes('b'); SM.k = f.includes('k'); } else if (f) throw new Error('no smart robots here'); [a, rs] = robotAction(s, map, rs, REAL[d.split('+')[0]]); }
+    } else if (REAL[d.split('+')[0]]) { const f = d.split('+')[1] ?? ''; if (SM) { SM.w = f.includes('w'); SM.b = f.includes('b'); SM.k = f.includes('k'); } else if (f) throw new Error('no smart robots here'); [a, rs] = robotAction(s, map, rs, REAL[d.split('+')[0]]); if (f.includes('r') && s.phase === 'play' && !s.offer) { if (betterToSkip(s, a, actor.seat, seed * 131 + steps, (p: any) => real(drv(p)))) a = { type: 'skip' }; } }
     else [a, rs] = s.offer ? robotAction(s, map, rs, LAB[d].accuracy) : planAction(s, map, rs, LAB[d]);
     if (a.type === 'blocked' || a.type === 'lostTurn') tDull = true;
     const me0 = actor.seat, before = s, was = s.players[me0];

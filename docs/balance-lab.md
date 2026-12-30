@@ -1047,3 +1047,88 @@ By chance alone a result moves about ±1.2 points for Kris Ann (2 players), ±1.
 **Kris Ann, 3f45862 → now:** on average -0.4 points of win share over the 30 lines, -0.3 over the 18 lines with real robots; her average score rises by up
 to 0.6 points, and most other profiles gain as much or more. Too small for a player to notice; she was already weak with the
 real Easy and Normal robots in 3f45862.
+
+## The last fairness test, Part 1b (2026-12-30): robots that play for the +1s and Skip Turn
+
+Test robots in a copy (`smart-robots.mjs`, `measure3.ts`), never in the game. A first version chased the +1s from the first turn
+and lost games by it (−6.1 to +1.1 points of win share on 30 and 50 turns, 3,200 games per line). The second version counts the
++1s only in the last 10 rounds and may buy below its reserve in the last 5. For Skip Turn ("+r") the robot plays the rest of the
+game out 48 times both ways with its own dice and skips only if that is better. The changes are paired: the same games as in Part 1
+(1 to 3,200). ± is the 95% margin.
+
+**One robot plays for the most wonders, the others as today:**
+
+| Map | games | wins today | change in wins (points of win share) | change in points | change in Kris Ann's wins |
+|---|---|---|---|---|---|
+| 30 turns, 2 players, Normal | 3200 | 65.6% | +0.4±0.5 | +0.14±0.05 | -0.8±0.5 |
+| 30 turns, 2 players, Hard | 3200 | 46.9% | +0.6±0.3 | +0.02±0.02 | -0.5±0.3 |
+| 30 turns, 4 players, Normal | 3200 | 27.6% | -0.1±0.6 | +0.08±0.06 | -0.1±0.6 |
+| 30 turns, 4 players, Hard | 3200 | 21.0% | -0.1±0.4 | -0.02±0.04 | -0.1±0.5 |
+| 50 turns, 2 players, Normal | 3200 | 53.4% | -0.1±0.4 | -0.03±0.03 | -0.1±0.4 |
+| 50 turns, 2 players, Hard | 3200 | 50.7% | -0.5±0.5 | -0.10±0.04 | +0.3±0.5 |
+| 50 turns, 4 players, Normal | 3200 | 26.8% | +0.6±0.6 | +0.11±0.05 | -0.9±0.6 |
+| 50 turns, 4 players, Hard | 3200 | 23.9% | -0.1±0.5 | +0.03±0.03 | -1.0±0.6 |
+| 100 turns, 2 players, Normal | 3200 | 52.9% | -0.1±0.2 | +0.01±0.02 | -0.1±0.2 |
+| 100 turns, 2 players, Hard | 3200 | 50.1% | +0.4±0.4 | +0.14±0.02 | -0.7±0.4 |
+| 100 turns, 4 players, Normal | 3200 | 26.1% | -0.1±0.3 | +0.02±0.02 | -0.1±0.3 |
+| 100 turns, 4 players, Hard | 3200 | 26.9% | -0.6±0.4 | -0.04±0.03 | -0.2±0.4 |
+
+Together: 2 players +0.1 ± 0.2, 4 players −0.1 ± 0.2 (19,200 games each).
+
+**One robot plays for the most Business Points, the others as today:**
+
+| Map | games | wins today | change in wins (points of win share) | change in points | change in Kris Ann's wins |
+|---|---|---|---|---|---|
+| 30 turns, 2 players, Normal | 3200 | 65.6% | -1.5±0.5 | -0.57±0.07 | +1.5±0.5 |
+| 30 turns, 2 players, Hard | 3200 | 46.9% | +0.3±0.2 | +0.10±0.02 | -0.3±0.2 |
+| 30 turns, 4 players, Normal | 3200 | 27.6% | +0.9±0.5 | +0.10±0.05 | -0.2±0.4 |
+| 30 turns, 4 players, Hard | 3200 | 21.0% | -0.0±0.4 | -0.04±0.04 | +0.2±0.4 |
+| 50 turns, 2 players, Normal | 3200 | 53.4% | +0.0±0.0 | +0.00±0.00 | +0.0±0.0 |
+| 50 turns, 2 players, Hard | 3200 | 50.7% | +0.0±0.0 | +0.00±0.00 | +0.0±0.0 |
+| 50 turns, 4 players, Normal | 3200 | 26.8% | +0.2±0.5 | +0.03±0.04 | -0.1±0.4 |
+| 50 turns, 4 players, Hard | 3200 | 23.9% | +0.1±0.4 | +0.05±0.04 | +0.3±0.4 |
+| 100 turns, 2 players, Normal | 3200 | 52.9% | +0.0±0.0 | +0.00±0.00 | +0.0±0.0 |
+| 100 turns, 2 players, Hard | 3200 | 50.1% | +0.0±0.0 | +0.00±0.00 | +0.0±0.0 |
+| 100 turns, 4 players, Normal | 3200 | 26.1% | -0.1±0.3 | +0.03±0.02 | +0.1±0.2 |
+| 100 turns, 4 players, Hard | 3200 | 26.9% | +0.0±0.4 | +0.00±0.03 | +0.4±0.3 |
+
+Together: 2 players −0.2 ± 0.1, 4 players +0.2 ± 0.2 (19,200 games each). ±0.0: with 2 players it changed nothing there.
+
+**All robots play for both +1s** (3,200 games per line; wins in %): fair 42 → 41 of 90. Kris Ann −0.7 on average.
+
+| Map | fair | Backpacker | Business | Luxury | Nomad | Kris Ann | turns without points % | lead changes | won by ≤ 3 % |
+|---|---|---|---|---|---|---|---|---|---|
+| 30 turns, 2 players, Easy | 0 → 0/5 | 75.6 → 73.6 | 74.5 → 76.8 | 73.8 → 72.4 | 73.2 → 74.7 | 25.7 → 25.6 | 32.2 → 32.2 | 3.40 → 3.40 | 31.4 → 30.1 |
+| 30 turns, 2 players, Normal | 1 → 1/5 | 46.6 → 52.9 | 75.9 → 74.1 | 74.8 → 67.8 | 85.3 → 84.4 | 29.5 → 30.3 | 27.1 → 27.2 | 4.33 → 4.34 | 34.4 → 35.8 |
+| 30 turns, 2 players, Hard | 1 → 1/5 | 27.5 → 29.3 | 68.6 → 67.7 | 23.6 → 22.1 | 71.1 → 70.4 | 52.5 → 52.8 | 34.9 → 34.6 | 5.05 → 5.01 | 35.7 → 35.2 |
+| 30 turns, 4 players, Easy | 4 → 5/5 | 26.3 → 27.2 | 20.3 → 20.4 | 30.2 → 29.1 | 27.1 → 29.3 | 22.0 → 20.5 | 32.6 → 32.9 | 4.39 → 4.40 | 44.6 → 46.8 |
+| 30 turns, 4 players, Normal | 2 → 2/5 | 19.1 → 19.0 | 26.1 → 26.3 | 29.3 → 29.6 | 36.8 → 36.0 | 16.4 → 16.6 | 26.8 → 26.7 | 5.00 → 4.99 | 44.3 → 44.2 |
+| 30 turns, 4 players, Hard | 3 → 3/5 | 15.4 → 15.1 | 23.3 → 22.7 | 26.2 → 26.9 | 21.7 → 20.7 | 35.1 → 35.9 | 31.3 → 31.3 | 6.13 → 6.13 | 48.5 → 47.8 |
+| 50 turns, 2 players, Easy | 0 → 0/5 | 74.6 → 75.3 | 67.6 → 70.5 | 66.4 → 67.9 | 71.9 → 72.5 | 29.8 → 28.4 | 25.3 → 25.3 | 5.16 → 5.16 | 31.7 → 31.6 |
+| 50 turns, 2 players, Normal | 2 → 2/5 | 57.4 → 59.1 | 37.4 → 37.7 | 60.3 → 61.9 | 63.3 → 62.2 | 45.3 → 44.6 | 21.7 → 21.7 | 6.05 → 6.06 | 41.4 → 41.1 |
+| 50 turns, 2 players, Hard | 3 → 2/5 | 71.5 → 70.3 | 58.6 → 62.3 | 27.4 → 26.2 | 51.5 → 57.4 | 47.7 → 45.9 | 25.4 → 25.5 | 7.24 → 7.26 | 42.5 → 42.3 |
+| 50 turns, 4 players, Easy | 3 → 2/5 | 30.4 → 32.4 | 25.7 → 26.8 | 21.6 → 20.1 | 29.6 → 30.8 | 19.6 → 17.5 | 26.1 → 26.2 | 6.12 → 6.13 | 44.7 → 43.4 |
+| 50 turns, 4 players, Normal | 3 → 3/5 | 23.2 → 23.6 | 26.3 → 26.5 | 23.1 → 25.2 | 34.0 → 34.3 | 19.9 → 17.7 | 22.0 → 21.9 | 6.91 → 6.90 | 44.6 → 43.5 |
+| 50 turns, 4 players, Hard | 3 → 4/5 | 13.8 → 15.7 | 27.9 → 28.0 | 27.4 → 28.1 | 21.1 → 22.1 | 32.4 → 29.6 | 24.5 → 24.4 | 8.42 → 8.44 | 43.8 → 43.7 |
+| 100 turns, 2 players, Easy | 5 → 4/5 | 59.9 → 60.4 | 59.1 → 59.1 | 55.3 → 55.4 | 57.4 → 56.9 | 42.1 → 42.1 | 28.9 → 28.9 | 9.45 → 9.45 | 43.0 → 43.2 |
+| 100 turns, 2 players, Normal | 3 → 3/5 | 54.4 → 55.1 | 37.6 → 37.4 | 62.7 → 62.8 | 54.0 → 53.2 | 47.8 → 47.8 | 24.8 → 24.8 | 9.31 → 9.31 | 43.1 → 42.3 |
+| 100 turns, 2 players, Hard | 4 → 4/5 | 45.5 → 47.7 | 45.4 → 49.9 | 60.9 → 61.0 | 52.0 → 52.7 | 49.0 → 47.2 | 24.1 → 24.1 | 10.64 → 10.65 | 54.8 → 53.8 |
+| 100 turns, 4 players, Easy | 2 → 2/5 | 35.8 → 35.0 | 25.9 → 27.1 | 21.2 → 20.3 | 30.4 → 31.7 | 15.0 → 14.5 | 28.6 → 28.7 | 11.24 → 11.26 | 46.7 → 46.4 |
+| 100 turns, 4 players, Normal | 3 → 3/5 | 25.1 → 25.8 | 19.7 → 19.5 | 31.1 → 30.6 | 23.4 → 23.6 | 25.6 → 25.3 | 25.4 → 25.4 | 11.69 → 11.70 | 47.7 → 48.4 |
+| 100 turns, 4 players, Hard | 0 → 0/5 | 38.5 → 37.9 | 17.0 → 16.8 | 39.6 → 39.6 | 12.3 → 12.8 | 19.6 → 19.8 | 23.7 → 23.8 | 12.47 → 12.48 | 47.4 → 47.8 |
+
+**One robot uses Skip Turn cleverly, the others never skip** (still running: more lines, and all robots skipping):
+
+| Map | games | wins today | change in wins (points of win share) | change in points | change in Kris Ann's wins | skips a game |
+|---|---|---|---|---|---|---|
+| 30 turns, 2 players, Normal | 1600 | 65.6% | +2.6±1.2 | +0.01±0.12 | -2.5±1.2 | 0.26 |
+| 30 turns, 2 players, Hard | 1600 | 46.9% | +5.0±1.4 | +0.16±0.13 | -4.6±1.5 | 0.32 |
+| 30 turns, 4 players, Normal | 1600 | 27.6% | +3.6±1.3 | +0.37±0.16 | -1.1±1.1 | 0.32 |
+| 30 turns, 4 players, Hard | 1600 | 21.0% | +3.3±1.2 | +0.40±0.16 | -0.8±1.3 | 0.32 |
+| 50 turns, 2 players, Normal | 1600 | 53.4% | +2.7±1.4 | +0.22±0.14 | -3.3±1.4 | 0.37 |
+| 50 turns, 2 players, Hard | 1600 | 50.7% | +3.0±1.6 | +0.04±0.21 | -1.3±1.6 | 0.44 |
+
+Together: 2 players +3.3 ± 0.7 (5,600 games), 4 players +3.4 ± 0.9 (3,200 games). In 127 skips looked at one by one (120 games on each
+of 30/2 Hard, 30/4 Hard, 50/2 Normal), 97 replaced a walk that brought 0 points, 2 a walk that cost points, and 28 closed an area to a rival.
+
+**Not tested yet:** all robots skipping; Skip Turn with 4 players on 50 turns, and on 100 turns; 3 players; people.
