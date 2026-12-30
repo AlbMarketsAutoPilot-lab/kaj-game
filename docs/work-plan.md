@@ -1030,7 +1030,7 @@ and the world map's country popup and zoom
 | B2 | Capitals | ✅ done | `docs/audit-capitals.md` |
 | B3 | All other texts; one hitchhiking try per visit | ✅ done | `docs/audit-texts.md` |
 | B4 | Rules and engine (**high** effort) | ✅ done; A3 and A6 open for the fairness test (below) | `docs/audit-engine.md` |
-| B5 | Screens and app code (medium effort) | next | `docs/audit-screens.md` (to write) |
+| B5 | Screens and app code (medium effort) | report written; waiting for the owner's choice of fixes | `docs/audit-screens.md` |
 
 **For the next fairness test (owner, 2026-12-30):** two gaps of the robots, left out of the audit because they change how robots
 play. Measure them in the lab in that session, each alone against the game without it; keep a fix only if the owner agrees.
