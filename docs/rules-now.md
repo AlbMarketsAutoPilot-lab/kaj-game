@@ -195,7 +195,7 @@ Robots never skip (the effect on fairness is not measured).
 - **Selling:** on their own turn, before moving, a player may offer one business to another player
   who can pay its price; the buyer answers yes or no. One offer per turn, never to a player who is
   travelling.
-- **[Owner, 2026-12-30] Business Points:** the price of a player's businesses is called their Business Points (13 +🏢5=18).
+- **[Owner, 2026-12-30] Business Points:** the price of a player's businesses is called their Business Points (🚶13+🏢5=18).
   **[Owner, 2026-12-30]** The others are called Travel Points. Business Points count at the end but can't pay for anything unless the business is sold. The +1 goes to the most Business Points.
 - **At the end:** each business counts its price; **[Owner, 2026-12-30]** the most Business Points give +1 (not on a tie), and more
   businesses break a tie (section 3).

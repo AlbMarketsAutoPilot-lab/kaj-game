@@ -1384,7 +1384,8 @@ Screens only: no rule, points or save change (saves stay version 22).
 Screen and texts only (`src/web/main.ts`); no rules, points or saves change.
 
 - **Two names:** Travel Points (from new countries and from others using your businesses; for travel and buying businesses) and Business
-  Points (the businesses you own), in the business popup, the guide, card k6 and the buying and selling texts. The header keeps "13 +🏢5=18".
+  Points (the businesses you own), in the business popup, the guide, card k6 and the buying and selling texts. The header shows
+  "🚶13+🏢5=18"; robots have no 🤖 there any more (tap a player to see it).
 - **Too few points for a business for sale:** a dimmed button, "Not enough Travel Points (you need 2)".
 - **Few Travel Points left:** a popup after a person's purchase takes them below their own plane ticket price. Never for the Backpacker or Kris Ann.
 - **No visa!:** a lost visa test has its own popup right after the last answer.

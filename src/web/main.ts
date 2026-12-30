@@ -270,7 +270,7 @@ function renderStart(): void {
   const saved = readSave();
   // The guide starts by itself on the very first ▶ Play (owner's request).
   const guide = (after: () => void, doneLabel?: string) => runGuide({
-    app, geo, areaColour, el, button, businessChip: () => { const c = el('span', { className: 'chip' }, iconEl('luxury'), ' Luxury ', el('b', { textContent: '13' }), pointsWithBusiness(13, 5).slice(2)); c.style.borderColor = 'var(--gold-bright)'; return c; },
+    app, geo, areaColour, el, button, businessChip: () => { const c = el('span', { className: 'chip' }, iconEl('luxury'), ' Luxury 🚶', el('b', { textContent: '13' }), pointsWithBusiness(13, 5).slice(2)); c.style.borderColor = 'var(--gold-bright)'; return c; },
     flag: (country) => { const code = countryFlag(country); return code && FLAGS[code] ? el('img', { className: 'mini-flag', src: FLAGS[code], alt: '' }) : ''; },
     question: (title, text, options, correct, onAnswer, key, note, flags) => {
       const nodes = timedQuestion([title], text, options, correct, onAnswer, QUIZ_SECONDS, key, note);
@@ -1381,8 +1381,8 @@ function render(): void {
   }
 }
 
-// Business Points (owner, 2026-12-30): what a player's businesses cost, shown beside the points: "13 +🏢5=18".
-const pointsWithBusiness = (points: number, value: number) => `${points} +🏢${value}=${points + value}`;
+// Business Points (owner, 2026-12-30): what a player's businesses cost, shown beside the Travel Points: "🚶13+🏢5=18".
+const pointsWithBusiness = (points: number, value: number) => `${points}+🏢${value}=${points + value}`;
 const toBusinessPoints = (n: number, whose = 'Your') => `${whose} ${plural(n, 'Travel Point')} ${n === 1 ? 'turns' : 'turn'} into ${plural(n, 'Business Point')} 🏢.`;
 
 // One small chip per player in the top bar; tapping it opens the full player card.
@@ -1393,7 +1393,7 @@ function renderChips(s: GameState): HTMLElement {
     const p = s.players[seat];
     const points = s.phase === 'finished' ? finalScore(s, p) : p.points;
     const chip = el('button', { className: 'chip' + (p === me && s.phase !== 'finished' ? ' active' : '') + (shownPlayer === seat ? ' open' : ''), title: 'Show details' },
-      dot(seat), ` ${shortOf(seat)}`, p.kind === 'robot' ? el('span', { className: 'bot', textContent: ' 🤖' }) : '', ' ', el('b', { textContent: String(points) }),
+      dot(seat), ` ${shortOf(seat)} `, s.phase === 'finished' ? '' : '🚶', el('b', { textContent: String(points) }),
       // Owner (step 2.12 J6): points + businesses = their total; the most-businesses bonus only in the final ranking.
       businessValue(s, seat) && s.phase !== 'finished' ? pointsWithBusiness(p.points, businessValue(s, seat)).slice(String(p.points).length) : '');
     chip.style.borderColor = colourOf(seat);
@@ -1411,7 +1411,7 @@ function playerCard(s: GameState, seat: number): HTMLElement {
       button('✕', () => { shownPlayer = null; render(); })),
     el('div', { className: 'points', textContent: s.phase === 'finished'
       ? plural(finalScore(s, p), 'point')
-      : `${plural(p.points, 'point')}${businessValue(s, seat) ? ` + 🏢 ${plural(businessValue(s, seat), 'Business Point')}` : ''}` }),
+      : `🚶 ${plural(p.points, 'Travel Point')}${businessValue(s, seat) ? ` + 🏢 ${plural(businessValue(s, seat), 'Business Point')}` : ''}` }),
     el('div', { className: 'small', textContent: `📍 ${area}${p.home ? ` · 🏠 Home: ${areaById.get(p.home)!.name}` : ''}` }),
     el('div', { className: 'small', textContent: p.citizenship
       ? `🛂 Citizen of ${citizenshipName(p.citizenship)}${p.bought ? ` and ${citizenshipName(p.bought)}` : ''}`
