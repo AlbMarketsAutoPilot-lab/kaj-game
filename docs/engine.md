@@ -1410,6 +1410,7 @@ Screen only; no rules, points or saves change.
 
 Screen and texts only; no rules, points or saves change. Still 15 slides.
 
+- **Order:** "Two kinds of points" comes before "Own a business"; the buying and selling texts then use the two names.
 - **Own a business:** no buy button; a tap on the For Sale sign (or the plane) buys the airline, as in the game.
 - **You own the airline!:** the game's "💰 Sell Business" button in place of Next (`action` of a step's `after`); the Luxury Traveler always says
   yes and pays the same price. Then Next.

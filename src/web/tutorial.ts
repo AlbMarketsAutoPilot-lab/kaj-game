@@ -351,23 +351,23 @@ export function runGuide(kit: GuideKit, onDone: () => void, doneLabel = '▶ Sta
           return [challengeRight === null ? 'You can always say no. The trip goes on.'
             : challengeRight ? 'Japan\'s flag is white with a red circle, like the sun. Well done!' : 'Japan\'s flag is white with a red circle, like the sun. Better luck next time!'];
         } } },
+    // Owner (2026-12-30): what a business costs becomes Business Points. First the two kinds of points, then using them.
+    { title: '🏢 Two kinds of points', picture: () => el('div', { className: 'chips guide-chip' }, kit.businessChip()),
+      lines: ['Own a business, and **other players pay you** ==Travel Points== when they buy a ticket or a tour there.',
+        '🚶 ==Travel Points:== earn them by visiting new countries and from your businesses. Use them to travel faster and to buy businesses.',
+        `🏢 **Business Points:** the businesses you own. **The most gives +${MOST_BUSINESS_POINTS_BONUS}** at the end (not on a tie).`,
+        'Kris Ann never owns a business.'] },
     { title: '💼 Own a business', task: true, picture: buyAirline,
       lines: ['Own a business, and **other players\' points come to you** when they use it.', '✈️ airline · ⚓ ferry · 🚆 train · 🚌 bus · 🚗 car · 🏛️ guided tours', '**Tap the For Sale sign to buy this airline!**'],
       after: {
         get title() { return sold ? '🤝 You sold the airline!' : '🎉 You own the airline!'; },
         get lines() {
           return sold
-            ? [`The Luxury Traveler said yes and paid you **${BUSINESS_PRICE.airline} points**, the same price you paid.`, 'Now the flag on the airport is theirs, and so are the points from the tickets.']
-            : ['Your flag is on the airport. When others buy a plane ticket here, the points go to you.', '**Now try selling the same airline!**'];
+            ? [`The Luxury Traveler said yes. Your ${BUSINESS_PRICE.airline} **Business Points** turned back into ${BUSINESS_PRICE.airline} ==Travel Points==.`, 'Now the flag on the airport is theirs, and so are the points from the tickets.']
+            : ['Your flag is on the airport. When others buy a plane ticket here, the points go to you.', `Your ${BUSINESS_PRICE.airline} ==Travel Points== turned into ${BUSINESS_PRICE.airline} **Business Points** 🏢.`, '**Now try selling the same airline!**'];
         },
         picture: () => airportView(sold ? BUYER_FLAG : FLAG),
         action: sellAirline } },
-    // Owner (2026-12-30): what a business costs becomes Business Points.
-    { title: '🏢 Two kinds of points', picture: () => el('div', { className: 'chips guide-chip' }, kit.businessChip()),
-      lines: ['Own a business, and **other players pay you** ==Travel Points== when they buy a ticket or a tour there.',
-        '🚶 ==Travel Points:== earn them by visiting new countries and from your businesses. Use them to travel faster and to buy businesses.',
-        `🏢 **Business Points:** the businesses you own. **The most gives +${MOST_BUSINESS_POINTS_BONUS}** at the end (not on a tie).`,
-        'Kris Ann never owns a business.'] },
     // Step 2.11 (owner): clearer texts, and a real visa test instead of raising a flag.
     { title: '🛂 Citizenship and visas', task: true, picture: visaTest,
       lines: ['You are a **citizen of your home country**. (Only the Digital Nomad has none.)', `To enter **another player\'s country** you need a **visa**: pass a small test and give ${VISA_PRICE} points.`, '**France belongs to another player. Try it!**'],
