@@ -429,11 +429,8 @@ function reef(){const k='pcr-',r=seeded(184),W0=196;
  return wrap(defs(k,[[0,'#10294a'],[.2,'#4a7690'],[.33,'#f3b08c'],[1,'#f8d3a0']],lg(k+'w',[0,'#3fb9bd'],[.35,'#1f8398'],[1,'#0a3b55'])),b)}
 
 const all={alaska:glacierBay,'usa-west':goldenGate,'usa-east':centralPark,'canada-west':banff,'canada-central':wheat,'canada-east':maple,'russia-west':basil,'russia-east':baikal,'russia-far-east':kamchatka,'china-west':fort,'china-east':lanterns,'brazil-north':manaus,'brazil-south':carnival,'australia-west':pinnacles,'australia-east':reef};
-// Drawn, but waiting for the owner's OK: not written.
-const WAITING=['usa-west','australia-east'];
 const dir=new URL('../assets/postcards/',import.meta.url);
 for(const [id,draw] of Object.entries(all)){
- if(WAITING.includes(id))continue;
  const s=draw().replace(/(\.\d*?[1-9])0+(?=[^\d])/g,'$1');
  writeFileSync(new URL(`${id}.svg`,dir),s);
  console.log(`${id}: ${Math.round(s.length/1024)} KB`);
