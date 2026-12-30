@@ -26,6 +26,7 @@ import { areaAt, buildGeo, colourAreas, continentBox, glowFor, innerBorders, isO
 import { airport, busStop, carRental, citizenFlag, forSale, monument, pawn, place, port, station } from './props.ts';
 import { iconEl, iconUse, installIcons, PROFILE_COLOUR } from './icons.ts';
 import { hitchScene, tripScene, wonderScene } from './scenes.ts';
+import { albumSeen, collectCards, gameCards, loadAlbum, postcardOf, startCards } from './postcards.ts';
 import { guideSeen, runGuide } from './tutorial.ts';
 import { play, setMusic, setMusicSpeed, soundOn, startTimer, stopTimer, toggleSound, type SoundName } from './sound.ts';
 
@@ -110,11 +111,15 @@ let continents: Continent[] = [];
 let geo: ReturnType<typeof buildGeo> = new Map();
 let worldBox: Box;
 let areaColour = new Map<string, string>();
-function useMap(m: GameMap): void {
+function drawnMap(m: GameMap) {
   if (!drawn.has(m.id)) {
     const g = buildGeo(m, SHAPES[m.id], centres[m.id]);
     drawn.set(m.id, { geo: g, colour: colours[m.id] ? new Map(Object.entries(colours[m.id])) : colourAreas(m, g) });
   }
+  return drawn.get(m.id)!;
+}
+function useMap(m: GameMap): void {
+  drawnMap(m);
   gameMap = m;
   areaById = new Map(m.areas.map((a) => [a.id, a]));
   continents = [...new Set(m.areas.map((a) => a.continent))];
@@ -298,7 +303,8 @@ function renderStart(): void {
   app.replaceChildren(
     el('section', { className: 'poster' },
       POSTER ? el('img', { src: POSTER, alt: "Kris Ann's Journey" }) : title(),
-      el('div', { className: 'poster-buttons' }, play, resume ?? '', howTo, records, soundButton()),
+      el('div', { className: 'poster-buttons' }, play, resume ?? '', howTo, records,
+        el('div', { className: 'poster-pair' }, button('📮 Postcards', () => openOverlay(albumBox())), soundButton())),
       el('footer', { className: 'poster-legal' },
         el('p', {}, legalLink('privacy'), legalLink('copyright')),
         el('p', { textContent: '© 2026 Connect AL. All rights reserved.' }))),
@@ -395,6 +401,7 @@ function renderSetup(): void {
       clearClock();
       writeAnswered(null, null);
       try { localStorage.removeItem(LEARNED_KEY); } catch { /* not kept */ }
+      startCards();
       useMap(mapFor(turns));
       state = createGame({ seats, seed }, gameMap);
       render();
@@ -632,6 +639,8 @@ function act(action: Action): void {
   const before = state;
   state = apply(state, gameMap, action);
   const after = state.players[mover.seat];
+  // Every new area of a person puts its postcard in the album.
+  collectCards(state.players.flatMap((p, i) => (p.kind === 'human' ? p.visitedAreas.filter((a) => !before.players[i].visitedAreas.includes(a)) : [])));
   const lines: string[] = [];
   stopTimer();
   clearClock();
@@ -942,7 +951,9 @@ function finishPopup(s: GameState): HTMLElement {
             el('small', { textContent: scoreDetail(s, seat).replace('; ', ' · ') })),
           el('div', { className: 'ppbs' }, ...passport));
       })),
-      el('div', { className: 'row' }, again, records)));
+      ),
+    el('div', { className: 'row fin-buttons' }, again, records, ...(gameCards().length > 0
+      ? [button('📮 New postcards', () => openOverlay(albumBox(gameCards())))] : [])));
 }
 
 // Step 2.10: each person's win goes into the records on this device once per game (robots never).
@@ -1053,6 +1064,69 @@ const milestones = (total: number) => [
   { key: 'milestone-half', round: total / 2 + 1, title: '🧭 Halfway there!', text: `Half of your journey is already behind you: ${total / 2} more turns to go. Think about where you still want to go!` },
   { key: 'milestone-last', round: total - 4, title: '⏳ The last five turns!', text: 'These are the last five turns of the journey. Make them count: new areas, wonders and the continents you still need!' },
 ];
+
+// ---------- postcards (owner, 2026-12-30) ----------
+
+// Every area of the three maps once, with the map it is drawn from (the shortest game that has it).
+const cardAreas = [30, 50, 100].map((n) => mapFor(n as GameLength)).reduce((all, m) => {
+  for (const a of m.areas) if (!all.has(a.id)) all.set(a.id, { area: a, map: m });
+  return all;
+}, new Map<string, { area: Area; map: GameMap }>());
+
+// One postcard: the area's shape (or its wonder), the flag as a stamp and a fact. `small`: only the picture, for the album.
+function postcard(id: string, small = false, isNew = false): HTMLElement {
+  const { area, map } = cardAreas.get(id)!;
+  const { fact, pictures } = postcardOf(id, map.facts?.[id] ?? []);
+  const { geo: shapes, colour } = drawnMap(map);
+  const { core, path } = shapes.get(id)!;
+  const k = squeeze(core);
+  const m = 0.06 * Math.max(core.w * k, core.h);
+  const picture = area.wonder ? wonderScene(id)
+    : svg('svg', { viewBox: `${core.x * k - m} ${core.y - m} ${core.w * k + 2 * m} ${core.h + 2 * m}`, class: 'pcard-shape' },
+      svg('path', { transform: `scale(${k} 1)`, d: path, fill: colour.get(id)!, stroke: '#fff', 'stroke-width': 1.5, 'vector-effect': 'non-scaling-stroke' }));
+  const names = area.countries ?? [];
+  const code = countryFlag(names.find((c) => fact.includes(c)) ?? names[0] ?? '');
+  const front = el('div', { className: `pcard-front c-${area.continent.replace(' ', '-')}` }, picture,
+    area.wonder ? '' : el('span', { className: 'pcard-icons', textContent: pictures }),
+    el('div', { className: 'pcard-hello' }, small ? '' : el('small', { textContent: 'Greetings from' }), el('b', { textContent: area.name })));
+  return el('div', { className: `pcard${small ? ' small' : ''}${isNew ? ' new' : ''}` }, front,
+    small ? '' : el('div', { className: 'pcard-back' },
+      code && FLAGS[code] ? el('img', { className: 'pcard-stamp', src: FLAGS[code], alt: '' }) : '', el('span', { className: 'pcard-mark', textContent: 'KAJ' }),
+      el('p', { textContent: fact })),
+    isNew ? el('span', { className: 'pcard-new', textContent: 'NEW' }) : '');
+}
+// One big card over everything; `back`: what Close returns to (the album), or nothing.
+function cardPopup(id: string, back?: () => void): HTMLElement {
+  const shut = button('✕ Close', back ?? closeOverlay);
+  shut.className = 'pp-x';
+  return el('div', { className: 'modal-back pp-back' }, postcard(id), shut);
+}
+// The album. With `only` (the end of a game): just those cards. On the home page: all, by continent, the missing ones as "?".
+function albumBox(only?: string[], tab?: Continent): HTMLElement {
+  const album = loadAlbum();
+  const all = [...cardAreas.values()].map((x) => x.area);
+  const tabs = [...new Set(all.map((a) => a.continent))];
+  const shown = tab ?? tabs.find((c) => all.some((a) => a.continent === c && album[a.id] === 1)) ?? tabs[0];
+  const list = only ? only.map((id) => cardAreas.get(id)!.area) : all.filter((a) => a.continent === shown).sort((a, b) => (album[b.id] ?? -1) - (album[a.id] ?? -1)); // the new ones first, the missing ones last
+  const again = () => openOverlay(albumBox(only, shown));
+  const close = button('✕ Close', () => { if (!only) albumSeen(); closeOverlay(); });
+  close.className = 'pp-x';
+  return el('div', { className: 'modal-back pp-back' }, el('div', { className: 'modal card gold album' },
+    el('h2', { className: 'big-title', textContent: only ? `📮 New postcards · ${only.length}` : `📮 Postcards · ${Object.keys(album).length} of ${all.length}` }),
+    only ? '' : el('div', { className: 'pp-tabs' }, ...tabs.map((c) => {
+      const of = all.filter((a) => a.continent === c);
+      const b = button(`${c.replace('North ', 'N. ').replace('South ', 'S. ')} ${of.filter((a) => a.id in album).length}/${of.length}`, () => openOverlay(albumBox(undefined, c)));
+      if (c === shown) b.className = 'on';
+      if (of.some((a) => album[a.id] === 1)) b.classList.add('has-new');
+      return b;
+    })),
+    el('div', { className: 'album-grid' }, ...list.map((a) => {
+      if (!only && !(a.id in album)) return el('div', { className: 'pcard small none' }, el('span', { textContent: '?' }), el('b', { textContent: a.name }));
+      const b = el('button', { className: 'album-card', title: `Postcard from ${a.name}` }, postcard(a.id, true, !only && album[a.id] === 1));
+      b.addEventListener('click', () => openOverlay(cardPopup(a.id, again)));
+      return b;
+    }))), close);
+}
 
 // The last five turns (owner, 2026-12-30): the ranking now, and one true tip for this player.
 function lastFiveBox(s: GameState, me: Player): HTMLElement[] {
@@ -1497,6 +1571,9 @@ function renderTurn(s: GameState, actions: Action[], isRobot: boolean): HTMLElem
     }
     // Title, then the action buttons, then the guide (owner's order, task 14 B2).
     box.append(el('h2', {}, who, `, you are in ${here.name}`));
+    const see = button('See Postcard', () => openOverlay(cardPopup(here.id)));
+    // Only while the player stands in an area visited for the first time.
+    if (me.kind === 'human' && me.visitedAreas[me.visitedAreas.length - 1] === here.id) box.append(el('p', { className: 'small postcard-note' }, `📮 Postcard from ${here.name} `, see));
     if (actions.some((a) => a.type === 'blocked' || a.type === 'goHome') && blockedByMoney(s, gameMap, me)) {
       const homeName = areaById.get(homeFor(s, gameMap, me))!.name;
       const left = GO_HOME_TURNS - 1 - me.broke;

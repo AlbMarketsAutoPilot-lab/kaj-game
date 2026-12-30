@@ -659,3 +659,39 @@ button.turn-chip:hover:not(:disabled) { filter: brightness(1.2); }
 .learned-fact { display: flex; align-items: center; gap: 12px; text-align: left; margin: 6px 0; padding: 8px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.06); }
 .learned-fact img { width: 44px; border-radius: 4px; flex: none; }
 .learned-icon { width: 44px; flex: none; text-align: center; font-size: 1.6rem; }
+
+/* Owner (2026-12-30): the postcard's line, as small as the other notes. */
+.postcard-note { margin: 2px 0; text-align: center; }
+.postcard-note button { min-height: 0; padding: 0 9px; font-size: inherit; line-height: 1.5; border-color: var(--accent); margin-left: 4px; }
+/* The postcards and their album. */
+.pcard { position: relative; display: flex; gap: 10px; width: min(560px, 100%); height: min(290px, calc(78vh / var(--ui-zoom, 1))); padding: 10px; background: #fff8e7; color: #333; border-radius: 10px; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.55); text-align: left; }
+.pcard-front { position: relative; flex: 1.15; min-width: 0; border-radius: 6px; overflow: hidden; }
+.pcard-shape { position: absolute; inset: 8px 8px 58px; width: calc(100% - 16px); height: calc(100% - 66px); }
+.pcard .wonder-scene { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border: 0; border-radius: 0; background: none; aspect-ratio: auto; max-height: none; max-width: none; }
+.pcard .wonder-scene svg { width: 100%; height: 100%; }
+.pcard-icons { position: absolute; top: 6px; right: 8px; font-size: 2rem; }
+.pcard-hello { position: absolute; left: 8px; right: 8px; bottom: 8px; padding: 3px 6px; border-radius: 6px; background: rgba(255, 255, 255, 0.9); color: #a3322b; text-align: center; line-height: 1.15; }
+.pcard-hello small { display: block; font-size: 0.75rem; }
+.pcard-back { flex: 1; min-width: 0; padding: 2px 4px 0 12px; border-left: 1px solid #ccb; }
+.pcard-back p { clear: both; margin: 0; padding-top: 14px; font-size: 1.05rem; line-height: 1.4; }
+.pcard-stamp { float: right; height: 46px; padding: 3px; border: 3px dotted #bba; }
+.pcard-mark { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border: 2px solid #a3322b; border-radius: 50%; color: #a3322b; font-size: 0.8rem; font-weight: 700; transform: rotate(-12deg); }
+.c-Europe { background: linear-gradient(#9fc6ee, #e3eefb); } .c-Asia { background: linear-gradient(#f4b8a8, #fdeade); } .c-Africa { background: linear-gradient(#f6cf7e, #fdf1d2); }
+.c-North-America { background: linear-gradient(#9ed8b4, #e4f6ea); } .c-South-America { background: linear-gradient(#cdb0ea, #f1e8fb); } .c-Oceania { background: linear-gradient(#8fd8e4, #e0f6f9); }
+.poster-pair { display: flex; gap: 6px; align-items: center; }
+.fin-buttons { grid-column: 1 / -1; margin: 0; }
+.album { width: min(860px, 100%); max-height: calc(94vh / var(--ui-zoom, 1)); display: flex; flex-direction: column; padding: 8px 10px; text-align: center; }
+.album .big-title { margin: 0 0 4px; font-size: 1.15rem; }
+.album .pp-tabs { flex-wrap: wrap; justify-content: center; gap: 4px; margin: 0 0 6px; }
+.album .pp-tabs button { font-size: 0.8rem; padding: 4px 9px; }
+.album .pp-tabs .has-new { border-color: var(--gold-bright, #f3d27a); }
+.album-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; overflow-y: auto; min-height: 0; padding: 3px; }
+.album-card { all: unset; cursor: pointer; display: block; }
+.pcard.small { width: 100%; height: 92px; padding: 5px; box-shadow: none; box-sizing: border-box; }
+.small .pcard-shape { inset: 4px 4px 24px; width: calc(100% - 8px); height: calc(100% - 28px); }
+.small .pcard-icons { font-size: 0.95rem; top: 1px; right: 3px; }
+.small .pcard-hello { left: 3px; right: 3px; bottom: 3px; padding: 1px 2px; font-size: 0.68rem; line-height: 1.1; }
+.pcard.new { outline: 3px solid #f3c623; }
+.pcard-new { position: absolute; top: -2px; left: -2px; padding: 1px 6px; border-radius: 6px; background: #f3c623; color: #3a2a00; font-size: 0.68rem; font-weight: 800; }
+.pcard.none { flex-direction: column; align-items: center; justify-content: center; gap: 0; background: rgba(255, 255, 255, 0.08); color: #a9c4bd; text-align: center; font-size: 0.7rem; }
+.pcard.none span { font-size: 1.8rem; line-height: 1.2; }

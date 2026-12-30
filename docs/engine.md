@@ -1362,3 +1362,17 @@ Screens only: no rule, points or save change (saves stay version 22).
   counter replaces the round ("5 turns left" to "Last turn!"); the music plays 12% faster (`setMusicSpeed`).
 - **What I learned:** a button under "Passport" at the end of the game. It opens 3 facts from the person's own questions, wrong answers
   first, then facts of areas visited. The answers are kept on the device (`kaj-learned`) and cleared when a new game starts.
+
+## Postcards (owner-approved 2026-12-30)
+
+`src/web/postcards.ts`; no rules, points or saves change.
+
+- **Cards:** one for every area of the three maps (167): the area's shape or its wonder's picture, a flag stamp and one of the area's own
+  facts. The table `CARDS` gives the number of the fact and the small pictures. If an area's facts change order, check its number there.
+- **Album:** one for everybody on the device (`kaj-postcards`; 1 = new, 0 = seen). Every new area of a person, home included, adds its card;
+  robots add none. Clearing the app's data deletes it.
+- **In the game:** a one-line note "Postcard from …" with "See Postcard" in the right panel, on a person's turn, in the area they visited
+  for the first time.
+- **Home page:** "Postcards" opens the album, by continent, new cards first with a NEW label. Closing it clears the labels.
+- **End of the game:** "New postcards" (only if there are any) shows the cards this game added (`kaj-postcards-game`, cleared when a new
+  game starts).
