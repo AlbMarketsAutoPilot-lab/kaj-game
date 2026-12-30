@@ -1423,3 +1423,13 @@ Screen and texts only; no rules, points or saves change. Still 15 slides.
   `scripts/postcards-make.mjs` into `assets/postcards/`.
 - **New facts on the cards** (the game's own facts, by number in `src/web/postcards.ts`): USA West (Golden Gate Bridge), USA East (Central Park), Alaska, Siberia, Russia Far East,
   China West, Brazil North, Australia West, Australia East (Great Barrier Reef).
+
+## Small things after the postcards (owner, 2026-12-30)
+
+- The map's note ("No land border…") is removed when a popup or the country popup opens; it used to cover it.
+- Wonder postcards: a night sky (`.pcard-front.night`), and the drawing fills the card (`preserveAspectRatio` slice).
+- The owner's flag at an airport stands beside the plane, not on its nose (`airport` in `props.ts`).
+- "Traveller" everywhere on screen (it was also "Traveler"). The older documents keep their spelling.
+- "Travel Points" in the turn popup and at the guide's airline price; "visiting new areas" (not countries) in the guide
+  and the business popup; "+1 point" under the map; the repeated first sentence of "Own a business" is gone.
+- The other 141 postcards (map and emojis) stay as they are (owner).

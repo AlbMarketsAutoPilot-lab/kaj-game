@@ -35,8 +35,8 @@ import { play, setMusic, setMusicSpeed, soundOn, startTimer, stopTimer, toggleSo
 // before the profiles are chosen they are "Player 1", "Player 2"…
 const PROFILE_LABEL: Record<Profile, string> = {
   backpacker: 'Backpacker',
-  business: 'Business Traveler',
-  luxury: 'Luxury Traveler',
+  business: 'Business Traveller',
+  luxury: 'Luxury Traveller',
   nomad: 'Digital Nomad',
   krisann: 'Kris Ann',
 };
@@ -914,7 +914,7 @@ function finishPopup(s: GameState): HTMLElement {
   const r = s.result!;
   const { places, date } = recordWins(s);
   const humanWinners = r.winners.filter((w) => s.players[w].kind === 'human');
-  // Audit 2.13: a shared win names every winner ("… shares the cup with Luxury Traveler 🤖").
+  // Audit 2.13: a shared win names every winner ("… shares the cup with Luxury Traveller 🤖").
   const robotWinners = r.winners.filter((w) => s.players[w].kind !== 'human').map((w) => `${nameOf(w)} 🤖`);
   const people = humanWinners.map((w) => nameOf(w)).join(' and ');
   const title = humanWinners.length === 0
@@ -1099,9 +1099,11 @@ function postcard(id: string, small = false, isNew = false): HTMLElement {
   const picture = drawing ? wonderScene(id)
     : svg('svg', { viewBox: `${core.x * k - m} ${core.y - m} ${core.w * k + 2 * m} ${core.h + 2 * m}`, class: 'pcard-shape' },
       svg('path', { transform: `scale(${k} 1)`, d: path, fill: colour.get(id)!, stroke: '#fff', 'stroke-width': 1.5, 'vector-effect': 'non-scaling-stroke' }));
+  // A wonder has no sky of its own: the card gives it a night sky, and the drawing fills the card (owner, 2026-12-30).
+  if (area.wonder) picture.querySelector('svg')?.setAttribute('preserveAspectRatio', 'xMidYMax slice');
   const names = area.countries ?? [];
   const code = countryFlag(names.find((c) => fact.includes(c)) ?? names[0] ?? '');
-  const front = el('div', { className: `pcard-front c-${area.continent.replace(' ', '-')}` }, picture,
+  const front = el('div', { className: `pcard-front ${area.wonder ? 'night' : `c-${area.continent.replace(' ', '-')}`}` }, picture,
     drawing ? '' : el('span', { className: 'pcard-icons', textContent: pictures }),
     el('div', { className: 'pcard-hello' }, small ? '' : el('small', { textContent: 'Greetings from' }), el('b', { textContent: area.name })));
   return el('div', { className: `pcard${small ? ' small' : ''}${isNew ? ' new' : ''}` }, front,
@@ -1314,6 +1316,7 @@ function render(): void {
 
   // The popup over the board (task 14 B2): main events show here, the right side is for info.
   let modal = renderModal(s, actions, isRobot);
+  if (modal || atlas) mapNote = null; // the map's note never covers a popup (owner, 2026-12-30)
   // The pause after a closed popup: the board shows, and taps wait until the next popup opens.
   clearTimeout(pauseTimer);
   if (modal && Date.now() < pauseUntil) {
@@ -1684,7 +1687,7 @@ function gainLabel(s: GameState, action: Action, to: Area): string {
 }
 
 // What a walk badge means, in words (owner, M5): shown on hover, and as the legend under the map.
-const WALK_LEGEND = '🚶 walk · +1 points · +0 visited · 🧩 big-country part · 💰 fee';
+const WALK_LEGEND = '🚶 walk · +1 point · +0 visited · 🧩 big-country part · 💰 fee';
 function walkHint(text: string, name: string): string {
   const parts = [`Walk to ${name} (uses your turn).`];
   const gain = /\+(\d+)/.exec(text);
@@ -2128,7 +2131,7 @@ function renderGuide(s: GameState, actions: Action[]): HTMLElement | string {
       kind === 'bus' ? ` The bus gives the whole country's points at once: Russia +${bigCountryReward(me.profile, 3)} or China +${bigCountryReward(me.profile, 2)}; its other parts still give +1 each when you visit them.` : ''} Tap the ${words.vehicle}.`);
   }
   if (actions.some((a) => a.type === 'buyCitizenship')) {
-    lines.push(`🛂 Business Traveler: you can take a 2nd citizenship here, for free and only once (the button above). Then the other players take a visa test and pay you ${plural(VISA_PRICE, 'point')} each time they enter (Luxury pays without a test).`);
+    lines.push(`🛂 Business Traveller: you can take a 2nd citizenship here, for free and only once (the button above). Then the other players take a visa test and pay you ${plural(VISA_PRICE, 'point')} each time they enter (Luxury pays without a test).`);
   }
 
   const off = el('input', { type: 'checkbox' });
@@ -2218,7 +2221,7 @@ function renderModal(s: GameState, actions: Action[], isRobot: boolean): Modal |
     const node = passportBook({ ...passportData(s, p, new Date()), stamps: [] }, () => { startPassport = null; render(); }, {
       title: '🎉 Congratulations!',
       text: ['You are a citizen of ', el('strong', { textContent: country }), ', and all other players need a visa to enter your home country.',
-        // Owner (step 2.12 J6): the Business Traveler only; no passport is shown for the 2nd citizenship.
+        // Owner (step 2.12 J6): the Business Traveller only; no passport is shown for the 2nd citizenship.
         ...(p.profile === 'business' ? [' You can have a second citizenship in another country of your choice.'] : [])],
       button: "✔ Let's go",
     });
@@ -2371,7 +2374,7 @@ function renderModal(s: GameState, actions: Action[], isRobot: boolean): Modal |
     const turnNode = wrap(el('div', { className: 'handover' },
       el('div', { className: 'handover-icon' }, me.profile ? iconEl(me.profile) : dot(me.seat)),
       el('h2', { className: 'big-title', textContent: `${nameOf(me.seat)}, it's your turn!` }),
-      el('p', { textContent: `Round ${s.round} of ${s.totalRounds}${where ? ` · 📍 ${where}` : ''} · ${plural(me.points, 'point')}` }),
+      el('p', { textContent: `Round ${s.round} of ${s.totalRounds}${where ? ` · 📍 ${where}` : ''} · ${plural(me.points, 'Travel Point')}` }),
       row('🌍 Whole continents · tap one to see areas to visit', continentsList),
       row('🧩 Big countries', bigList),
       el('div', { className: 'turn-last' }, ...last),
@@ -2412,7 +2415,7 @@ function renderModal(s: GameState, actions: Action[], isRobot: boolean): Modal |
   if (s.phase === 'play' && me.kind === 'human' && !isRobot && !seenCards.has(bizKey) && !infoOff('business') && actions.some((a) => a.type === 'buy')) {
     return info('business', '🏢 You can buy a business!', [
       'Own a business, and other players pay you ==Travel Points== when they buy a ticket or a tour there.',
-      '🚶 ==Travel Points:== earn them by visiting new countries and from your businesses. Use them to travel faster and to buy businesses.',
+      '🚶 ==Travel Points:== earn them by visiting new areas and from your businesses. Use them to travel faster and to buy businesses.',
       `🏢 **Business Points:** the businesses you own. The most gives +${MOST_BUSINESS_POINTS_BONUS} at the end (not on a tie).`,
       'Need Travel Points? **Sell** a business to another player.',
     ], () => { seenCards.add(bizKey); render(); });
@@ -2505,7 +2508,7 @@ function renderModal(s: GameState, actions: Action[], isRobot: boolean): Modal |
     yes.className = 'primary';
     return { turn: false, node: wrap(el('div', {},
       el('h2', { textContent: `🛂 A 2nd citizenship: ${where}` }),
-      el('p', { textContent: `Business Traveler: you may take one 2nd citizenship, for free. Then every other player takes a visa test and pays you a ${VISA_PRICE}-point visa each time they enter ${where} (Luxury pays without a test). You can do this only once in the game; it doesn't end your turn and doesn't count at the end.` }),
+      el('p', { textContent: `Business Traveller: you may take one 2nd citizenship, for free. Then every other player takes a visa test and pays you a ${VISA_PRICE}-point visa each time they enter ${where} (Luxury pays without a test). You can do this only once in the game; it doesn't end your turn and doesn't count at the end.` }),
       el('div', { className: 'row' }, yes, button('Not now', () => { citizenPopup = false; render(); })))) };
   }
   // Every call to action is a popup (owner's request): quiz, test, challenge, fees, an offer,
@@ -3070,9 +3073,9 @@ function renderPopup(s: GameState, p: { kind: PopupKind; area: string }, myTurn:
     const c = s.players.find((x) => citizenAreas(x).includes(p.area))!;
     box.append(el('div', { className: 'row spread' }, el('h3', { textContent: `🛂 ${citizenshipName(citizenshipOf(c, p.area)!)}` }), close),
       el('p', { className: 'small', textContent: c === me
-        ? `You are a citizen here: every other player takes a visa test and pays you a ${VISA_PRICE}-point visa to enter (Luxury pays without a test; the Business Traveler takes the test but never pays).`
+        ? `You are a citizen here: every other player takes a visa test and pays you a ${VISA_PRICE}-point visa to enter (Luxury pays without a test; the Business Traveller takes the test but never pays).`
         : me.profile === 'luxury' ? `${nameOf(c.seat)} is a citizen here: to enter you pay ${nameOf(c.seat)} a ${VISA_PRICE}-point visa (no test for Luxury).`
-        : me.profile === 'business' ? `${nameOf(c.seat)} is a citizen here: to enter you pass a visa test (no visa to pay for the Business Traveler).`
+        : me.profile === 'business' ? `${nameOf(c.seat)} is a citizen here: to enter you pass a visa test (no visa to pay for the Business Traveller).`
         : `${nameOf(c.seat)} is a citizen here: to enter you pass a visa test and pay ${nameOf(c.seat)} a ${VISA_PRICE}-point visa.` }));
     return box;
   }

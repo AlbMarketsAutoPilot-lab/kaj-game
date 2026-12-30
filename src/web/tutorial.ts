@@ -166,7 +166,7 @@ export function runGuide(kit: GuideKit, onDone: () => void, doneLabel = '▶ Sta
   let sold = false;
   const buyAirline = (done: () => void): Node => el('div', {},
     airportView(undefined, () => { play('coins'); gain(-BUSINESS_PRICE.airline); done(); }),
-    el('p', { className: 'small', textContent: `🇬🇧 UK & Ireland · airline: ${BUSINESS_PRICE.airline} points` }));
+    el('p', { className: 'small', textContent: `🇬🇧 UK & Ireland · airline: ${BUSINESS_PRICE.airline} Travel Points` }));
   // The game's own "Sell Business" button; here the other player always says yes.
   const sellAirline = (redraw: () => void): Node | null => {
     if (sold) return null;
@@ -271,7 +271,7 @@ export function runGuide(kit: GuideKit, onDone: () => void, doneLabel = '▶ Sta
   };
 
   // Owner (J6): the five travellers, each with strengths and weaknesses.
-  const TRAVELLERS: [Parameters<typeof iconEl>[0], string][] = [['krisann', 'Kris Ann'], ['backpacker', 'Backpacker'], ['business', 'Business Traveler'], ['luxury', 'Luxury Traveler'], ['nomad', 'Digital Nomad']];
+  const TRAVELLERS: [Parameters<typeof iconEl>[0], string][] = [['krisann', 'Kris Ann'], ['backpacker', 'Backpacker'], ['business', 'Business Traveller'], ['luxury', 'Luxury Traveller'], ['nomad', 'Digital Nomad']];
   const travellers = (): Node => el('div', { className: 'guide-ways' },
     ...TRAVELLERS.map(([p, name]) => el('div', { className: 'guide-way' }, el('div', { className: 'guide-way-icon' }, iconEl(p)), el('strong', { textContent: name }))));
 
@@ -354,17 +354,17 @@ export function runGuide(kit: GuideKit, onDone: () => void, doneLabel = '▶ Sta
     // Owner (2026-12-30): what a business costs becomes Business Points. First the two kinds of points, then using them.
     { title: '🏢 Two kinds of points', picture: () => el('div', { className: 'chips guide-chip' }, kit.businessChip()),
       lines: ['Own a business, and **other players pay you** ==Travel Points== when they buy a ticket or a tour there.',
-        '🚶 ==Travel Points:== earn them by visiting new countries and from your businesses. Use them to travel faster and to buy businesses.',
+        '🚶 ==Travel Points:== earn them by visiting new areas and from your businesses. Use them to travel faster and to buy businesses.',
         `🏢 **Business Points:** the businesses you own. **The most gives +${MOST_BUSINESS_POINTS_BONUS}** at the end (not on a tie).`,
         'Kris Ann never owns a business.'] },
     { title: '💼 Own a business', task: true, picture: buyAirline,
-      lines: ['Own a business, and **other players\' points come to you** when they use it.', '✈️ airline · ⚓ ferry · 🚆 train · 🚌 bus · 🚗 car · 🏛️ guided tours', '**Tap the For Sale sign to buy this airline!**'],
+      lines: ['✈️\u00a0airline · ⚓\u00a0ferry · 🚆\u00a0train · 🚌\u00a0bus · 🚗\u00a0car · 🏛️\u00a0guided\u00a0tours', '**Tap the For Sale sign to buy this airline!**'],
       after: {
         get title() { return sold ? '🤝 You sold the airline!' : '🎉 You own the airline!'; },
         get lines() {
           return sold
-            ? [`The Luxury Traveler said yes. Your ${BUSINESS_PRICE.airline} **Business Points** turned back into ${BUSINESS_PRICE.airline} ==Travel Points==.`, 'Now the flag on the airport is theirs, and so are the points from the tickets.']
-            : ['Your flag is on the airport. When others buy a plane ticket here, the points go to you.', `Your ${BUSINESS_PRICE.airline} ==Travel Points== turned into ${BUSINESS_PRICE.airline} **Business Points** 🏢.`, '**Now try selling the same airline!**'];
+            ? [`The Luxury Traveller said yes. Your ${BUSINESS_PRICE.airline} **Business Points** turned back into ${BUSINESS_PRICE.airline} ==Travel Points==.`, 'Now the flag on the airport is theirs, and so are the points from the tickets.']
+            : ['Your flag is on the airport. When others buy a plane ticket here, the points go to you.', `Your ${BUSINESS_PRICE.airline} ==Travel Points== turned into ${BUSINESS_PRICE.airline} **Business\u00a0Points**\u00a0🏢.`, '**Now try selling the same airline!**'];
         },
         picture: () => airportView(sold ? BUYER_FLAG : FLAG),
         action: sellAirline } },
