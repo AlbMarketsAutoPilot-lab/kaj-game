@@ -1416,3 +1416,11 @@ Screen and texts only; no rules, points or saves change. Still 15 slides.
   yes and pays the same price. Then Next.
 - **Gold words:** "Travel Points" has the gold of the points in the slide "Two kinds of points" and in the business popup (`==…==` in a text);
   "sell" is bold in the popups' texts.
+
+## New pictures for the big countries' postcards (owner-approved 2026-12-30)
+
+- **Style:** as the wonders: night, moonlight, warm lights; landscapes, buildings and objects, no people or animals. Made by
+  `scripts/postcards-make.mjs` into `assets/postcards/`.
+- **New facts on the cards** (the game's own facts, by number in `src/web/postcards.ts`): USA East (Central Park), Alaska, Siberia, Russia Far East,
+  China West, Brazil North, Australia West.
+- **Waiting for the owner's OK:** USA West (Golden Gate Bridge, fact 5) and Australia East (Great Barrier Reef, fact 0): `WAITING` in the script.
