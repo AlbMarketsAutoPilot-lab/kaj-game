@@ -1282,3 +1282,66 @@ at most 0.10 times a game. It doesn't think about who gets the ticket money.
 against Hard Kris Ann, 2 players: her wins −13.0 ± 3.0 (30 turns, 800 games), −16.0 ± 5.3 (50 turns, 400 games).
 
 **Not tested:** that stronger robot on 100 turns or with 4 players (hours per line); 3 players for each cause; real people.
+
+## The last fairness test, Part 3 (2026-12-31): the open notes, one by one and together
+
+The game's own robots, 2 and 4 players, 30, 50 and 100 turns, every player at the same level; each change alone in a copy (`kris-ann.mjs`),
+compared with today's same games. ± is the 95% margin; "points outside the target" is the average distance of a result from the fair range.
+
+| Change | games | fair | points outside the target | turns without points % | lead changes |
+|---|---|---|---|---|---|
+| A3 fixed (Normal, Hard) | 38,400 | 28 → 29 of 60 | 3.60 → 3.65 | 26.0 → 26.0 | 7.77 → 7.77 |
+| A6 fixed (Easy) | 38,400 | 15 → 15 of 30 | 4.37 → 4.37 | 28.9 → 28.9 | 6.63 → 6.63 |
+| No +1 for the most Business Points | 115,200 | 46 → 48 of 90 | 3.83 → 3.52 | 27.0 → 27.8 | 7.40 → 7.34 |
+| No +1 for the most wonders | 115,200 | 46 → 49 of 90 | 3.83 → 3.62 | 27.0 → 27.0 | 7.40 → 7.24 |
+| Neither +1 | 115,200 | 46 → 49 of 90 | 3.83 → 3.32 | 27.0 → 27.8 | 7.40 → 7.17 |
+| A3 fixed and neither +1 | 115,200 | 46 → 49 of 90 | 3.83 → 3.39 | 27.0 → 27.8 | 7.40 → 7.18 |
+| +1 for every player tied for the most businesses (old rule) | 57,600 | 42 → 44 of 90 | 3.89 → 3.86 | 27.0 → 26.9 | 7.39 → 7.42 |
+| One hitchhiking try per turn (old rule) | 57,600 | 42 → 42 of 90 | 3.89 → 3.90 | 27.0 → 27.0 | 7.39 → 7.39 |
+| Go-home count as before the audit | 57,600 | 42 → 42 of 90 | 3.89 → 3.89 | 27.0 → 27.0 | 7.39 → 7.39 |
+
+**Change in wins** (points of win share):
+
+| Change | players | Backpacker | Business | Luxury | Nomad | Kris Ann |
+|---|---|---|---|---|---|---|
+| A3 fixed (Normal, Hard) | 2 | -0.1±0.5 | +0.0±0.0 | +0.2±0.4 | +0.0±0.1 | -0.0±0.2 |
+| A3 fixed (Normal, Hard) | 4 | +0.5±0.3 | +0.3±0.3 | -0.4±0.3 | -0.2±0.3 | -0.2±0.3 |
+| A6 fixed (Easy) | 2 | +0.0±0.0 | +0.0±0.0 | +0.0±0.0 | +0.0±0.0 | +0.0±0.0 |
+| A6 fixed (Easy) | 4 | +0.0±0.0 | +0.0±0.0 | +0.0±0.0 | +0.0±0.0 | +0.0±0.0 |
+| No +1 for the most Business Points | 2 | -1.5±0.6 | -1.1±0.6 | -1.6±0.6 | -1.3±0.6 | +1.4±0.3 |
+| No +1 for the most Business Points | 4 | +0.1±0.3 | +0.1±0.3 | -0.6±0.3 | -0.6±0.3 | +0.7±0.2 |
+| No +1 for the most wonders | 2 | +0.1±0.6 | -0.9±0.6 | -1.2±0.6 | -0.5±0.6 | +0.6±0.3 |
+| No +1 for the most wonders | 4 | +0.2±0.2 | +0.0±0.2 | -0.5±0.3 | +0.0±0.2 | +0.2±0.2 |
+| Neither +1 | 2 | -0.5±0.6 | -1.9±0.6 | -2.4±0.7 | -1.5±0.6 | +1.6±0.3 |
+| Neither +1 | 4 | +0.2±0.3 | +0.1±0.3 | -1.2±0.3 | -0.5±0.3 | +1.0±0.3 |
+| A3 fixed and neither +1 | 2 | -0.9±0.6 | -1.9±0.6 | -1.9±0.7 | -1.5±0.6 | +1.5±0.3 |
+| A3 fixed and neither +1 | 4 | +0.7±0.3 | +0.2±0.3 | -1.4±0.3 | -0.5±0.3 | +0.9±0.3 |
+| +1 for every player tied for the most businesses (old rule) | 2 | +0.0±0.0 | +0.0±0.0 | +0.0±0.0 | +0.0±0.0 | +0.0±0.0 |
+| +1 for every player tied for the most businesses (old rule) | 4 | -0.1±0.3 | +0.1±0.2 | -0.1±0.3 | -0.0±0.3 | +0.0±0.2 |
+| One hitchhiking try per turn (old rule) | 2 | +0.0±0.0 | +0.0±0.0 | +0.0±0.0 | +0.0±0.0 | +0.0±0.0 |
+| One hitchhiking try per turn (old rule) | 4 | +0.0±0.1 | -0.0±0.1 | +0.0±0.1 | +0.0±0.1 | -0.0±0.1 |
+| Go-home count as before the audit | 2 | +0.0±0.0 | +0.0±0.0 | +0.0±0.0 | +0.0±0.0 | +0.0±0.0 |
+| Go-home count as before the audit | 4 | +0.0±0.0 | +0.0±0.0 | +0.0±0.0 | +0.0±0.0 | +0.0±0.0 |
+
+**Only the new games** (3,201 to 6,400), because the first 3,200 looked better (42 → 48, 50, 51 and 50 of 90) than the repeat:
+
+| Change | games | fair | points outside the target | turns without points % | lead changes |
+|---|---|---|---|---|---|
+| No +1 for the most Business Points | 57,600 | 48 → 47 of 90 | 3.85 → 3.58 | 27.0 → 27.8 | 7.41 → 7.34 |
+| No +1 for the most wonders | 57,600 | 48 → 47 of 90 | 3.85 → 3.70 | 27.0 → 27.0 | 7.41 → 7.25 |
+| Neither +1 | 57,600 | 48 → 49 of 90 | 3.85 → 3.39 | 27.0 → 27.8 | 7.41 → 7.18 |
+| A3 fixed and neither +1 | 57,600 | 48 → 50 of 90 | 3.85 → 3.43 | 27.0 → 27.8 | 7.41 → 7.19 |
+
+- **A3:** a real gap, but it changes little: with the fix, Hard robots took the ride on 59 of 335 turns with the offer (30/4, 200 games), Normal on 4 of 376 (50/4, 300 games); before 0.
+- **A6 can't happen on today's maps:** the bus and the car reach only one part of each country (Siberia, China West, USA East, Canada West). If the
+  country is finished, that part was visited. In 2,100 Easy games with 4 players (30 and 100 turns): 0 offers.
+- **The two +1s** make the game slightly less fair, always against Kris Ann with 2 players. The effect is real, but small.
+- **Hitchhiking and the go-home count:** no effect on any profile. In 14 lines (44,800 games) 290 games changed with the old hitchhiking rule, 0 with the old count.
+- **The other audit fixes** (A1, Skip Turn; A2, countries in the news; A5, a comment) can't change these games: robots never skip, and A2 and A5 change no points.
+- **Skip Turn:** measured in Part 1b, blocking included: a robot that skips by a simple rule, also to block, won −2.9 to +0.7 points of win share more (30 and 50 turns, 3,200 games
+  per line); a robot that plays the game out first gained +2.6 to +7.5; when all robots skip, fairness doesn't get worse.
+
+**Together:** A3 with neither +1 is no better than neither +1 alone. None of these notes makes the game fair: the big misses (Business and Nomad
+with 2 players on 30 turns, Backpacker and Luxury on 100 turns with 4 Hard players) stay.
+
+**Not tested:** these changes with 3 players, two players who block a third together, real people.
