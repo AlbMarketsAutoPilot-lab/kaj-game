@@ -1488,3 +1488,70 @@ A mix tuned to avoid big misses more strongly was no better (89 to 98 of 135 whi
 
 **Limits:** one mix can't make a profile fair at every level. Hard Luxury against Hard Kris Ann gets worse (30 turns, 2 players: 24% → 9%), and Hard Kris Ann is stronger there (52% → 66%).
 **Not tested:** robots of different levels together with the new mixes, real people.
+
+### The final game with option 1 (2026-12-31, owner approved)
+
+New games 6,401 to 9,600 (3,200 per line, 86,400 in all), never used before. The game plays exactly the games measured as option 1 (checked: 24 of 24).
+
+| Map | fair of 45 | turns without points % | lead changes | won by ≤ 3 % |
+|---|---|---|---|---|
+| 30 turns | 32 | 30.5 | 4.7 | 41.6 |
+| 50 turns | 33 | 24.1 | 6.6 | 40.6 |
+| 100 turns | 36 | 25.8 | 10.8 | 47.0 |
+
+**101 of 135 fair**; with 2 and 4 players 68 of 90, with 3 players 33 of 45.
+
+| Line | fair of 5 | Backpacker | Business | Luxury | Nomad | Kris Ann |
+|---|---|---|---|---|---|---|
+| 30 turns, 2 players, Easy | 4 | 81.2 | 50.8 | 53.2 | 51.5 | 40.8 |
+| 30 turns, 2 players, Normal | 5 | 54.3 | 50.1 | 45.0 | 56.3 | 48.6 |
+| 30 turns, 2 players, Hard | 2 | 40.2 | 48.1 | 9.3 | 34.7 | 67.0 |
+| 30 turns, 3 players, Easy | 4 | 47.6 | 30.4 | 32.6 | 30.2 | 29.5 |
+| 30 turns, 3 players, Normal | 4 | 36.1 | 33.5 | 28.1 | 41.5 | 30.3 |
+| 30 turns, 3 players, Hard | 2 | 27.1 | 32.2 | 16.2 | 26.2 | 49.3 |
+| 30 turns, 4 players, Easy | 3 | 37.3 | 21.1 | 24.5 | 16.1 | 25.8 |
+| 30 turns, 4 players, Normal | 5 | 26.9 | 26.5 | 25.1 | 24.7 | 22.5 |
+| 30 turns, 4 players, Hard | 3 | 22.2 | 26.4 | 20.9 | 11.9 | 39.1 |
+| 50 turns, 2 players, Easy | 2 | 68.1 | 56.4 | 58.2 | 68.7 | 37.2 |
+| 50 turns, 2 players, Normal | 3 | 42.9 | 24.8 | 47.2 | 60.3 | 56.3 |
+| 50 turns, 2 players, Hard | 4 | 57.7 | 42.8 | 16.7 | 46.5 | 59.2 |
+| 50 turns, 3 players, Easy | 5 | 33.1 | 35.1 | 38.0 | 36.4 | 28.7 |
+| 50 turns, 3 players, Normal | 5 | 33.1 | 28.2 | 34.8 | 30.4 | 36.7 |
+| 50 turns, 3 players, Hard | 2 | 12.8 | 33.6 | 27.6 | 16.9 | 54.8 |
+| 50 turns, 4 players, Easy | 5 | 27.2 | 23.6 | 24.2 | 24.8 | 25.1 |
+| 50 turns, 4 players, Normal | 5 | 22.3 | 25.7 | 23.7 | 26.4 | 26.4 |
+| 50 turns, 4 players, Hard | 2 | 12.0 | 26.9 | 28.1 | 13.6 | 39.6 |
+| 100 turns, 2 players, Easy | 5 | 57.3 | 59.2 | 47.3 | 53.7 | 45.7 |
+| 100 turns, 2 players, Normal | 5 | 49.4 | 41.8 | 50.7 | 52.7 | 51.3 |
+| 100 turns, 2 players, Hard | 5 | 46.3 | 53.1 | 52.1 | 45.3 | 50.8 |
+| 100 turns, 3 players, Easy | 2 | 33.9 | 40.5 | 27.1 | 50.9 | 23.8 |
+| 100 turns, 3 players, Normal | 4 | 27.3 | 25.0 | 37.9 | 36.0 | 36.7 |
+| 100 turns, 3 players, Hard | 5 | 35.6 | 31.6 | 37.0 | 31.4 | 32.2 |
+| 100 turns, 4 players, Easy | 4 | 22.5 | 33.9 | 21.4 | 27.5 | 21.1 |
+| 100 turns, 4 players, Normal | 3 | 16.3 | 25.6 | 27.1 | 20.7 | 32.8 |
+| 100 turns, 4 players, Hard | 3 | 25.7 | 21.9 | 37.4 | 11.6 | 27.6 |
+
+**Robots of different levels:** Kris Ann's wins % before → now (the same 1,600 games per line). The level still decides most, and she gains almost everywhere.
+
+| Line | The others | Kris Ann | Wins |
+|---|---|---|---|
+| 30 turns, 2 players | Easy | Normal | 57.0 → 72.2 |
+| 30 turns, 2 players | Easy | Hard | 90.8 → 94.3 |
+| 30 turns, 2 players | Normal | Easy | 10.7 → 18.3 |
+| 30 turns, 2 players | Normal | Hard | 72.9 → 87.8 |
+| 30 turns, 2 players | Hard | Easy | 6.6 → 10.8 |
+| 30 turns, 2 players | Hard | Normal | 25.6 → 35.4 |
+| 50 turns, 2 players | Easy | Normal | 57.5 → 64.6 |
+| 50 turns, 2 players | Easy | Hard | 78.0 → 83.2 |
+| 50 turns, 2 players | Normal | Easy | 21.3 → 27.9 |
+| 50 turns, 2 players | Normal | Hard | 68.4 → 76.4 |
+| 50 turns, 2 players | Hard | Easy | 10.9 → 15.7 |
+| 50 turns, 2 players | Hard | Normal | 20.3 → 26.6 |
+| 30 turns, 4 players | Easy | Normal | 56.7 → 59.9 |
+| 30 turns, 4 players | Easy | Hard | 81.6 → 84.5 |
+| 30 turns, 4 players | Normal | Easy | 5.6 → 6.9 |
+| 30 turns, 4 players | Normal | Hard | 42.4 → 50.8 |
+| 30 turns, 4 players | Hard | Easy | 3.2 → 4.8 |
+| 30 turns, 4 players | Hard | Normal | 11.9 → 16.6 |
+
+**Not tested:** real people; different levels on 100 turns and with 3 players in the new game.
