@@ -12,21 +12,25 @@ In an area with several countries they take turns (very small ones left out). In
 Russia, China, Brazil, Australia) a card that names the capital uses its big-country text instead. The 12 old
 own-area cards (a1–a12) are general cards now (c34–c45, same points).
 
-**Card mix "N1" by map, profile and number of players** (step 2.8; `EVENT_MIX` in `src/engine/constants.ts`; 3 players use the
-4-player mix): a good card counts "good" times, a bad one (points below 0, or a lost turn) "bad" times.
+**Card mix by map, profile and number of players** (owner, 2026-12-31; `EVENT_MIX` in `src/engine/constants.ts`): a good card counts "good" times, a bad one (points below 0, or a lost turn) "bad" times.
 
-| Map | Profile | 2 players | 3 or 4 players |
-|---|---|---|---|
-| 30 turns | Backpacker | good 1×, bad 0.8433406592546896× | good 0.93×, bad 1.9536534101807108× |
-| 30 turns | Business | good 1.1×, bad 1.058216939059088× | good 1.2×, bad 1.8028893787315767× |
-| 30 turns | Luxury | good 1×, bad 1.2211522139647586× | good 1.3×, bad 1.2454133333893371× |
-| 30 turns | Nomad | good 1.1×, bad 0.5446647360749842× | good 1.1×, bad 0.8214035396682249× |
-| 30 turns | Krisann | good 1×, bad 1.4434586698019325× | good 1×, bad 0.8061856743891243× |
-| 50 turns | Backpacker | good 1×, bad 1.4423859614550982× | good 0.93×, bad 2.2977081548575096× |
-| 50 turns | Business | good 1.1×, bad 1.503980212143605× | good 1.2×, bad 1.3581292336214332× |
-| 50 turns | Luxury | good 1×, bad 1.4704043702713927× | good 1.3×, bad 1.2675839411802088× |
-| 50 turns | Nomad | good 1×, bad 0.8029537058840832× | good 1.1×, bad 0.9118315784773889× |
-| 50 turns | Krisann | good 1×, bad 1.0565602150742184× | good 1×, bad 0.7635060674354874× |
+| Map | Profile | 2 players | 3 players | 4 players |
+|---|---|---|---|---|
+| 30 turns | Backpacker | good 1×, bad 0.3× | good 0.93×, bad 0.97× | good 0.93×, bad 1.27× |
+| 30 turns | Business | good 1.1×, bad 2.26× | good 1.2×, bad 1.76× | good 1.2×, bad 1.71× |
+| 30 turns | Luxury | good 1×, bad 2.63× | good 1.3×, bad 1.67× | good 1.3×, bad 1.47× |
+| 30 turns | Nomad | good 1.1×, bad 1.28× | good 1.1×, bad 1.28× | good 1.1×, bad 1.56× |
+| 30 turns | Krisann | good 1×, bad 0.85× | good 1×, bad 0.74× | good 1×, bad 0.64× |
+| 50 turns | Backpacker | good 1×, bad 1.8× | good 0.93×, bad 2.24× | good 0.93×, bad 2.65× |
+| 50 turns | Business | good 1.1×, bad 1.98× | good 1.2×, bad 1.28× | good 1.2×, bad 1.42× |
+| 50 turns | Luxury | good 1×, bad 1.71× | good 1.3×, bad 1.09× | good 1.3×, bad 1.16× |
+| 50 turns | Nomad | good 1×, bad 0.65× | good 1.1×, bad 1.5× | good 1.1×, bad 1.22× |
+| 50 turns | Krisann | good 1×, bad 0.71× | good 1×, bad 0.61× | good 1×, bad 0.57× |
+| 100 turns | Backpacker | good 1×, bad 1.92× | good 1×, bad 2.28× | good 1×, bad 2.39× |
+| 100 turns | Business | good 1×, bad 1.28× | good 1×, bad 0.98× | good 1×, bad 1.08× |
+| 100 turns | Luxury | good 1×, bad 2.42× | good 1×, bad 1.34× | good 1×, bad 1.14× |
+| 100 turns | Nomad | good 1×, bad 3.22× | good 1×, bad 0.75× | good 1×, bad 1.01× |
+| 100 turns | Krisann | good 1×, bad 0.48× | good 1×, bad 0.51× | good 1×, bad 0.44× |
 
 To report a problem, give the id (for example "c7: …").
 

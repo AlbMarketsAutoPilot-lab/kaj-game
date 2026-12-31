@@ -1473,3 +1473,10 @@ The report: `docs/audit-screens.md`. Saves stay version 22; the engine is unchan
 - **Map and touch:** + and − at the lower left; the drag ends when the mouse button is up; bigger touch areas for destination names, ⌖, ⛶ and ✕;
   "Please turn your phone" is above everything.
 - **Sound:** the 2nd citizenship has its sound; no sound while the page is hidden.
+
+## New event-card mix from the last fairness test (owner-approved 2026-12-31)
+
+- **`EVENT_MIX`** has new weights, tuned with the game's own Easy, Normal and Hard robots, and 3 players have their own mix (before, the
+  4-player mix). Values: `option1` of `docs/card-mix-options.json`; they replace "K1-3" and "F3-2". Only the weights of the bad cards changed.
+- No rule, card or text changed. Saves stay version 22: a saved game goes on with the new mix from its next card.
+- Results and limits: `docs/balance-lab.md`, "The last fairness test, Part 4".

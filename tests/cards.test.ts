@@ -214,22 +214,18 @@ test('the same seed draws the same cards; saves from versions 1 and 2 are not co
   }
 });
 
-// Step 2.6; step 2.7 (mix "D1"); step 2.8 ("N1"); step 2.11 ("TG"); step 2.12 (owner's final mixes, measured in J1:
-// "K1-3" for 30 and 50 turns, "F3-2" for 100 turns, exact values of docs/card-mix-2.12.json): the same news cards for
-// everyone, but how often good and bad ones come depends on the map, the profile and the number of players (3 players
-// use the 4-player mix). Only Kris Ann draws her own 8 cards.
-test('the card mix by map, profile and number of players; only Kris Ann draws her own cards (step 2.12)', () => {
-  const json = JSON.parse(readFileSync(new URL('../docs/card-mix-2.12.json', import.meta.url), 'utf8'));
+// Step 2.6 to 2.12, and the last fairness test (owner, 2026-12-31: option1 of docs/card-mix-options.json): the same news
+// cards for everyone, but how often good and bad ones come depends on the map, the profile and the number of players
+// (3 players have their own mix). Only Kris Ann draws her own 8 cards.
+test('the card mix by map, profile and number of players; only Kris Ann draws her own cards', () => {
+  const json = JSON.parse(readFileSync(new URL('../docs/card-mix-options.json', import.meta.url), 'utf8')).option1;
   for (const turns of [30, 50, 100]) for (const players of [2, 3, 4]) for (const p of PROFILES) {
-    assert.deepEqual(cardMix(p, players, turns), json[turns].mix[players <= 2 ? '2' : '4'][p], `${turns} ${players} ${p}`);
+    assert.deepEqual(cardMix(p, players, turns), json[turns][players][p], `${turns} ${players} ${p}`);
   }
-  assert.deepEqual(cardMix('nomad', 3), cardMix('nomad', 4));
-  assert.deepEqual(cardMix('business', 2), { good: 1.1, bad: 1.058216939059088 });
-  assert.deepEqual(cardMix('backpacker', 4, 50), { good: 0.93, bad: 2.2977081548575096 });
-  assert.deepEqual(cardMix('krisann', 2, 100), { good: 1, bad: 0.5089655227454075 });
-  assert.equal(json['30'].version, 'K1-3');
-  assert.equal(json['50'].version, 'K1-3');
-  assert.equal(json['100'].version, 'F3-2');
+  assert.notDeepEqual(cardMix('nomad', 3), cardMix('nomad', 4));
+  assert.deepEqual(cardMix('business', 2), { good: 1.1, bad: 2.26 });
+  assert.deepEqual(cardMix('backpacker', 4, 50), { good: 0.93, bad: 2.65 });
+  assert.deepEqual(cardMix('krisann', 2, 100), { good: 1, bad: 0.48 });
   assert.equal(LOSE_TURN_WEIGHT, 0.5);
   // Kris Ann's 8 cards, as measured: points 30 turns +2 +1 +1 0 0 −1 −1 −2; 50 turns +2 +1 +1 +1 0 −1 −1 −1.
   const own = CARDS.filter((c) => c.deck === 'krisann');
@@ -255,9 +251,14 @@ test('the card mix by map, profile and number of players; only Kris Ann draws he
     }
   }
   const share = (p: Profile) => drawn[p].bad / drawn[p].all;
-  // 30 turns, 4 players, the 45 news cards with "lose a turn" half as often (in theory): Backpacker 60% bad, Business
-  // 48%, Luxury 42%, Nomad 36%.
-  assert.ok(share('backpacker') > share('business') && share('business') > share('luxury') && share('luxury') > share('nomad'), JSON.stringify(drawn));
+  // The 45 news cards: 24 good, 16 bad, 5 "lose a turn" (half as often). 30 turns, 4 players: Business and Nomad 52% bad,
+  // Backpacker 51%, Luxury 47%; 150 games are about 900 cards per profile, so within 6 points. Kris Ann (33%) draws the fewest.
+  for (const p of ['backpacker', 'business', 'luxury', 'nomad'] as const) {
+    const m = cardMix(p, 4);
+    const theory = (m.bad * (16 + 5 * LOSE_TURN_WEIGHT)) / (m.bad * (16 + 5 * LOSE_TURN_WEIGHT) + m.good * 24);
+    assert.ok(Math.abs(share(p) - theory) < 0.06, `${p} ${share(p)} ${theory}`);
+    assert.ok(share('krisann') < share(p), JSON.stringify(drawn));
+  }
 });
 
 // Audit B4 (owner, 2026-12-30): in real games the countries of an area take turns in the news (before: always the first one).
