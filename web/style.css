@@ -647,6 +647,7 @@ button.turn-chip:hover:not(:disabled) { filter: brightness(1.2); }
 .learned { width: min(560px, 100%); text-align: center; }
 .learned-fact { display: flex; align-items: center; gap: 12px; text-align: left; margin: 6px 0; padding: 8px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.06); }
 .learned-fact img { width: 44px; border-radius: 4px; flex: none; }
+.answer-flag { display: block; height: 56px; margin: 6px auto; border-radius: 4px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35); }
 .learned-icon { width: 44px; flex: none; text-align: center; font-size: 1.6rem; }
 
 /* Owner (2026-12-30): the postcard's line, as small as the other notes. */
