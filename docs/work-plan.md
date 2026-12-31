@@ -81,7 +81,7 @@ Every task also adds its part to the test board, so there is **always a playable
 | B | Profile balance and planning robots, both games (test-only lab first, then the rules; saves v13) | **high** | — | 5 | ✅ done (owner, 2026-10-11): final freeze of the 30- and 50-turn games |
 | 19 | The car in Mexico (both games): rent 1 (Nomad, Business, Luxury), Backpacker hitchhikes (secret: even arrival round), USA +5 at once; turn buttons without "walk, fly and sail"; saves v14 | **high** | 1 | — | ✅ done (owner, 2026-10-11): the last change, then the final freeze |
 | L1 | 100-turn map: plan (`docs/map100.md`, made by `node scripts/map100-review.ts`) | **high** | 1 | 4 | ✅ proposal done; moved to the future standalone app (owner, 2026-10-11) |
-| W | Windows app for the Microsoft Store (WebView2 app packaged as MSIX): see section W | medium | 2–3 | — | ✅ 1.0.2.0 published (built by GitHub, `windows.yml`); 2.0.0.0 (the 2.0 game) live; 2.1.0.0 (Teacher Approved changes) submitted 2026-12-22, waiting for certification |
+| W | Windows app for the Microsoft Store (WebView2 app packaged as MSIX): see section W | medium | 2–3 | — | ✅ 1.0.2.0 published (built by GitHub, `windows.yml`); 2.0.0.0 (the 2.0 game) live; 2.1.0.0 (Teacher Approved changes) in the Store (owner, 2026-12-31); 2.2.0.0 in preparation |
 | L2 | 100-turn map: engine (map100, points for 4–5 parts, cards every 10, timing, stuck-state checker, 1,000 robot games, save stays 12) | **high** | 2 | standalone app | |
 | L3 | 100-turn map: shapes (new splits; 30- and 50-turn shape files unchanged) | medium | 1 | standalone app | |
 | L4 | 100-turn map: facts (sort the 50-turn facts, about 580 new ones; owner checks about 5 days) | medium | 2 | standalone app | |
@@ -499,6 +499,9 @@ least +2), the bus gives +5/+3 at once and the other parts still +1 each, saves 
 - **2.1 update (owner-approved, 2026-12-22):** `Package.appxmanifest` Version **2.1.0.0**, with the Teacher Approved
   changes (see "After 2.0.0"). Submitted by the owner on 2026-12-22 (Submission 3), waiting for certification; not run
   on a Windows PC before that. The live version until then is 2.0.0.0 (Submission 2, 2026-12-01).
+- **2.1.0.0 is in the Store** (owner, reported 2026-12-31).
+- **2.2 update (owner-approved, 2026-12-31):** `Package.appxmanifest` Version **2.2.0.0**; no other file in `windows/` changed
+  since 2.1.0.0 (checked). Not submitted yet. See "Release 2.2".
 - **Not verified yet:** that saves survive app updates (normal for MSIX, page not read); whether
   music can start before the first click in WebView2 (now it starts at the first click, as in a
   browser); the units of `PreferredMinimumWidth` (taken as screen pixels).
@@ -1002,6 +1005,9 @@ engine (high, 2), J3 shapes, J4 facts (2), J5 screens (2), J6 test games (2), me
   (see "After 2.0.0"); target SDK 36 still meets Google Play's rule (checked 2026-12-22). No other file in `android/`
   changed since 2.0.0 (checked), so only `index.html` and `build.gradle.kts` go to the owner's PC. Sent to Production on
   2026-12-22, published by 2026-12-24.
+- **2.2.0 (owner-approved, 2026-12-31):** `versionCode = 7`, `versionName = "2.2.0"`; target SDK 36 still meets Google Play's
+  rule (checked 2026-12-31). No other file in `android/` changed since 2.1.0 (checked), so only `index.html` and
+  `build.gradle.kts` go to the owner's PC. Not uploaded yet. See "Release 2.2".
 - Before releasing, check with the owner which files besides `index.html` and `build.gradle.kts` changed in
   `android/` since 1.0.2 (`git diff` from the 1.0.2 commit); each changed file must be copied too.
 - Saves: 2.1 raised the save version to 15, so a game in progress from 1.0.2 cannot be continued after the
@@ -1074,6 +1080,19 @@ All in the one app; Spanish first, then French, Italian and German. Nothing is b
 Google Play by 2026-12-24. **Teacher Approved:** new review requested by the owner on 2026-12-24 with "Submit for
 review" on the Teacher Approved program page in Play Console; status "Awaiting review", Google's page says reviews
 typically take 4 to 6 weeks.
+
+**Release 2.2 (owner-approved, 2026-12-31): the game in `main`, English only.** Order: web, Android, Windows.
+
+| Where | Version | Status |
+|---|---|---|
+| Web | the game of `main` | live on kaj.kritere.com (identical to `main` at 451d399, checked 2026-12-31) |
+| Google Play | 2.2.0 (code 7) | in preparation |
+| Microsoft Store | 2.2.0.0 | in preparation |
+
+- **Saves:** still version 22; games saved in 2.1.0 continue (2,099 saves made with the 2.1.0 engine load, 785 played to the end).
+- **Teacher Approved:** still "Awaiting review" (owner, 2026-12-31). The Google pages read don't say whether a new version affects
+  an open review; the owner chose to release Android now.
+- **Privacy page:** left as it is (owner). It doesn't name the records, postcards, questions seen and "What I learned" kept on the device.
 
 ## Browser version or Android only?
 
