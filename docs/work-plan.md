@@ -1092,6 +1092,8 @@ typically take 4 to 6 weeks.
 - **Saves:** still version 22; games saved in 2.1.0 continue (2,099 saves made with the 2.1.0 engine load, 785 played to the end).
 - **Teacher Approved:** still "Awaiting review" (owner, 2026-12-31). The Google pages read don't say whether a new version affects
   an open review; the owner chose to release Android now.
+- **Fixed before the store releases (2026-12-31, testers' report):** the flags in "What I learned" and in the answer popup
+  (`docs/engine.md`, last section). The Android and Windows builds must hold the game with this fix.
 - **Privacy page:** left as it is (owner). It doesn't name the records, postcards, questions seen and "What I learned" kept on the device.
 
 ## Browser version or Android only?

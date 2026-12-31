@@ -1480,3 +1480,14 @@ The report: `docs/audit-screens.md`. Saves stay version 22; the engine is unchan
   4-player mix). Values: `option1` of `docs/card-mix-options.json`; they replace "K1-3" and "F3-2". Only the weights of the bad cards changed.
 - No rule, card or text changed. Saves stay version 22: a saved game goes on with the new mix from its next card.
 - Results and limits: `docs/balance-lab.md`, "The last fairness test, Part 4".
+
+## Flags in "What I learned" (owner, after a testers' report, 2026-12-31)
+
+Screens only: no rule, points, text or save change.
+
+- **Fault:** a flag question was kept with the flag's code instead of the country's name, so "This is the flag of Israel" showed the lamp.
+  It was so for all 174 flag questions, and for the 161 capital questions. Now `challengeCountry` gives the country (`src/web/countries.ts`).
+- **Wrong flags:** a fact in an area with several countries now has the flag of the first country it names (`factCountry`): South Sudan had
+  Sudan's flag, Guinea-Bissau Guinea's, Andorra Spain's. The lamp stays for facts that name no country with a flag.
+- **Answer popup:** after a flag question it shows the flag again.
+- Test: `tests/learned.test.ts`.

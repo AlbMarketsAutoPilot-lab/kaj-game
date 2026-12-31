@@ -2,6 +2,7 @@
 // (mledoze/countries, ODbL 1.0; flags from flag-icons, MIT). Nothing new is downloaded.
 
 import { CHALLENGES } from '../challenges/challenges.ts';
+import type { Challenge } from '../engine/types.ts';
 
 const flagCode = new Map<string, string>();
 const capitals = new Map<string, string>();
@@ -24,6 +25,16 @@ for (const [country, name] of Object.entries(MORE_CAPITALS)) if (!capitals.has(c
 
 export const countryFlag = (country: string): string | undefined => flagCode.get(country);
 export const countryCapital = (country: string): string | undefined => capitals.get(country);
+
+// The country a fact is about, for its flag in "What I learned": the first one it names that has a flag ("South Sudan", not
+// "Sudan"), or the area's only one ('' if neither).
+export function factCountry(countries: readonly string[], text: string): string {
+  const at = (c: string) => text.indexOf(c);
+  const named = countries.filter((c) => at(c) >= 0 && flagCode.has(c)).sort((a, b) => at(a) - at(b) || b.length - a.length);
+  return named[0] ?? (countries.length === 1 ? countries[0] : '');
+}
+// The country the line after a challenge is about: the one asked about for a capital, else the right answer.
+export const challengeCountry = (c: Challenge): string => (c.type === 'capital' ? c.country : c.options[c.correct]);
 
 // The wonder in each wonder area. Draft names, to be checked by the owner.
 export const WONDER_NAME: Record<string, string> = {

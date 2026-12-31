@@ -18,7 +18,7 @@ import { shapes50 } from '../maps/shapes50.ts';
 import { shapes100 } from '../maps/shapes100.ts';
 import { centres } from '../maps/centres.ts';
 import { colours } from '../maps/colours.ts';
-import { countryCapital, countryFlag, SURPRISE_FACT, WONDER_NAME, WONDER_PLACE, WONDER_STORY } from './countries.ts';
+import { challengeCountry, countryCapital, countryFlag, factCountry, SURPRISE_FACT, WONDER_NAME, WONDER_PLACE, WONDER_STORY } from './countries.ts';
 import { passportBook, recordLine, recordsBox, type PassportData } from './passport.ts';
 import { COUNTRY_CODE3 } from './passport-codes.ts';
 import { addWin, loadRecords, ordinal, saveRecords, type WinRecord } from './records.ts';
@@ -159,7 +159,7 @@ let celebrations: Reward[] = [];
 // The popup after a person answers a quiz, test or challenge question: right or wrong, the
 // right answer and the fact behind it (owner's request).
 // `noVisa`: the test is lost; its own popup comes after the last answer (owner, 2026-12-30), then `lines` is empty.
-let answered: { ok: boolean; title: string; lines: string[]; noVisa?: { right: number; of: number; to: string } } | null = null;
+let answered: { ok: boolean; title: string; lines: string[]; flag?: string; noVisa?: { right: number; of: number; to: string } } | null = null;
 // A person bought a business and can't pay a plane ticket any more (owner, 2026-12-30).
 let lowPoints: { points: number; ticket: number } | null = null;
 // A person's hitchhike (task 19): the thumb by the road, and whether a car stopped.
@@ -668,7 +668,7 @@ function act(action: Action): void {
       const asked = quiz ? { to: quiz.to, text: factFor(quiz.to, quiz.question.text) }
         : before.visa ? { to: before.visa.to, text: factFor(before.visa.to, before.visa.questions[before.visa.answers.length].text) } : null;
       const c = before.challenge;
-      noteLearned({ seat: mover.seat, ok: answered.ok, text: asked ? asked.text : c ? challengeFact(c) : '', area: asked?.to, country: asked ? factCountry(asked.to, asked.text) : c ? c.flag ?? c.options[c.correct] : '' });
+      noteLearned({ seat: mover.seat, ok: answered.ok, text: asked ? asked.text : c ? challengeFact(c) : '', area: asked?.to, country: asked ? factCountry(areaById.get(asked.to)!.countries ?? [], asked.text) : c ? challengeCountry(c) : '' });
     }
     if (action.type === 'hitchhike' && state.hitchhiked) hitched = { stopped: state.hitchhiked.stopped, to: action.to };
   } else if (action.type === 'walk') {
@@ -1191,11 +1191,6 @@ function noteLearned(entry: Learned): void {
   if (!entry.text) return;
   try { localStorage.setItem(LEARNED_KEY, JSON.stringify([...readLearned().filter((x) => x.seat !== entry.seat || x.text !== entry.text), entry])); } catch { /* not kept */ }
 }
-// The country a fact is about, for its flag: the one it names, or the area's only one ('' if neither).
-function factCountry(area: string, text: string): string {
-  const all = areaById.get(area)!.countries ?? [];
-  return all.find((c) => text.includes(c)) ?? (all.length === 1 ? all[0] : '');
-}
 // Three facts: first the wrong answers, then the right ones (the newest first), then facts of countries visited.
 const onePerCountry = (facts: Learned[]) => facts.filter((x, i) => {
   const same = (y: Learned) => y.text === x.text || (x.country !== '' && y.country === x.country) || (x.area !== undefined && y.area === x.area);
@@ -1203,7 +1198,7 @@ const onePerCountry = (facts: Learned[]) => facts.filter((x, i) => {
 });
 function learnedFacts(p: Player): Learned[] {
   const own = readLearned().filter((x) => x.seat === p.seat).reverse();
-  const extra = p.visitedAreas.flatMap((a) => { const f = gameMap.facts?.[a]?.[0]; return f ? [{ seat: p.seat, ok: true, text: f.text, country: factCountry(a, f.text), area: a }] : []; });
+  const extra = p.visitedAreas.flatMap((a) => { const f = gameMap.facts?.[a]?.[0]; return f ? [{ seat: p.seat, ok: true, text: f.text, country: factCountry(areaById.get(a)!.countries ?? [], f.text), area: a }] : []; });
   // Owner (2026-12-30): never two facts from one country (a visa test asks 3 questions about one); a big country's parts count as one.
   return onePerCountry([...own.filter((x) => !x.ok), ...own.filter((x) => x.ok), ...extra]).slice(0, 3);
 }
@@ -2021,6 +2016,7 @@ function answerResult(before: GameState, after: GameState, action: Action): type
     return {
       ok,
       title: ok ? '✅ Right!' : '❌ Wrong answer',
+      flag: question.flag,
       lines: [
         `${question.text} The answer is: ${question.options[question.correct]}.`,
         factFor(to, question.text),
@@ -2051,6 +2047,7 @@ function answerResult(before: GameState, after: GameState, action: Action): type
     return {
       ok,
       title: ok ? `✅ Right! +${plural(change, 'point')}` : `❌ Wrong answer${change ? ` −${plural(-change, 'point')}` : ''}`,
+      flag: c.flag,
       lines: [`${c.question} The answer is: ${c.options[c.correct]}.`, challengeFact(c), 'The journey goes on.'].filter((t) => t !== ''),
     };
   }
@@ -2242,6 +2239,7 @@ function renderModal(s: GameState, actions: Action[], isRobot: boolean): Modal |
     const r = answered;
     return { turn: false, node: wrap(el('div', {},
       el('h2', { textContent: r.title }),
+      ...(r.flag && FLAGS[r.flag] ? [el('img', { className: 'answer-flag', src: FLAGS[r.flag], alt: '' })] : []),
       ...r.lines.map((t) => el('p', { textContent: t })),
       ok(() => {
         // A lost visa test: its popup comes at once, without the pause.
