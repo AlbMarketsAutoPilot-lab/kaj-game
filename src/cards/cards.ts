@@ -44,7 +44,7 @@ export const CARDS: readonly EventCard[] = [
   { id: 'c28', title: '🏨 Hotels full', deck: 'country', points: -2, text: 'A big trade fair fills every hotel in {capital}. The only free room costs twice the usual price.', big: 'A big trade fair fills the hotels in {country}. The only free room costs twice the usual price.' },
   { id: 'c29', title: '🧳 Luggage mix-up', deck: 'country', points: -2, text: 'A computer fault mixes up luggage at bus stations across {country}. You buy clothes while you wait for yours.' },
   { id: 'c30', title: '🌫️ Fog closes the roads', deck: 'country', points: 0, loseTurn: true, text: 'Thick fog covers {country}. The roads stay closed until it lifts.' },
-  { id: 'c31', title: '🚆 Trains take a rest', deck: 'country', points: 0, loseTurn: true, text: 'Buses and trains in {capital} have a checkup today. Nobody leaves the city.', big: 'Buses and trains in {country} have a checkup today. Nobody travels.' },
+  { id: 'c31', title: '🚌 Buses take a rest', deck: 'country', points: 0, loseTurn: true, text: 'Buses in {capital} have a checkup today. Nobody leaves the city.', big: 'Buses in {country} have a checkup today. Nobody travels.' },
   { id: 'c32', title: '🏃 Marathon day', deck: 'country', points: 0, loseTurn: true, text: 'The {capital} marathon closes the city center all day. You cannot get through until the runners finish.', big: 'A city marathon in {country} closes the roads all day. You cannot get through until the runners finish.' },
   { id: 'c33', title: '⛽ Fuel shortage', deck: 'country', points: -5, text: 'A fuel shortage hits {country}. Few buses run, and tickets cost five times the usual price.' },
 
@@ -54,7 +54,7 @@ export const CARDS: readonly EventCard[] = [
   { id: 'c36', title: '🎭 Theater in the streets', deck: 'country', points: 1, text: '{capital} opens its yearly theater festival with free shows in the streets.', big: 'Towns across {country} open their theater festivals with free shows in the streets.' },
   { id: 'c37', title: '🏅 World champions', deck: 'country', points: 2, text: 'Athletes from {country} win a world title. You join the free party to welcome them home.' },
   { id: 'c38', title: '🧺 Market of the year', deck: 'country', points: 1, text: 'The biggest market of the year opens in {capital}. Traders give visitors free samples.', big: 'The biggest market of the year opens in {country}. Traders give visitors free samples.' },
-  { id: 'c39', title: '🌊 Rivers flood the roads', deck: 'country', points: 0, loseTurn: true, text: 'Rivers in {country} burst their banks after heavy rain. The roads are closed for a day.' },
+  { id: 'c39', title: '🌊 Rain floods the roads', deck: 'country', points: 0, loseTurn: true, text: 'Heavy rain floods the roads in {country}. They are closed for a day.' },
   { id: 'c40', title: '🌱 Tree-planting day', deck: 'country', points: 1, text: '{country} holds its national tree-planting day. You help plant a forest, and the village feeds you.' },
   { id: 'c41', title: '🚦 Holiday traffic jams', deck: 'country', points: -1, text: 'A holiday weekend starts in {country}, and every road out of town is jammed. Your bus ticket costs more.' },
   { id: 'c42', title: '🚌 Half-price tickets', deck: 'country', points: 1, text: 'Bus companies in {country} sell half-price tickets this week to bring back visitors.' },

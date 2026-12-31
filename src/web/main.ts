@@ -18,7 +18,7 @@ import { shapes50 } from '../maps/shapes50.ts';
 import { shapes100 } from '../maps/shapes100.ts';
 import { centres } from '../maps/centres.ts';
 import { colours } from '../maps/colours.ts';
-import { challengeCountry, countryCapital, countryFlag, factCountry, SURPRISE_FACT, WONDER_NAME, WONDER_PLACE, WONDER_STORY } from './countries.ts';
+import { challengeCountry, challengeFact, countryCapital, countryFlag, factCountry, SURPRISE_FACT, WONDER_NAME, WONDER_PLACE, WONDER_STORY } from './countries.ts';
 import { passportBook, recordLine, recordsBox, type PassportData } from './passport.ts';
 import { COUNTRY_CODE3 } from './passport-codes.ts';
 import { addWin, loadRecords, ordinal, saveRecords, type WinRecord } from './records.ts';
@@ -1099,15 +1099,16 @@ function postcard(id: string, small = false, isNew = false): HTMLElement {
   const { core, path } = shapes.get(id)!;
   const k = squeeze(core);
   const m = 0.06 * Math.max(core.w * k, core.h);
-  const drawing = area.wonder || area.bigCountry; // no map for the parts of a big country (owner, 2026-12-30): they are the game's own
+  const wonder = id in WONDER_NAME; // a wonder on any map (Greece is one only from 50 turns)
+  const drawing = wonder || area.bigCountry; // no map for the parts of a big country (owner, 2026-12-30): they are the game's own
   const picture = drawing ? wonderScene(id)
     : svg('svg', { viewBox: `${core.x * k - m} ${core.y - m} ${core.w * k + 2 * m} ${core.h + 2 * m}`, class: 'pcard-shape' },
       svg('path', { transform: `scale(${k} 1)`, d: path, fill: colour.get(id)!, stroke: '#fff', 'stroke-width': 1.5, 'vector-effect': 'non-scaling-stroke' }));
   // A wonder has no sky of its own: the card gives it a night sky, and the drawing fills the card (owner, 2026-12-30).
-  if (area.wonder) picture.querySelector('svg')?.setAttribute('preserveAspectRatio', 'xMidYMax slice');
+  if (wonder) picture.querySelector('svg')?.setAttribute('preserveAspectRatio', 'xMidYMax slice');
   const names = area.countries ?? [];
   const code = countryFlag(names.find((c) => fact.includes(c)) ?? names[0] ?? '');
-  const front = el('div', { className: `pcard-front ${area.wonder ? 'night' : `c-${area.continent.replace(' ', '-')}`}` }, picture,
+  const front = el('div', { className: `pcard-front ${wonder ? 'night' : `c-${area.continent.replace(' ', '-')}`}` }, picture,
     drawing ? '' : el('span', { className: 'pcard-icons', textContent: pictures }),
     el('div', { className: 'pcard-hello' }, small ? '' : el('small', { textContent: 'Greetings from' }), el('b', { textContent: area.name })));
   return el('div', { className: `pcard${small ? ' small' : ''}${isNew ? ' new' : ''}` }, front,
@@ -1965,18 +1966,6 @@ function startCountdown(key: string, seconds: number, clock: HTMLElement, onTime
 // The study line behind a quiz or test question (every fact has one).
 function factFor(area: string, question: string): string {
   return [...(gameMap.facts?.[area] ?? []), ...(gameMap.examFacts?.[area] ?? [])].find((f) => f.question === question)?.text ?? '';
-}
-
-// A line that teaches something after a challenge answer.
-function challengeFact(c: Challenge): string {
-  const right = c.options[c.correct];
-  const cap = countryCapital(right);
-  if (c.type === 'flag') return `This is the flag of ${right}.${cap ? ` Its capital is ${cap}.` : ''}`;
-  if (c.type === 'capital') {
-    const m = /capital of (?:the )?(.+)\?$/.exec(c.question);
-    return m ? `${right} is the capital of ${m[1]}.` : '';
-  }
-  return cap ? `${right}: its capital is ${cap}.` : '';
 }
 
 // Right or wrong, the right answer and its fact, after a person's answer (owner's request).

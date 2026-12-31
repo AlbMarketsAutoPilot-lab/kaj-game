@@ -1094,6 +1094,8 @@ typically take 4 to 6 weeks.
   an open review; the owner chose to release Android now.
 - **Fixed before the store releases (2026-12-31, testers' report):** the flags in "What I learned" and in the answer popup
   (`docs/engine.md`, last section). The Android and Windows builds must hold the game with this fix.
+- **Pictures and texts check (owner, 2026-12-31):** four small faults found and fixed before the store releases
+  (`docs/engine.md`, last section).
 - **Privacy page:** left as it is (owner). It doesn't name the records, postcards, questions seen and "What I learned" kept on the device.
 
 ## Browser version or Android only?

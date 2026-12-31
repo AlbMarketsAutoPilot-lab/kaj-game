@@ -1491,3 +1491,13 @@ Screens only: no rule, points, text or save change.
   Sudan's flag, Guinea-Bissau Guinea's, Andorra Spain's. The lamp stays for facts that name no country with a flag.
 - **Answer popup:** after a flag question it shows the flag again.
 - Test: `tests/learned.test.ts`.
+
+## Pictures and texts check: four fixes (owner-approved 2026-12-31)
+
+Pictures and texts only: no rule, points or save change (saves stay version 22).
+
+- **Postcards:** Central Asia and Central Africa have facts that are true on the 30- and 50-turn maps (before: Kazakhstan and DR Congo, areas
+  of their own on the 50-turn map). Greece's card shows the Parthenon.
+- **"the":** the line after a challenge says "the flag of the Netherlands", "the capital of the Philippines" (`challengeFact`, 28 lines).
+- **News cards:** c31 speaks only of buses (some countries have no trains); c39 of rain on the roads (some have no rivers). Same effect.
+- Tests: `tests/postcards.test.ts`, `tests/learned.test.ts`.

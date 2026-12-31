@@ -2,6 +2,7 @@
 // (mledoze/countries, ODbL 1.0; flags from flag-icons, MIT). Nothing new is downloaded.
 
 import { CHALLENGES } from '../challenges/challenges.ts';
+import { withThe } from '../engine/quiz.ts';
 import type { Challenge } from '../engine/types.ts';
 
 const flagCode = new Map<string, string>();
@@ -35,6 +36,14 @@ export function factCountry(countries: readonly string[], text: string): string 
 }
 // The country the line after a challenge is about: the one asked about for a capital, else the right answer.
 export const challengeCountry = (c: Challenge): string => (c.type === 'capital' ? c.country : c.options[c.correct]);
+// A line that teaches something after a challenge answer.
+export function challengeFact(c: Challenge): string {
+  const right = c.options[c.correct];
+  const cap = countryCapital(right);
+  if (c.type === 'flag') return `This is the flag of ${withThe(right)}.${cap ? ` Its capital is ${cap}.` : ''}`;
+  if (c.type === 'capital') return `${right} is the capital of ${withThe(c.country)}.`;
+  return cap ? `${right}: its capital is ${cap}.` : '';
+}
 
 // The wonder in each wonder area. Draft names, to be checked by the owner.
 export const WONDER_NAME: Record<string, string> = {
