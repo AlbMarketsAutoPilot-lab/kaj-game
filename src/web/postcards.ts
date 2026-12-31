@@ -1,15 +1,16 @@
 // The postcards (owner, 2026-12-30): one card for every area of the three maps. Each has its area's shape on the map (or
 // the wonder's picture), a flag as the stamp, one of the area's own facts and small pictures that go with it.
 
-// area id: "number of the fact in the area's list | small pictures".
+// area id: "number of the fact in the area's list | small pictures". An area of two maps needs a fact that is true on both
+// (Kazakhstan and DR Congo are areas of their own on the 50-turn map).
 const CARDS: Record<string, string> = {
   iberia: '3|🥘', france: '0|🗼🥐', 'uk-ireland': '1|🕰️☔', 'central-europe': '1|🌷💨', italy: '0|🏛️🍕', scandinavia: '0|⛵🛡️',
   iceland: '0|🌋❄️', 'poland-hungary': '1|🌍☀️', 'eastern-europe': '2|🥚🎨', balkans: '2|🐕🌊', greece: '1|🏛️🌿',
   'russia-west': '1|🧅⛪', 'russia-east': '0|🌊❄️', 'russia-far-east': '2|🌋❄️', 'turkey-caucasus': '0|🕌🌉', 'middle-east': '0|🐪🏜️',
-  arabia: '2|🐪🌴', iran: '3|🌸🌱', 'central-asia': '5|🍎⛰️', 'pakistan-afghanistan': '0|🏔️🧗', india: '0|🕌🌺',
+  arabia: '2|🐪🌴', iran: '3|🌸🌱', 'central-asia': '0|🕌🐪', 'pakistan-afghanistan': '0|🏔️🧗', india: '0|🕌🌺',
   'china-west': '11|🏯🏜️', 'china-east': '2|🏮🐉', mongolia: '2|🥚🦖', korea: '1|🥬🌶️', japan: '0|🗻🌸', 'southeast-asia': '0|🛕🌴',
   'maritime-asia': '1|🦎🏝️', 'north-africa': '0|🏜️☀️', egypt: '0|🐪☀️', sahel: '0|📚🌍', 'west-africa': '1|🍫🌳',
-  'horn-of-africa': '0|☕🌿', 'central-africa': '2|🦍🌿', 'east-africa': '3|🐒🌴', 'southern-africa': '1|⛰️🌊',
+  'horn-of-africa': '0|☕🌿', 'central-africa': '6|⛰️🏖️', 'east-africa': '3|🐒🌴', 'southern-africa': '1|⛰️🌊',
   'canada-west': '0|🏔️🌲', 'canada-central': '0|🌾🚜', 'canada-east': '2|🍁🥞', 'usa-west': '5|🌉🌊', alaska: '11|🏔️🧊', 'usa-east': '0|🍂🌉',
   mexico: '0|🌵🌞', 'central-america': '0|🚢🌊', 'northern-andes': '1|🐢🐦', 'peru-bolivia': '0|⛰️🌞', chile: '1|🗿🌊',
   'brazil-north': '5|🎭🌴', 'brazil-south': '1|🥁🎭', 'southern-cone': '1|💃🎶', 'australia-west': '4|🏜️✨', 'australia-east': '0|🪸🏝️',

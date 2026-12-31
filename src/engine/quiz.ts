@@ -114,7 +114,7 @@ export const VISA_CHALLENGE_TYPES: readonly Challenge['type'][] = ['capital', 'n
 
 // Country names that take "the" (as the other challenges write them: "the Netherlands"); the "bigger" options don't.
 let THE: Set<string> | null = null;
-function withThe(country: string): string {
+export function withThe(country: string): string {
   THE ??= new Set(CHALLENGES.flatMap((c) => (c.question.includes(`the ${c.country}?`) || c.question.includes(`the ${c.country} use?`) ? [c.country] : [])));
   return THE.has(country) ? `the ${country}` : country;
 }
