@@ -1051,8 +1051,25 @@ play. Measure them in the lab in that session, each alone against the game witho
 | 3 | A3, A6, the +1s, Skip Turn, hitchhiking, alone and together | ✅ measured; none of them makes the game fair; the +1s cost a little fairness |
 | 4 | Proposal | ✅ done 2026-12-31: three options measured, option 1 (new card mix, `docs/card-mix-options.json`) is in the game |
 
-After the audit: more languages, all in the one app (idea, not planned yet).
-(`docs/engine.md`, last section).
+The new card mix is described in `docs/engine.md`, last section.
+
+**More languages (owner, 2026-12-31): planned for a future version, NOT in the next release.** The next release is English only.
+All in the one app; Spanish first, then French, Italian and German. Nothing is built yet; the owner says when Part 1 starts.
+- **Rules:** English stays the default and does not change; question ids stay tied to the English text; saves stay valid; game rules,
+  points and card mix don't change.
+- **How:** the engine and the saves stay in English; only the screen shows the translation (texts in `src/lang/<code>/`; a missing text shows
+  in English and a test lists it). A 🌐 button on the home page. Country, capital and currency names in a table with ready article forms
+  ("in die Türkei", "nach Japan"). Texts about players avoid gender.
+- **Parts, one per session, stop after each for the owner's OK:** 1 language system, names and articles; 2 home, setup, end, passport, records,
+  postcards; 3 turn, travel, visas, businesses; 4 guide, event cards, wonder stories, privacy and copyright; 5 challenges and the facts of the
+  30-turn map; 6 the other facts; 7 all screens on small phones, a review page for the native speaker, then show the 🌐 button.
+- **Size:** about 50,000 words (facts and questions 38,500); about +0.3 MB per language (estimate).
+- **Fit test (2026-12-31, on a copy, Spanish and German, at 568x320, 800x360 and 1280x800):** no errors; the texts fit after shorter wording.
+  Most facts, questions and event cards were tested as English text made 25% longer, not as real translations. Not tested on a real phone.
+  To fix: German "Get 2nd Citizenship" (use "2. Pass holen"); the chips in "It's your turn"; "Play again" below the edge at the end of the game
+  on phones; long names make the top bar two rows on the small phone; long buttons in "Sell a business"; the guide's visa notes in Spanish.
+- **A native speaker must check** at least the guide, buttons, popups, event cards, visa and business words, wonder stories and privacy page.
+
 **Windows:** 2.1.0.0 submitted to the Microsoft Store (2026-12-22). **Android:** 2.1.0 (code 6) published on
 Google Play by 2026-12-24. **Teacher Approved:** new review requested by the owner on 2026-12-24 with "Submit for
 review" on the Teacher Approved program page in Play Console; status "Awaiting review", Google's page says reviews
