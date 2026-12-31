@@ -5,7 +5,7 @@
 // plane2: her plane costs 2. nokc: without her 8 cards. mix1: her normal card mix. nocu: no catch-up cards for anyone.
 // Part 3: a6: the Easy robot sees the +1 for a new part of a finished country. tiebb: every player tied for the most businesses
 // gets the +1 (before 2026-12-22). hitch: one hitchhiking try per turn. broke: the go-home count as before the audit (A4).
-// Part 4: MIX=option1 (or option2) takes a card mix from docs/card-mix-options.json, with its own mix for 3 players.
+// Part 4: MIX=option1 (or option2) takes a card mix from docs/card-mix-options.json, with its own mix for 3 players (option1 is the game's mix since 2026-12-31).
 import { readFileSync, writeFileSync } from 'node:fs';
 const dir = `${process.argv[2]}/src/engine/`;
 const edit = (file, list) => { let t = readFileSync(dir + file, 'utf8');
@@ -17,7 +17,7 @@ edit('constants.ts', [
   ['export const MOST_WONDERS_BONUS = 1;', "export const MOST_WONDERS_BONUS = VS.has('nobw') ? 0 : 1;"],
   ['export const KRISANN_PLANE_PRICE = 4;', "export const KRISANN_PLANE_PRICE = VS.has('plane2') ? 2 : 4;"],
   ["export function cardMix(", `const MIXT: any = ${process.env.MIX ? JSON.stringify(JSON.parse(readFileSync(new URL('../../docs/card-mix-options.json', import.meta.url), 'utf8'))[process.env.MIX]) : 'EVENT_MIX'};\nexport function cardMix(`],
-  ["  return EVENT_MIX[totalRounds >= 100 ? '100' : totalRounds >= 50 ? '50' : '30'][players <= 2 ? '2' : '4'][profile]", "  const M = MIXT[totalRounds >= 100 ? '100' : totalRounds >= 50 ? '50' : '30'];\n  return (players === 3 && M['3'] ? M['3'] : M[players <= 2 ? '2' : '4'])[profile]"],
+  ["  return EVENT_MIX[", "  return MIXT["],
   ['totalRounds = 30): CardMix {', "totalRounds = 30): CardMix {\n  if (VS.has('mix1') && profile === 'krisann') return { good: 1, bad: 1 };"],
 ]);
 edit('engine.ts', [

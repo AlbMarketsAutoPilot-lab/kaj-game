@@ -1049,7 +1049,7 @@ play. Measure them in the lab in that session, each alone against the game witho
 | 1b | Robots that play for the two +1s and Skip Turn (owner, 2026-12-30), in a copy | ✅ no unfair advantage; done |
 | 2 | Kris Ann in depth | ✅ measured; not weaker than in 3f45862; what she pays to rivals and the catch-up cards cost her most |
 | 3 | A3, A6, the +1s, Skip Turn, hitchhiking, alone and together | ✅ measured; none of them makes the game fair; the +1s cost a little fairness |
-| 4 | Proposal | three options measured (`docs/card-mix-options.json`); waits for the owner's choice, then: change, tests, final measurement, documents |
+| 4 | Proposal | ✅ done 2026-12-31: three options measured, option 1 (new card mix, `docs/card-mix-options.json`) is in the game |
 
 After the audit: more languages, all in the one app (idea, not planned yet).
 (`docs/engine.md`, last section).

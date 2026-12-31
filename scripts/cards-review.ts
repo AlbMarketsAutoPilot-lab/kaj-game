@@ -18,13 +18,13 @@ const area = (id: string) => map30.areas.find((a) => a.id === id)!;
 const cell = (s: string) => s.replaceAll('|', '\\|');
 
 const mixRows: string[] = [];
-for (const turns of ['30', '50'] as const) {
+for (const turns of ['30', '50', '100'] as const) {
   for (const p of ['backpacker', 'business', 'luxury', 'nomad', 'krisann'] as const) {
-    const m = (players: '2' | '4') => {
+    const m = (players: '2' | '3' | '4') => {
       const x = EVENT_MIX[turns][players][p];
       return x ? `good ${x.good}×, bad ${x.bad}×` : 'normal deck';
     };
-    mixRows.push(`| ${turns} turns | ${p[0].toUpperCase() + p.slice(1)} | ${m('2')} | ${m('4')} |`);
+    mixRows.push(`| ${turns} turns | ${p[0].toUpperCase() + p.slice(1)} | ${m('2')} | ${m('3')} | ${m('4')} |`);
   }
 }
 
@@ -46,11 +46,10 @@ const lines = [
   'Russia, China, Brazil, Australia) a card that names the capital uses its big-country text instead. The 12 old',
   'own-area cards (a1–a12) are general cards now (c34–c45, same points).',
   '',
-  '**Card mix "N1" by map, profile and number of players** (step 2.8; `EVENT_MIX` in `src/engine/constants.ts`; 3 players use the',
-  '4-player mix): a good card counts "good" times, a bad one (points below 0, or a lost turn) "bad" times.',
+  '**Card mix by map, profile and number of players** (owner, 2026-12-31; `EVENT_MIX` in `src/engine/constants.ts`): a good card counts "good" times, a bad one (points below 0, or a lost turn) "bad" times.',
   '',
-  '| Map | Profile | 2 players | 3 or 4 players |',
-  '|---|---|---|---|',
+  '| Map | Profile | 2 players | 3 players | 4 players |',
+  '|---|---|---|---|---|',
   ...mixRows,
   '',
   'To report a problem, give the id (for example "c7: …").',

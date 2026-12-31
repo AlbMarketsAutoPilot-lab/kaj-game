@@ -220,29 +220,34 @@ Robots never skip (the effect on fairness is not measured).
 - ~~The Backpacker's 8 helper cards (b1–b8, all +1 or +2) stay in the files, but **[2.6]** nobody draws
   them.~~ **[2.11]** They are replaced by **Kris Ann's 8 cards** (below).
 - **[2.11] "Lose a turn" cards come half as often** as the other bad cards, for everyone.
-- **Card mix by map and profile** (~~**[2.7]** mix "D1"~~, ~~**[2.8]** mix "N1"~~, ~~**[2.11]** mix "TG"~~, **[2.12]** mix
-  "K1-3" for 30 and 50 turns, "F3-2" for 100 turns, exact values in `docs/card-mix-2.12.json`). The same cards; only how
+- **Card mix by map and profile** (~~**[2.7]** mix "D1"~~, ~~**[2.8]** mix "N1"~~, ~~**[2.11]** mix "TG"~~, ~~**[2.12]** mixes
+  "K1-3" and "F3-2"~~; since 2026-12-31 `option1` of `docs/card-mix-options.json`, 3 players have their own). The same cards; only how
   often good and bad ones come (good × / bad ×, rounded; bad share of the 45 cards, with "lose a turn" half as often).
-  Owner (J1): bad shares outside 44–64% are accepted.
 
-  | Map | Profile | 2 players | 3 or 4 players |
-  |---|---|---|---|
-  | 30 turns | Backpacker | 1 / 0.84: 39% bad | 0.93 / 1.95: 62% bad |
-  | 30 turns | Business | 1.1 / 1.06: 43% bad | 1.2 / 1.8: 54% bad |
-  | 30 turns | Luxury | 1 / 1.22: 48% bad | 1.3 / 1.25: 42% bad |
-  | 30 turns | Nomad | 1.1 / 0.54: 28% bad | 1.1 / 0.82: 37% bad |
-  | 30 turns | Kris Ann | 1 / 1.44: 53% bad | 1 / 0.81: 38% bad |
-  | 50 turns | Backpacker | 1 / 1.44: 53% bad | 0.93 / 2.3: 66% bad |
-  | 50 turns | Business | 1.1 / 1.5: 51% bad | 1.2 / 1.36: 47% bad |
-  | 50 turns | Luxury | 1 / 1.47: 53% bad | 1.3 / 1.27: 43% bad |
-  | 50 turns | Nomad | 1 / 0.8: 38% bad | 1.1 / 0.91: 39% bad |
-  | 50 turns | Kris Ann | 1 / 1.06: 45% bad | 1 / 0.76: 37% bad |
-  | 100 turns | Backpacker | 1 / 1.69: 57% bad | 1 / 1.48: 53% bad |
-  | 100 turns | Business | 1 / 1.85: 59% bad | 1 / 1.53: 54% bad |
-  | 100 turns | Luxury | 1 / 1.85: 59% bad | 1 / 1.06: 45% bad |
-  | 100 turns | Nomad | 1 / 2.55: 66% bad | 1 / 0.89: 41% bad |
-  | 100 turns | Kris Ann | 1 / 0.51: 28% bad | 1 / 0.57: 31% bad |
+  | Map | Profile | 2 players | 3 players | 4 players |
+  |---|---|---|---|---|
+  | 30 turns | Backpacker | 1 / 0.3: 19% bad | 0.93 / 0.97: 45% bad | 0.93 / 1.27: 51% bad |
+  | 30 turns | Business | 1.1 / 2.26: 61% bad | 1.2 / 1.76: 53% bad | 1.2 / 1.71: 52% bad |
+  | 30 turns | Luxury | 1 / 2.63: 67% bad | 1.3 / 1.67: 50% bad | 1.3 / 1.47: 47% bad |
+  | 30 turns | Nomad | 1.1 / 1.28: 47% bad | 1.1 / 1.28: 47% bad | 1.1 / 1.56: 52% bad |
+  | 30 turns | Kris Ann | 1 / 0.85: 40% bad | 1 / 0.74: 36% bad | 1 / 0.64: 33% bad |
+  | 50 turns | Backpacker | 1 / 1.8: 58% bad | 0.93 / 2.24: 65% bad | 0.93 / 2.65: 69% bad |
+  | 50 turns | Business | 1.1 / 1.98: 58% bad | 1.2 / 1.28: 45% bad | 1.2 / 1.42: 48% bad |
+  | 50 turns | Luxury | 1 / 1.71: 57% bad | 1.3 / 1.09: 39% bad | 1.3 / 1.16: 41% bad |
+  | 50 turns | Nomad | 1 / 0.65: 33% bad | 1.1 / 1.5: 51% bad | 1.1 / 1.22: 46% bad |
+  | 50 turns | Kris Ann | 1 / 0.71: 35% bad | 1 / 0.61: 32% bad | 1 / 0.57: 31% bad |
+  | 100 turns | Backpacker | 1 / 1.92: 60% bad | 1 / 2.28: 64% bad | 1 / 2.39: 65% bad |
+  | 100 turns | Business | 1 / 1.28: 50% bad | 1 / 0.98: 43% bad | 1 / 1.08: 45% bad |
+  | 100 turns | Luxury | 1 / 2.42: 65% bad | 1 / 1.34: 51% bad | 1 / 1.14: 47% bad |
+  | 100 turns | Nomad | 1 / 3.22: 71% bad | 1 / 0.75: 37% bad | 1 / 1.01: 44% bad |
+  | 100 turns | Kris Ann | 1 / 0.48: 27% bad | 1 / 0.51: 28% bad | 1 / 0.44: 25% bad |
 
+  ~~K1-3 and F3-2 (step 2.12; 2 players, and 3 or 4 players): 30 turns Backpacker 1 / 0.84 and 0.93 / 1.95, Business
+  1.1 / 1.06 and 1.2 / 1.8, Luxury 1 / 1.22 and 1.3 / 1.25, Nomad 1.1 / 0.54 and 1.1 / 0.82, Kris Ann 1 / 1.44 and 1 /
+  0.81; 50 turns Backpacker 1 / 1.44 and 0.93 / 2.3, Business 1.1 / 1.5 and 1.2 / 1.36, Luxury 1 / 1.47 and 1.3 /
+  1.27, Nomad 1 / 0.8 and 1.1 / 0.91, Kris Ann 1 / 1.06 and 1 / 0.76; 100 turns Backpacker 1 / 1.69 and 1 / 1.48,
+  Business 1 / 1.85 and 1 / 1.53, Luxury 1 / 1.85 and 1 / 1.06, Nomad 1 / 2.55 and 1 / 0.89, Kris Ann 1 / 0.51 and 1 /
+  0.57.~~
   ~~TG (step 2.11): 30 turns Backpacker 1 / 0.91 and 0.93 / 1.81, Business 1.1 / 0.79 and 1.2 / 1.44, Luxury 1 / 1.12 and
   1.3 / 1.23, Nomad 1.1 / 0.66 and 1.1 / 0.81, Kris Ann 1 / 1.48 and 1 / 1.03; 50 turns Backpacker 1 / 1.29 and
   0.93 / 2.25, Business 1.1 / 1.13 and 1.2 / 1.19, Luxury 1 / 1.24 and 1.3 / 1.21, Nomad 1 / 0.72 and 1.1 / 0.81, Kris Ann

@@ -229,26 +229,29 @@ export function cardEvery(totalRounds: number): number {
 // Event-card mix by map, profile and number of players (step 2.6; step 2.7 mix "D1"; step 2.8, owner's final
 // mix "N1", measured in robot games, 1,600 per line: D1 adjusted to the 45 news cards, one mix per map): the same
 // cards for everyone; only how often good and bad ones come. A good card (points
-// above 0) counts `good` times, a bad one (points below 0, or losing a turn) `bad` times. 3 players use the
-// 4-player mix. Not listed: the normal deck (1 and 1). Step 2.11 (owner, measured: 34 of 40 fair at 1,600 games
+// above 0) counts `good` times, a bad one (points below 0, or losing a turn) `bad` times.
+// Not listed: the normal deck (1 and 1). Step 2.11 (owner, measured: 34 of 40 fair at 1,600 games
 // per line, version "TG"): a new mix for the 5 profiles, "lose a turn" cards half as often (LOSE_TURN_WEIGHT) and
 // Kris Ann's own 8 cards (KRISANN_CARD_WEIGHT; they replaced the Backpacker's unused helper cards b1–b8).
 export interface CardMix { good: number; bad: number }
-type MixTable = Readonly<Record<'2' | '4', Partial<Record<Profile, CardMix>>>>;
-// Step 2.12 (owner, measured in J1 at 3,200 games per line, exact values of docs/card-mix-2.12.json): 30 and 50 turns
-// mix "K1-3", 100 turns mix "F3-2" (100 turns or more use it).
+type MixTable = Readonly<Record<'2' | '3' | '4', Partial<Record<Profile, CardMix>>>>;
+// Last fairness test (owner, 2026-12-31; exact values: option1 of docs/card-mix-options.json): a new mix, tuned with the
+// game's own robots, and 3 players have their own. 100 turns or more use '100'.
 export const EVENT_MIX: Readonly<Record<'30' | '50' | '100', MixTable>> = {
   30: {
-    2: { backpacker: { good: 1, bad: 0.8433406592546896 }, business: { good: 1.1, bad: 1.058216939059088 }, luxury: { good: 1, bad: 1.2211522139647586 }, nomad: { good: 1.1, bad: 0.5446647360749842 }, krisann: { good: 1, bad: 1.4434586698019325 } },
-    4: { backpacker: { good: 0.93, bad: 1.9536534101807108 }, business: { good: 1.2, bad: 1.8028893787315767 }, luxury: { good: 1.3, bad: 1.2454133333893371 }, nomad: { good: 1.1, bad: 0.8214035396682249 }, krisann: { good: 1, bad: 0.8061856743891243 } },
+    2: { backpacker: { good: 1, bad: 0.3 }, business: { good: 1.1, bad: 2.26 }, luxury: { good: 1, bad: 2.63 }, nomad: { good: 1.1, bad: 1.28 }, krisann: { good: 1, bad: 0.85 } },
+    3: { backpacker: { good: 0.93, bad: 0.97 }, business: { good: 1.2, bad: 1.76 }, luxury: { good: 1.3, bad: 1.67 }, nomad: { good: 1.1, bad: 1.28 }, krisann: { good: 1, bad: 0.74 } },
+    4: { backpacker: { good: 0.93, bad: 1.27 }, business: { good: 1.2, bad: 1.71 }, luxury: { good: 1.3, bad: 1.47 }, nomad: { good: 1.1, bad: 1.56 }, krisann: { good: 1, bad: 0.64 } },
   },
   50: {
-    2: { backpacker: { good: 1, bad: 1.4423859614550982 }, business: { good: 1.1, bad: 1.503980212143605 }, luxury: { good: 1, bad: 1.4704043702713927 }, nomad: { good: 1, bad: 0.8029537058840832 }, krisann: { good: 1, bad: 1.0565602150742184 } },
-    4: { backpacker: { good: 0.93, bad: 2.2977081548575096 }, business: { good: 1.2, bad: 1.3581292336214332 }, luxury: { good: 1.3, bad: 1.2675839411802088 }, nomad: { good: 1.1, bad: 0.9118315784773889 }, krisann: { good: 1, bad: 0.7635060674354874 } },
+    2: { backpacker: { good: 1, bad: 1.8 }, business: { good: 1.1, bad: 1.98 }, luxury: { good: 1, bad: 1.71 }, nomad: { good: 1, bad: 0.65 }, krisann: { good: 1, bad: 0.71 } },
+    3: { backpacker: { good: 0.93, bad: 2.24 }, business: { good: 1.2, bad: 1.28 }, luxury: { good: 1.3, bad: 1.09 }, nomad: { good: 1.1, bad: 1.5 }, krisann: { good: 1, bad: 0.61 } },
+    4: { backpacker: { good: 0.93, bad: 2.65 }, business: { good: 1.2, bad: 1.42 }, luxury: { good: 1.3, bad: 1.16 }, nomad: { good: 1.1, bad: 1.22 }, krisann: { good: 1, bad: 0.57 } },
   },
   100: {
-    2: { backpacker: { good: 1, bad: 1.6900594330122833 }, business: { good: 1, bad: 1.8480404733181934 }, luxury: { good: 1, bad: 1.8505028728017714 }, nomad: { good: 1, bad: 2.553892465368005 }, krisann: { good: 1, bad: 0.5089655227454075 } },
-    4: { backpacker: { good: 1, bad: 1.4816599011527394 }, business: { good: 1, bad: 1.5305484332137378 }, luxury: { good: 1, bad: 1.0632027648191955 }, nomad: { good: 1, bad: 0.8872376633933493 }, krisann: { good: 1, bad: 0.5693556478237388 } },
+    2: { backpacker: { good: 1, bad: 1.92 }, business: { good: 1, bad: 1.28 }, luxury: { good: 1, bad: 2.42 }, nomad: { good: 1, bad: 3.22 }, krisann: { good: 1, bad: 0.48 } },
+    3: { backpacker: { good: 1, bad: 2.28 }, business: { good: 1, bad: 0.98 }, luxury: { good: 1, bad: 1.34 }, nomad: { good: 1, bad: 0.75 }, krisann: { good: 1, bad: 0.51 } },
+    4: { backpacker: { good: 1, bad: 2.39 }, business: { good: 1, bad: 1.08 }, luxury: { good: 1, bad: 1.14 }, nomad: { good: 1, bad: 1.01 }, krisann: { good: 1, bad: 0.44 } },
   },
 };
 // Step 2.11 (owner): the 5 "lose a turn" cards come half as often as the other bad cards, for everyone.
@@ -264,7 +267,7 @@ export function catchUpFor(totalRounds: number): number {
   return CATCH_UP[totalRounds >= 100 ? '100' : totalRounds >= 50 ? '50' : '30'];
 }
 export function cardMix(profile: Profile, players: number, totalRounds = 30): CardMix {
-  return EVENT_MIX[totalRounds >= 100 ? '100' : totalRounds >= 50 ? '50' : '30'][players <= 2 ? '2' : '4'][profile] ?? { good: 1, bad: 1 };
+  return EVENT_MIX[totalRounds >= 100 ? '100' : totalRounds >= 50 ? '50' : '30'][players <= 2 ? '2' : players === 3 ? '3' : '4'][profile] ?? { good: 1, bad: 1 };
 }
 
 // Travel-turn challenges (task 12): right +1, wrong −1; not offered with 0 points.
