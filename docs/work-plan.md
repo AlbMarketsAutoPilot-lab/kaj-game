@@ -1008,7 +1008,7 @@ engine (high, 2), J3 shapes, J4 facts (2), J5 screens (2), J6 test games (2), me
   2026-12-22, published by 2026-12-24.
 - **2.2.0 (owner-approved, 2026-12-31):** `versionCode = 7`, `versionName = "2.2.0"`; target SDK 36 still meets Google Play's
   rule (checked 2026-12-31). No other file in `android/` changed since 2.1.0 (checked), so only `index.html` and
-  `build.gradle.kts` go to the owner's PC. Sent to Production on 2026-12-31, in review. See "Release 2.2".
+  `build.gradle.kts` go to the owner's PC. Published on 2026-12-31. See "Release 2.2".
 - Before releasing, check with the owner which files besides `index.html` and `build.gradle.kts` changed in
   `android/` since 1.0.2 (`git diff` from the 1.0.2 commit); each changed file must be copied too.
 - Saves: 2.1 raised the save version to 15, so a game in progress from 1.0.2 cannot be continued after the
@@ -1087,7 +1087,7 @@ typically take 4 to 6 weeks.
 | Where | Version | Status |
 |---|---|---|
 | Web | the game of `main` | ✅ live on kaj.kritere.com since 2026-12-31 (identical to `main` at d0f924f, checked) |
-| Google Play | 2.2.0 (code 7) | sent for review 2026-12-31 (100%, 177 countries, managed publishing off); **not yet confirmed as published** |
+| Google Play | 2.2.0 (code 7) | ✅ published 2026-12-31 (submission 9, 100%, 177 countries; confirmed by the owner) |
 | Microsoft Store | 2.2.0.0 | submitted 2027-01-01 (Submission 4), in certification; publishes by itself; **not yet confirmed as published**. Live until then: 2.1.0.0 |
 
 - **Saves:** still version 22; games saved in 2.1.0 continue (2,099 saves made with the 2.1.0 engine load, 785 played to the end).
@@ -1098,7 +1098,7 @@ typically take 4 to 6 weeks.
 - **Pictures and texts check (owner, 2026-12-31):** four small faults found and fixed before the store releases
   (`docs/engine.md`, last section).
 - **Same game everywhere:** the three releases hold the game of `main` at d0f924f (the Windows file differs only in line endings).
-- **Next:** write "published" with the date for each store when the owner confirms that the store shows 2.2; then the Teacher Approved result.
+- **Next:** write "published" with the date for the Microsoft Store when the owner confirms that it shows 2.2; then the Teacher Approved result.
 - **Not checked:** the full descriptions and the screenshots in both stores (not changed in this release; older screenshots show the old top
   bar and home page).
 - **Privacy page:** left as it is (owner). It doesn't name the records, postcards, questions seen and "What I learned" kept on the device.
